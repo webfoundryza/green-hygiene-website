@@ -1,0 +1,182 @@
+import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
+import { Heart, Menu, ShoppingBag, X } from "lucide-react"
+import { nav, type NavItem } from "@/data/site"
+import { categories } from "@/data/products"
+import { useCart } from "@/lib/cart"
+import { useWishlist } from "@/lib/wishlist"
+
+function toTarget(item: NavItem) {
+  return item.hash ? { pathname: item.to, hash: item.hash } : item.to
+}
+
+function WishlistButton() {
+  const { count } = useWishlist()
+  return (
+    <Link
+      to="/wishlist"
+      className="relative inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-raspberry"
+      aria-label={`Wishlist (${count} saved)`}
+    >
+      <Heart className="size-5" />
+      {count > 0 && (
+        <span
+          key={count}
+          className="animate-badge-pop absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-raspberry px-1 text-xs font-semibold text-white"
+        >
+          {count}
+        </span>
+      )}
+    </Link>
+  )
+}
+
+function CartButton() {
+  const { count, setOpen } = useCart()
+  return (
+    <button
+      onClick={() => setOpen(true)}
+      className="relative inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
+      aria-label={`Open cart (${count} items)`}
+    >
+      <ShoppingBag className="size-5" />
+      {count > 0 && (
+        <span
+          key={count}
+          className="animate-badge-pop absolute -right-1 -top-1 inline-flex min-w-5 items-center justify-center rounded-full bg-brand-green px-1 text-xs font-semibold text-white"
+        >
+          {count}
+        </span>
+      )}
+    </button>
+  )
+}
+
+export function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false)
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [])
+
+  const close = () => setMenuOpen(false)
+
+  return (
+    <header
+      className={`sticky top-0 z-50 transition-all ${
+        scrolled || menuOpen
+          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <Link to="/" className="flex items-center gap-2 shrink-0">
+          <img
+            src="/brand/logo.png"
+            alt="Green Hygiene"
+            className="h-9 w-auto sm:h-10"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-8 md:flex">
+          {nav.map((item) => (
+            <Link
+              key={item.label}
+              to={toTarget(item)}
+              className="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-green-deep"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <WishlistButton />
+          <CartButton />
+          <button
+            onClick={() => setMenuOpen((v) => !v)}
+            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* dropdown menu */}
+      {menuOpen && (
+        <>
+          <button
+            className="fixed inset-0 -z-10 cursor-default"
+            aria-hidden
+            tabIndex={-1}
+            onClick={close}
+          />
+          <div className="border-t border-border bg-background/95 backdrop-blur-md">
+            <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
+              {/* main nav — only needed on mobile where the bar nav is hidden */}
+              <div className="md:hidden">
+                <p className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Menu
+                </p>
+                <div className="mt-2 flex flex-col">
+                  {nav.map((item) => (
+                    <Link
+                      key={item.label}
+                      to={toTarget(item)}
+                      onClick={close}
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* shop by category */}
+              <p className="mt-6 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:mt-0">
+                Shop by category
+              </p>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <Link
+                  to="/shop"
+                  onClick={close}
+                  className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand-green/50 hover:bg-accent"
+                >
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-deep">
+                    <ShoppingBag className="size-4" />
+                  </span>
+                  All products
+                </Link>
+                {categories.map((c) => (
+                  <Link
+                    key={c.id}
+                    to={{ pathname: "/shop", search: `?category=${c.id}` }}
+                    onClick={close}
+                    className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand-green/50 hover:bg-accent"
+                  >
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-deep">
+                      <c.icon className="size-4" />
+                    </span>
+                    {c.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </header>
+  )
+}
