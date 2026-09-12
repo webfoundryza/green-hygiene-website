@@ -1,0 +1,153 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Lets you test the CMS locally with `npx decap-server` + this site's dev server,
+# without needing Netlify Identity. Remove or ignore in production.
+local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+site_url: https://greenhygiene.co.za
+display_url: https://greenhygiene.co.za
+logo_url: https://greenhygiene.co.za/brand/logo.png
+
+collections:
+  # ── Catalogue ──────────────────────────────────────────────────────────────
+  - name: catalogue
+    label: "Catalogue"
+    description: "Products shown in the shop. Each row is one product (a model in one finish)."
+    files:
+      - name: dispensers
+        label: "Dispensers"
+        file: "content/products.json"
+        format: json
+        description: "Wall dispensers, bins, dryers etc. — one entry per finish."
+        fields:
+          - name: products
+            label: "Dispensers"
+            label_singular: "Dispenser"
+            widget: list
+            summary: "{{fields.groupName}} — {{fields.finish}}  ·  R{{fields.price}}"
+            fields:
+              - { name: id, label: "ID (unique, no spaces)", widget: string, hint: "e.g. soap-1100-pure-white — must stay unique" }
+              - { name: group, label: "Model group ID", widget: string, hint: "same for every finish of one model, e.g. soap-1100" }
+              - { name: groupName, label: "Model name", widget: string }
+              - name: category
+                label: "Category"
+                widget: select
+                options: ["soap", "sanitiser", "paper-towel", "toilet-roll", "air-care", "waste-bins", "hand-dryer", "smoking", "baby-changing", "cleaning"]
+              - { name: brand, label: "Brand", widget: string, default: "TICRA™" }
+              - name: finish
+                label: "Finish"
+                widget: select
+                options: ["pure-white", "crescent-silver", "graphite-black", "ember-bronze-plastic", "graphite-black-steel", "velora-stainless", "ember-bronze", "pure-white-mild-steel", "crescent-silver-steel", "standard"]
+              - { name: code, label: "Supplier code", widget: string }
+              - { name: price, label: "Price (R, excl. VAT)", widget: number, value_type: float, min: 0, step: 0.01 }
+              - { name: image, label: "Image", widget: image, choose_url: true, required: false, hint: "Upload a photo or paste an image URL" }
+              - { name: capacity, label: "Capacity", widget: string, required: false }
+              - { name: spec, label: "Short description", widget: text }
+              - { name: tag, label: "Badge (optional)", widget: string, required: false, hint: "e.g. Bestseller, Premium — leave blank for none" }
+
+      - name: refills
+        label: "Refills & Consumables"
+        file: "content/refills.json"
+        format: json
+        description: "Refills, paper, liners, batteries etc. shown on the Refills page."
+        fields:
+          - name: refills
+            label: "Refills"
+            label_singular: "Refill"
+            widget: list
+            summary: "{{fields.name}}  ·  R{{fields.price}}"
+            fields:
+              - { name: id, label: "ID (unique, no spaces)", widget: string }
+              - { name: name, label: "Name", widget: string }
+              - { name: group, label: "Group ID", widget: string }
+              - { name: groupName, label: "Group name", widget: string }
+              - name: category
+                label: "Category"
+                widget: select
+                options: ["soap-refills", "sanitiser-refills", "paper-refills", "toilet-paper", "air-refills", "bin-supplies", "urinal-care", "accessories"]
+              - { name: brand, label: "Brand", widget: string, default: "TICRA™" }
+              - { name: finish, label: "Finish", widget: hidden, default: "standard" }
+              - { name: code, label: "Supplier code", widget: string }
+              - { name: price, label: "Price (R, excl. VAT)", widget: number, value_type: float, min: 0, step: 0.01 }
+              - { name: unit, label: "Unit", widget: string, default: "each", hint: "e.g. each, per 5L, per case" }
+              - { name: image, label: "Image", widget: image, choose_url: true, required: false }
+              - { name: spec, label: "Short description", widget: text }
+
+  # ── Site content ─────────────────────────────────────────────────────────
+  - name: site
+    label: "Site Content"
+    files:
+      - name: content
+        label: "Company & Pages"
+        file: "content/site.json"
+        format: json
+        fields:
+          - name: company
+            label: "Company details"
+            widget: object
+            fields:
+              - { name: name, label: "Name", widget: string }
+              - { name: tagline, label: "Tagline", widget: string }
+              - { name: punch, label: "Punch line", widget: string }
+              - { name: descriptor, label: "Descriptor", widget: text }
+              - { name: phone, label: "Phone (display)", widget: string }
+              - { name: phoneHref, label: "Phone link (tel:)", widget: string }
+              - { name: email, label: "Email", widget: string }
+              - { name: address, label: "Address", widget: text }
+              - { name: hours, label: "Hours", widget: string }
+              - { name: facebook, label: "Facebook URL", widget: string, required: false }
+              - { name: whatsapp, label: "WhatsApp number (intl, digits only)", widget: string }
+              - { name: whatsappMessage, label: "WhatsApp pre-filled message", widget: text }
+          - name: services
+            label: "Services"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - name: icon
+                label: "Icon"
+                widget: select
+                options: ["recycle", "spray", "bug", "bath", "truck", "shield"]
+              - { name: title, label: "Title", widget: string }
+              - { name: blurb, label: "Description", widget: text }
+              - name: accent
+                label: "Accent colour"
+                widget: select
+                options: ["green", "blue", "raspberry", "lime"]
+          - name: values
+            label: "Why-us values"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: "Title", widget: string }
+              - { name: body, label: "Body", widget: text }
+          - name: stats
+            label: "Hero stats"
+            widget: list
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { name: value, label: "Value", widget: string }
+              - { name: label, label: "Label", widget: string }
+          - name: team
+            label: "Team"
+            widget: list
+            summary: "{{fields.name}} — {{fields.role}}"
+            fields:
+              - { name: name, label: "Name", widget: string }
+              - { name: role, label: "Role", widget: string }
+          - { name: clients, label: "Client names", widget: list }
+          - name: trustPoints
+            label: "Trust / delivery points"
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - name: icon
+                label: "Icon"
+                widget: select
+                options: ["truck", "receipt", "shield", "leaf"]
+              - { name: title, label: "Title", widget: string }
+              - { name: body, label: "Body", widget: text }
