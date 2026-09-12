@@ -9,9 +9,11 @@ local_backend: true
 media_folder: "public/uploads"
 public_folder: "/uploads"
 
-site_url: https://greenhygiene.co.za
-display_url: https://greenhygiene.co.za
-logo_url: https://greenhygiene.co.za/brand/logo.png
+# "View Live" / top-left link → the NEW site being edited.
+# Local dev = localhost. ⚠️ At deploy, change these to the live domain
+# (e.g. https://greenhygiene.co.za once this site replaces the old one).
+site_url: http://localhost:5173
+display_url: http://localhost:5173
 
 collections:
   # ── Catalogue ──────────────────────────────────────────────────────────────
