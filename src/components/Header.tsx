@@ -15,10 +15,10 @@ function WishlistButton() {
   return (
     <Link
       to="/wishlist"
-      className="relative inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-raspberry"
+      className="relative inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-raspberry"
       aria-label={`Wishlist (${count} saved)`}
     >
-      <Heart className="size-5" />
+      <Heart className="size-5.5" />
       {count > 0 && (
         <span
           key={count}
@@ -36,10 +36,10 @@ function CartButton() {
   return (
     <button
       onClick={() => setOpen(true)}
-      className="relative inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
+      className="relative inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
       aria-label={`Open cart (${count} items)`}
     >
-      <ShoppingBag className="size-5" />
+      <ShoppingBag className="size-5.5" />
       {count > 0 && (
         <span
           key={count}
@@ -79,37 +79,37 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <Link to="/" className="flex shrink-0 items-center" aria-label="Green Hygiene — home">
           <img
             src="/brand/logo.png"
             alt="Green Hygiene"
-            className="h-9 w-auto sm:h-10"
+            className="h-11 w-auto sm:h-14"
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 lg:flex lg:gap-11">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={toTarget(item)}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-brand-green-deep"
+              className="text-base font-medium text-foreground/80 transition-colors hover:text-brand-green-deep"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 sm:gap-3">
           <WishlistButton />
           <CartButton />
           <button
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
             aria-label="Open menu"
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
+            {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </button>
         </div>
       </div>
@@ -125,8 +125,8 @@ export function Header() {
           />
           <div className="border-t border-border bg-background/95 backdrop-blur-md">
             <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
-              {/* main nav — only needed on mobile where the bar nav is hidden */}
-              <div className="md:hidden">
+              {/* main nav — shown wherever the inline bar nav is hidden (< lg) */}
+              <div className="lg:hidden">
                 <p className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Menu
                 </p>
@@ -145,7 +145,7 @@ export function Header() {
               </div>
 
               {/* shop by category */}
-              <p className="mt-6 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:mt-0">
+              <p className="mt-6 px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground lg:mt-0">
                 Shop by category
               </p>
               <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

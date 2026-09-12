@@ -14,8 +14,35 @@ import {
   frequencies,
   refillProducts,
   SUBSCRIBE_DISCOUNT,
+  type Category,
 } from "@/data/products"
 import { formatZar } from "@/lib/cart"
+
+// Product photo thumbnail with a category-icon fallback if the image is
+// missing or fails to load.
+function RefillThumb({ src, cat }: { src?: string; cat: Category }) {
+  const [err, setErr] = useState(false)
+  if (!src || err) {
+    return (
+      <span
+        className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${accentBg[cat.accent]} ${accentText[cat.accent]}`}
+      >
+        <cat.icon className="size-5" />
+      </span>
+    )
+  }
+  return (
+    <span className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-white">
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        onError={() => setErr(true)}
+        className="size-full object-contain p-1"
+      />
+    </span>
+  )
+}
 
 const steps = [
   {
@@ -188,11 +215,7 @@ export function Refills() {
                         : "border-border hover:border-brand-green/40"
                     }`}
                   >
-                    <span
-                      className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${accentBg[cat.accent]} ${accentText[cat.accent]}`}
-                    >
-                      <cat.icon className="size-5" />
-                    </span>
+                    <RefillThumb src={p.image} cat={cat} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-medium text-foreground">
                         {p.name}
