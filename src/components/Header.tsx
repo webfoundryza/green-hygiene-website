@@ -79,8 +79,8 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="flex h-20 w-full items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
-        <Link to="/" className="flex shrink-0 items-center" aria-label="Green Hygiene — home">
+      <div className="grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-3 sm:px-8 lg:px-10">
+        <Link to="/" className="flex shrink-0 items-center justify-self-start" aria-label="Green Hygiene — home">
           <img
             src="/brand/logo.png"
             alt="Green Hygiene"
@@ -88,19 +88,19 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex lg:gap-11">
+        <nav className="hidden items-center gap-9 justify-self-center lg:flex lg:gap-12">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={toTarget(item)}
-              className="text-base font-medium text-foreground/80 transition-colors hover:text-brand-green-deep"
+              className="text-lg font-medium text-foreground/80 transition-colors hover:text-brand-green-deep"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 justify-self-end sm:gap-3">
           <WishlistButton />
           <CartButton />
           <button
