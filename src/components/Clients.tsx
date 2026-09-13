@@ -5,7 +5,7 @@ const repeated = [...clients, ...clients, ...clients, ...clients]
 export function Clients() {
   return (
     <section className="py-14">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <p className="text-center text-sm font-medium text-muted-foreground">
           Trusted by leading South African brands
         </p>

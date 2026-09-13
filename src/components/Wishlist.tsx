@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { Heart, ShoppingCart, Trash2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { products } from "@/data/products"
+import { products, refillProducts } from "@/data/products"
 import { ProductCard } from "@/components/ProductCard"
 import { Reveal } from "@/components/Reveal"
 import { useCart } from "@/lib/cart"
@@ -11,14 +11,14 @@ export function Wishlist() {
   const { ids, count, clear } = useWishlist()
   const { add } = useCart()
 
-  // preserve catalogue order, ignore any stale ids
-  const saved = products.filter((p) => ids.includes(p.id))
+  // preserve catalogue order, ignore any stale ids (dispensers + refills)
+  const saved = [...products, ...refillProducts].filter((p) => ids.includes(p.id))
 
   const addAll = () => saved.forEach((p) => add(p))
 
   return (
     <section className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
             Saved for reorder

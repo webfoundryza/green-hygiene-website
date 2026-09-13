@@ -8,7 +8,7 @@ export function WhyUs() {
       id="why"
       className="scroll-mt-20 border-y border-border bg-secondary/40 py-20 sm:py-28"
     >
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
             Why Green Hygiene

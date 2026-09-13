@@ -79,7 +79,7 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+      <div className="flex h-20 w-full items-center justify-between gap-4 px-5 py-3 sm:px-8 lg:px-10">
         <Link to="/" className="flex shrink-0 items-center" aria-label="Green Hygiene — home">
           <img
             src="/brand/logo.png"
@@ -124,7 +124,7 @@ export function Header() {
             onClick={close}
           />
           <div className="border-t border-border bg-background/95 backdrop-blur-md">
-            <div className="mx-auto max-w-7xl px-5 py-6 sm:px-8">
+            <div className="w-full px-5 py-6 sm:px-8 lg:px-10">
               {/* main nav — shown wherever the inline bar nav is hidden (< lg) */}
               <div className="lg:hidden">
                 <p className="px-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">

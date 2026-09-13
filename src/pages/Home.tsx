@@ -10,7 +10,7 @@ export function Home() {
       <Hero />
       <Clients />
       <Services />
-      <div className="mx-auto max-w-7xl px-5 pb-4 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 pb-4 sm:px-8">
         <TrustBar />
       </div>
       <Contact />

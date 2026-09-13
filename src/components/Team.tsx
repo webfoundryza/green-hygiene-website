@@ -19,7 +19,7 @@ function initials(name: string) {
 export function Team() {
   return (
     <section id="team" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
             The people

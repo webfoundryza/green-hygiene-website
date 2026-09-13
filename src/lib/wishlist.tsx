@@ -6,10 +6,10 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { products } from "@/data/products"
+import { products, refillProducts } from "@/data/products"
 
 const STORAGE_KEY = "gh_wishlist"
-const validIds = new Set(products.map((p) => p.id))
+const validIds = new Set([...products, ...refillProducts].map((p) => p.id))
 
 type WishlistValue = {
   ids: string[]

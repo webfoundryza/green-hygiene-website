@@ -13,7 +13,7 @@ function FacebookIcon({ className }: { className?: string }) {
 export function Footer() {
   return (
     <footer className="border-t border-border bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8">
         <div className="grid gap-10 md:grid-cols-3">
           <div>
             <Link to="/">
