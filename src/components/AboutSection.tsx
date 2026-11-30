@@ -70,6 +70,17 @@ export function AboutSection() {
               </li>
             ))}
           </ul>
+          <figure className="mt-5 overflow-hidden rounded-2xl border border-border">
+            <img
+              src="/brand/cover.jpg"
+              alt="A clean commercial washroom with a row of basins, wall-mounted soap dispensers and a hand dryer"
+              width={1920}
+              height={620}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[16/7] w-full object-cover"
+            />
+          </figure>
           <blockquote className="mt-5 rounded-2xl bg-forest p-6 text-white">
             <p className="text-lg font-semibold">“{company.tagline}”</p>
             <p className="mt-1 text-sm text-forest-muted">{company.punch} — washroom hygiene across Cape Town.</p>

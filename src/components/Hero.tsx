@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button"
 import { company, hero, stats } from "@/data/site"
 import { CountUp } from "@/components/CountUp"
 import { RotatingWord } from "@/components/RotatingWord"
+import { HeroTree } from "@/components/HeroTree"
 import { useParallax } from "@/lib/useParallax"
 
 export function Hero() {
   const blobs = useParallax<HTMLDivElement>(0.25)
-  const photo = useParallax<HTMLDivElement>(-0.06)
+  const photo = useParallax<HTMLDivElement>(-0.05)
   const words = hero.rotatingWords.length ? hero.rotatingWords : ["more than clean"]
 
   return (
@@ -74,24 +75,13 @@ export function Hero() {
           <p className="mt-5 text-sm font-medium text-muted-foreground">{hero.trustLine}</p>
         </div>
 
-        {/* visual */}
+        {/* visual: the growing hygiene tree */}
         <div className="relative">
           <div ref={photo} className="will-change-transform">
-            <div className="absolute -inset-3 -z-10 rounded-[2rem] brand-swoosh opacity-20 blur-2xl" aria-hidden />
-            <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-xl">
-              <div className="h-2.5 w-full brand-swoosh" aria-hidden />
-              <img
-                src="/brand/cover.jpg"
-                alt="A clean commercial washroom with a row of basins, wall-mounted soap dispensers and a hand dryer"
-                width={1920}
-                height={620}
-                fetchPriority="high"
-                className="aspect-[4/3] w-full object-cover"
-              />
-            </div>
+            <HeroTree className="mx-auto max-w-[560px]" />
           </div>
 
-          <dl className="relative mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className="relative -mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {stats.map((s) => (
               <div
                 key={s.label}

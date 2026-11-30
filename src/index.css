@@ -276,3 +276,95 @@
   }
   .animate-bubble { opacity: 0 !important; }
 }
+
+/* ── Growing tree (hero + services) ──────────────────────────────────────── */
+
+/* SVG paths with pathLength="1" draw themselves in. */
+@keyframes tree-draw {
+  to { stroke-dashoffset: 0; }
+}
+.tree-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tree-draw var(--dur, 1.1s) cubic-bezier(0.45, 0, 0.2, 1) var(--d, 0s) forwards;
+}
+
+/* Leaves and fruit spring open from their base. */
+@keyframes leaf-pop {
+  0%   { transform: scale(0) rotate(-25deg); }
+  70%  { transform: scale(1.12) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+.leaf-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(0);
+  animation: leaf-pop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
+}
+
+@keyframes blob-pop {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+.blob-pop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(0);
+  animation: blob-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+}
+
+@keyframes fruit-drop {
+  0%   { transform: translateY(-14px) scale(0); opacity: 0; }
+  60%  { transform: translateY(3px) scale(1.08); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+.fruit-drop {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  opacity: 0;
+  animation: fruit-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) forwards;
+}
+
+@keyframes tree-fade-up {
+  from { opacity: 0; transform: translate(var(--tx, 0), 8px); }
+  to   { opacity: 1; transform: translate(var(--tx, 0), 0); }
+}
+.tree-label {
+  opacity: 0;
+  transform: translate(var(--tx, 0), 0);
+  animation: tree-fade-up 0.5s ease-out var(--d, 0s) forwards;
+}
+
+/* Gentle wind sway for the canopy, pivoting at the trunk base. */
+@keyframes canopy-sway {
+  0%, 100% { transform: rotate(-1.1deg); }
+  50%      { transform: rotate(1.1deg); }
+}
+.canopy-sway {
+  transform-box: view-box;
+  transform-origin: 280px 570px;
+  animation: canopy-sway 7s ease-in-out 2.4s infinite;
+}
+
+/* Services trunk: grows with scroll progress (--p, set from JS). */
+.trunk-fill {
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+
+/* Branch-node leaf pop for the services timeline (toggled by .is-in). */
+.branch-node { transform: scale(0) rotate(-30deg); transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.is-in .branch-node { transform: scale(1) rotate(0); }
+.branch-line { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.7s ease-out 0.1s; }
+.is-in .branch-line { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tree-draw { animation: none; stroke-dashoffset: 0; }
+  .leaf-pop, .blob-pop { animation: none; transform: none; }
+  .fruit-drop, .tree-label { animation: none; opacity: 1; transform: translate(var(--tx, 0), 0); }
+  .fruit-drop { transform: none; }
+  .canopy-sway { animation: none; }
+  .trunk-fill { transform: none; }
+  .branch-node { transition: none; transform: none; }
+  .branch-line { transition: none; stroke-dashoffset: 0; }
+}
