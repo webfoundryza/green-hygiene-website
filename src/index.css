@@ -346,6 +346,17 @@
   animation: canopy-sway 7s ease-in-out 2.4s infinite;
 }
 
+/* The logo fruit: after it lands, a gentle bob (part of the sway). Hover lifts it. */
+@keyframes crown-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+.crown-fruit {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: crown-bob 4.5s ease-in-out 3.4s infinite;
+}
+
 /* Services trunk: grows with scroll progress (--p, set from JS). */
 .trunk-fill {
   transform-origin: top;
@@ -363,7 +374,7 @@
   .leaf-pop, .blob-pop { animation: none; transform: none; }
   .fruit-drop, .tree-label { animation: none; opacity: 1; transform: translate(var(--tx, 0), 0); }
   .fruit-drop { transform: none; }
-  .canopy-sway { animation: none; }
+  .canopy-sway, .crown-fruit { animation: none; }
   .trunk-fill { transform: none; }
   .branch-node { transition: none; transform: none; }
   .branch-line { transition: none; stroke-dashoffset: 0; }

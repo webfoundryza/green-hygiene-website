@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // in that service's accent colour. Purely decorative: the services are listed
 // properly (and accessibly) in the Services section.
 
-const TRUNK = "M280 572 C 285 505, 272 440, 280 372 S 284 262, 280 196"
+const TRUNK = "M280 572 C 285 505, 272 440, 280 372 S 282 282, 280 244"
 
 type Branch = { d: string; start: number; end: [number, number]; side: "l" | "r" }
 const BRANCHES: Branch[] = [
@@ -22,6 +22,10 @@ const BRANCHES: Branch[] = [
 ]
 
 // leaf: base at (0,0), tip at (0,-46)
+// Emblem artwork is 68 × 80 px (the largest version available); shown ~1.4×.
+const EMBLEM_W = 94
+const EMBLEM_H = 110
+
 const LEAF = "M0 0 C 15 -9, 19 -30, 0 -46 C -19 -30, -15 -9, 0 0 Z"
 const LEAF_COLOURS = ["#4faf3e", "#8dc63f", "#3a8c2c", "#6cbf45", "#2f7a23"]
 
@@ -43,7 +47,7 @@ const LEAVES: Leaf[] = (() => {
       angles: b.side === "l" ? [-80, -40, -5, 30] : [80, 40, 5, -30],
       t: 1.15 + i * 0.12,
     })),
-    { at: [280, 196], angles: [-60, -25, 0, 25, 60], t: 1.9 },
+    { at: [280, 252], angles: [-78, -48, 48, 78], t: 1.9 },
   ]
   clusters.forEach((c, ci) =>
     c.angles.forEach((a, ai) =>
@@ -90,11 +94,11 @@ const ROOTS = [
 ]
 
 const BUBBLES = [
-  { x: 230, y: 250, r: 5, dur: "4.2s", delay: "2.6s" },
-  { x: 318, y: 230, r: 7, dur: "5s", delay: "3.2s" },
+  { x: 168, y: 250, r: 5, dur: "4.2s", delay: "2.6s" },
+  { x: 404, y: 236, r: 7, dur: "5s", delay: "3.2s" },
   { x: 182, y: 330, r: 4, dur: "3.8s", delay: "3.8s" },
   { x: 392, y: 300, r: 6, dur: "4.6s", delay: "2.9s" },
-  { x: 280, y: 170, r: 5, dur: "4.4s", delay: "4.1s" },
+  { x: 452, y: 170, r: 5, dur: "4.4s", delay: "4.1s" },
 ]
 
 export function HeroTree({ className }: { className?: string }) {
@@ -153,6 +157,11 @@ export function HeroTree({ className }: { className?: string }) {
             <stop offset="0" stopColor="#8dc63f" stopOpacity="0.32" />
             <stop offset="0.55" stopColor="#5bc2e7" stopOpacity="0.12" />
             <stop offset="1" stopColor="#5bc2e7" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="gh-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
+            <stop offset="0.6" stopColor="#fff" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="gh-shine" cx="35%" cy="35%" r="65%">
             <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
@@ -228,6 +237,21 @@ export function HeroTree({ className }: { className?: string }) {
                 </g>
               )
             })}
+
+            {/* the crowning fruit: Green Hygiene's own emblem (real artwork, not redrawn) */}
+            <g className="crown-fruit">
+              <circle cx="280" cy="196" r="68" fill="url(#gh-halo)" className="blob-pop" style={{ "--d": "2.5s" } as React.CSSProperties} />
+              <g className="fruit-drop" style={{ "--d": "2.65s" } as React.CSSProperties}>
+                <image
+                  href="/brand/emblem.png"
+                  x={280 - EMBLEM_W / 2}
+                  y={254 - EMBLEM_H}
+                  width={EMBLEM_W}
+                  height={EMBLEM_H}
+                  preserveAspectRatio="xMidYMid meet"
+                />
+              </g>
+            </g>
           </g>
         </g>
 
@@ -257,15 +281,17 @@ export function HeroTree({ className }: { className?: string }) {
           if (!s) return null
           const [x, y] = b.end
           const left = b.side === "l"
+          // the top pair sit beside their fruit, keeping the logo fruit clear
+          const outward = i >= BRANCHES.length - 2
           return (
             <span
               key={s.title}
               className="tree-label absolute whitespace-nowrap rounded-full border border-border bg-background/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur"
               style={
                 {
-                  left: `${((x + (left ? 6 : -6)) / 560) * 100}%`,
-                  top: `${((y + 70) / 600) * 100}%`,
-                  "--tx": "-50%",
+                  left: `${((x + (outward ? (left ? -18 : 18) : left ? 6 : -6)) / 560) * 100}%`,
+                  top: `${((y + (outward ? 30 : 70)) / 600) * 100}%`,
+                  "--tx": outward ? (left ? "-100%" : "0%") : "-50%",
                   "--d": `${2.3 + i * 0.1}s`,
                 } as React.CSSProperties
               }
