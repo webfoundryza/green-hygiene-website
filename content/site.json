@@ -28,6 +28,13 @@
     "secondaryCta": "Shop dispensers",
     "trustLine": "We Mean Business — trusted by Old Mutual, Pick n Pay & more."
   },
+  "treeSign": {
+    "eyebrow": "Freshly picked",
+    "headline": "Hygiene that grows on you.",
+    "body": "Dispensers, refills and services, ripe for your washrooms.",
+    "shopCta": "Pick from the shop",
+    "enquireCta": "Request a service"
+  },
   "servicesSection": {
     "eyebrow": "What we do",
     "title": "Complete washroom hygiene, handled",

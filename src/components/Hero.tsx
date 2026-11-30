@@ -5,15 +5,48 @@ import { company, hero, stats } from "@/data/site"
 import { CountUp } from "@/components/CountUp"
 import { RotatingWord } from "@/components/RotatingWord"
 import { HeroTree } from "@/components/HeroTree"
+import { TreeSign } from "@/components/TreeSign"
+import { useTreeIntro } from "@/lib/useTreeIntro"
+import { cn } from "@/lib/utils"
 import { useParallax } from "@/lib/useParallax"
 
 export function Hero() {
   const blobs = useParallax<HTMLDivElement>(0.25)
   const photo = useParallax<HTMLDivElement>(-0.05)
   const words = hero.rotatingWords.length ? hero.rotatingWords : ["more than clean"]
+  const { phase, flipRef, skip } = useTreeIntro()
+  const intro = phase === "intro"
 
   return (
-    <section id="top" className="relative overflow-hidden" aria-labelledby="hero-heading">
+    <section
+      id="top"
+      className={cn("relative", phase === "done" ? "overflow-hidden" : "overflow-visible")}
+      aria-labelledby="hero-heading"
+    >
+      {/* intro backdrop: plain stage for the tree, fades away as it zooms out */}
+      {phase !== "done" && (
+        <div
+          className={cn(
+            "fixed inset-0 z-[60] bg-background transition-opacity duration-700",
+            phase === "settle" ? "pointer-events-none opacity-0" : "opacity-100"
+          )}
+          onClick={skip}
+          data-intro-backdrop
+          aria-hidden
+        >
+          <div className="absolute left-1/2 top-1/2 size-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(141,198,63,0.18),rgba(91,194,231,0.06)_55%,transparent_70%)]" />
+        </div>
+      )}
+      {intro && (
+        <button
+          type="button"
+          onClick={skip}
+          className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-border bg-background/90 px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm backdrop-blur hover:text-foreground"
+        >
+          Skip intro
+        </button>
+      )}
+
       {/* soft brand wash background (parallax) */}
       <div ref={blobs} className="pointer-events-none absolute inset-0 -z-10 will-change-transform" aria-hidden>
         <div className="absolute -left-24 -top-32 size-96 rounded-full bg-brand-green/20 blur-3xl" />
@@ -22,7 +55,7 @@ export function Hero() {
       </div>
 
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 [&>*]:min-w-0 px-4 pb-16 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-20">
-        <div>
+        <div className={phase === "settle" ? "hero-settle" : undefined}>
           <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-brand-green/10 px-4 py-1.5 text-sm font-medium text-brand-green-ink">
             <Sparkles className="size-4" aria-hidden />
             {hero.eyebrow}
@@ -77,11 +110,15 @@ export function Hero() {
 
         {/* visual: the growing hygiene tree */}
         <div className="relative">
-          <div ref={photo} className="will-change-transform">
-            <HeroTree className="mx-auto max-w-[560px]" />
+          <div ref={photo} className={cn("will-change-transform", phase !== "done" && "relative z-[70]")}>
+            <div ref={flipRef}>
+              <HeroTree className="mx-auto max-w-[560px]">
+                <TreeSign onNavigate={phase === "intro" ? skip : undefined} />
+              </HeroTree>
+            </div>
           </div>
 
-          <dl className="relative -mt-2 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <dl className={cn("relative mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4", phase === "settle" && "hero-settle")}>
             {stats.map((s) => (
               <div
                 key={s.label}

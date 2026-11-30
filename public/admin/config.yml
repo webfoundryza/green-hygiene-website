@@ -124,6 +124,19 @@ collections:
               - { name: secondaryCta, label: "Second button text", widget: string }
               - { name: trustLine, label: "Line under the buttons", widget: string }
 
+          # ── Home page: the sign hanging from the hero tree ───────────────
+          - name: treeSign
+            label: "Home · Tree sign (intro phrase)"
+            widget: object
+            collapsed: true
+            hint: "The sign that swings down from the tree during the intro, then stays on the tree in the hero."
+            fields:
+              - { name: eyebrow, label: "Small line above", widget: string }
+              - { name: headline, label: "Phrase", widget: string, hint: "Keep it short, e.g. Hygiene that grows on you." }
+              - { name: body, label: "Supporting line", widget: string, hint: "Hidden on small phones" }
+              - { name: shopCta, label: "Shop button text", widget: string }
+              - { name: enquireCta, label: "Enquiry button text", widget: string }
+
           # ── Home page: services section ("Add a service") ────────────────
           - name: servicesSection
             label: "Home · Services section"

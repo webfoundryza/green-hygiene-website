@@ -131,7 +131,7 @@ const FRUITS: { x: number; y: number }[] = [
   { x: 214, y: 300 },
 ]
 
-export function HeroTree({ className }: { className?: string }) {
+export function HeroTree({ className, children }: { className?: string; children?: React.ReactNode }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
@@ -173,7 +173,7 @@ export function HeroTree({ className }: { className?: string }) {
   const css = (v: Record<string, string>) => v as React.CSSProperties
 
   return (
-    <div ref={wrapRef} className={cn("relative select-none", className)}>
+    <div ref={wrapRef} className={cn("relative select-none [container-type:inline-size]", className)}>
       <svg
         viewBox="0 0 560 600"
         className={cn("block h-auto w-full overflow-visible", paused && "motion-paused")}
@@ -268,6 +268,14 @@ export function HeroTree({ className }: { className?: string }) {
               </g>
             ))}
 
+            {/* ropes the sign hangs from (attached to the two low limbs) */}
+            {children && (
+              <g fill="none" stroke="#7a5638" strokeWidth="2.5" strokeLinecap="round">
+                <path d="M214 384 L 162 416" pathLength={1} className="tree-draw" style={css({ "--d": "2.35s", "--dur": "0.35s" })} />
+                <path d="M340 364 L 398 416" pathLength={1} className="tree-draw" style={css({ "--d": "2.35s", "--dur": "0.35s" })} />
+              </g>
+            )}
+
             {/* logo fruit — hover one to see its service */}
             {FRUITS.map((f, i) => (
               <g key={`f${i}`} transform={`translate(${f.x - STEM_X * FRUIT_SCALE} ${f.y})`}>
@@ -332,13 +340,15 @@ export function HeroTree({ className }: { className?: string }) {
         })}
       </div>
 
+      {children}
+
       {!reduced && (
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
           aria-label={paused ? "Play tree animation" : "Pause tree animation"}
-          className="absolute bottom-2 right-2 inline-flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground backdrop-blur hover:text-foreground"
+          className="absolute right-2 top-2 inline-flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground backdrop-blur hover:text-foreground"
         >
           {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
         </button>
