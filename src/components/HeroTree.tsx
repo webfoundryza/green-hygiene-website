@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { services, type Accent } from "@/data/site"
+import { EMBLEM_PATHS, EMBLEM_VIEWBOX } from "@/data/emblem"
 import { useReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
@@ -22,9 +23,9 @@ const BRANCHES: Branch[] = [
 ]
 
 // leaf: base at (0,0), tip at (0,-46)
-// Emblem artwork is 68 × 80 px (the largest version available); shown ~1.4×.
+// Emblem drawn from vector paths (src/data/emblem.ts, 68 × 80 artboard).
 const EMBLEM_W = 94
-const EMBLEM_H = 110
+const EMBLEM_H = (EMBLEM_W / EMBLEM_VIEWBOX.width) * EMBLEM_VIEWBOX.height
 
 const LEAF = "M0 0 C 15 -9, 19 -30, 0 -46 C -19 -30, -15 -9, 0 0 Z"
 const LEAF_COLOURS = ["#4faf3e", "#8dc63f", "#3a8c2c", "#6cbf45", "#2f7a23"]
@@ -238,18 +239,15 @@ export function HeroTree({ className }: { className?: string }) {
               )
             })}
 
-            {/* the crowning fruit: Green Hygiene's own emblem (real artwork, not redrawn) */}
+            {/* the crowning fruit: the Green Hygiene emblem, as vector paths (crisp at any size) */}
             <g className="crown-fruit">
               <circle cx="280" cy="196" r="68" fill="url(#gh-halo)" className="blob-pop" style={{ "--d": "2.5s" } as React.CSSProperties} />
               <g className="fruit-drop" style={{ "--d": "2.65s" } as React.CSSProperties}>
-                <image
-                  href="/brand/emblem.png"
-                  x={280 - EMBLEM_W / 2}
-                  y={254 - EMBLEM_H}
-                  width={EMBLEM_W}
-                  height={EMBLEM_H}
-                  preserveAspectRatio="xMidYMid meet"
-                />
+                <g transform={`translate(${280 - EMBLEM_W / 2} ${254 - EMBLEM_H}) scale(${EMBLEM_W / EMBLEM_VIEWBOX.width})`}>
+                  {EMBLEM_PATHS.map((p) => (
+                    <path key={p.name} d={p.d} fill={p.fill} />
+                  ))}
+                </g>
               </g>
             </g>
           </g>
