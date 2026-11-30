@@ -398,6 +398,24 @@
 }
 .hero-settle { animation: hero-settle 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+@keyframes hero-slide-left {
+  from { transform: translateX(-40px); }
+  to   { transform: translateX(0); }
+}
+@keyframes hero-slide-right {
+  from { transform: translateX(40px); }
+  to   { transform: translateX(0); }
+}
+.hero-slide-left { animation: hero-slide-left 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+.hero-slide-right { animation: hero-slide-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+
+/* Intro phrase: pops up as the fruit land. */
+@keyframes intro-caption {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.intro-caption { animation: intro-caption 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s both; }
+
 /* Picking a fruit: it drops toward the sign, then regrows on the branch. */
 @keyframes fruit-pick {
   0%   { transform: translateY(0) scale(1); opacity: 1; }
@@ -457,7 +475,7 @@
   .grow-from, .trunk-grow { animation: none; transform: none; }
   .sign-drop { animation: none; opacity: 1; transform: none; }
   .fruit-pick, .sign-bump, .hint-pop { animation: none; }
-  .hero-settle { animation: none; }
+  .hero-settle, .hero-slide-left, .hero-slide-right, .intro-caption { animation: none; }
   .trunk-fill { transform: none; }
   .branch-node { transition: none; transform: none; }
   .branch-line { transition: none; stroke-dashoffset: 0; }

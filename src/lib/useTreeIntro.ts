@@ -42,12 +42,12 @@ export function useTreeIntro() {
     const r = el.getBoundingClientRect()
     const vw = window.innerWidth
     const vh = window.innerHeight
-    const s = Math.min((vh * 0.8) / r.height, (vw * 0.94) / r.width, 1.9)
-    // centre on what you actually see: canopy top (~12%) to the bottom of the
-    // hanging sign (~104%), i.e. the point 58% down the tree box
+    const s = Math.min((vh * 0.72) / r.height, (vw * 0.94) / r.width, 1.9)
+    // centre on what you see (canopy top ~12% to ground ~97%), nudged up
+    // so the intro phrase fits underneath
     const tx = vw / 2 - (r.left + r.width / 2)
-    const ty = vh / 2 - (r.top + r.height * 0.58)
-    el.style.transformOrigin = "50% 58%"
+    const ty = vh * 0.44 - (r.top + r.height * 0.54)
+    el.style.transformOrigin = "50% 54%"
     el.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`
   }, [phase])
 

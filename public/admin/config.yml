@@ -124,18 +124,22 @@ collections:
               - { name: secondaryCta, label: "Second button text", widget: string }
               - { name: trustLine, label: "Line under the buttons", widget: string }
 
-          # ── Home page: the sign hanging from the hero tree ───────────────
-          - name: treeSign
-            label: "Home · Tree sign (intro phrase)"
+          # ── Home page: landing (around the tree) ─────────────────────────
+          - name: landing
+            label: "Home · Landing (tree, shop card, basket card)"
             widget: object
             collapsed: true
-            hint: "The sign that swings down from the tree during the intro, then stays on the tree in the hero."
+            hint: "Copy around the tree on the home page. The headline also pops up during the intro."
             fields:
-              - { name: eyebrow, label: "Small line above", widget: string }
-              - { name: headline, label: "Phrase", widget: string, hint: "Keep it short, e.g. Hygiene that grows on you." }
-              - { name: body, label: "Supporting line", widget: string, hint: "Hidden on small phones" }
-              - { name: shopCta, label: "Shop button text", widget: string }
-              - { name: enquireCta, label: "Enquiry button text", widget: string }
+              - { name: headlineStart, label: "Headline (start)", widget: string, hint: "e.g. Hygiene that" }
+              - { name: headlineAccent, label: "Headline (coloured end)", widget: string, hint: "e.g. grows on you." }
+              - { name: subline, label: "Line under the headline", widget: text }
+              - { name: shopTitle, label: "Shop card title", widget: string }
+              - { name: shopBody, label: "Shop card text", widget: text }
+              - { name: shopCta, label: "Shop card button", widget: string }
+              - { name: basketTitle, label: "Basket card title", widget: string }
+              - { name: basketEmpty, label: "Basket card text (nothing picked yet)", widget: text }
+              - { name: enquireCta, label: "Basket card button", widget: string }
 
           # ── Home page: services section ("Add a service") ────────────────
           - name: servicesSection

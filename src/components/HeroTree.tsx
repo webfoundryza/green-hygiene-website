@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { services } from "@/data/site"
 import { EMBLEM_PATHS } from "@/data/emblem"
+import { FRUIT_COLOURS } from "@/data/fruit"
 import { useReducedMotion } from "@/lib/motion"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
@@ -117,7 +118,6 @@ const TUFTS = [
 
 // ── Logo fruit ──────────────────────────────────────────────────────────────
 // The Green Hygiene emblem, each fruit in a single brand colour.
-const FRUIT_COLOURS = ["#b81c59", "#3fa9d6", "#4cb042"] // cherry, blue, green
 const FRUIT_W = 50
 const FRUIT_SCALE = FRUIT_W / 68
 const FRUIT_H = 80 * FRUIT_SCALE
@@ -132,7 +132,7 @@ const FRUITS: { x: number; y: number }[] = [
   { x: 214, y: 300 },
 ]
 
-export function HeroTree({ className, children }: { className?: string; children?: React.ReactNode }) {
+export function HeroTree({ className }: { className?: string }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
@@ -305,14 +305,6 @@ export function HeroTree({ className, children }: { className?: string; children
               </g>
             ))}
 
-            {/* ropes the sign hangs from (attached to the two low limbs) */}
-            {children && (
-              <g fill="none" stroke="#7a5638" strokeWidth="2.5" strokeLinecap="round">
-                <path d="M214 384 L 162 416" pathLength={1} className="tree-draw" style={css({ "--d": "2.35s", "--dur": "0.35s" })} />
-                <path d="M340 364 L 398 416" pathLength={1} className="tree-draw" style={css({ "--d": "2.35s", "--dur": "0.35s" })} />
-              </g>
-            )}
-
             {/* logo fruit — each one is a service you can pick */}
             {FRUITS.map((f, i) => {
               const title = labelled[i]?.title
@@ -430,8 +422,6 @@ export function HeroTree({ className, children }: { className?: string; children
           <span className="absolute left-1/2 top-full size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand-green-ink" />
         </div>
       )}
-
-      {children}
 
       {!reduced && (
         <button

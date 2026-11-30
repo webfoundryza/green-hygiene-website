@@ -28,12 +28,16 @@
     "secondaryCta": "Shop dispensers",
     "trustLine": "We Mean Business — trusted by Old Mutual, Pick n Pay & more."
   },
-  "treeSign": {
-    "eyebrow": "Freshly picked",
-    "headline": "Hygiene that grows on you.",
-    "body": "Dispensers, refills and services, ripe for your washrooms.",
+  "landing": {
+    "headlineStart": "Hygiene that",
+    "headlineAccent": "grows on you.",
+    "subline": "Dispensers, refills and washroom services, freshly picked for Cape Town businesses.",
+    "shopTitle": "Shop the harvest",
+    "shopBody": "Dispensers, soap, paper and refills, shipped from our Cape Town warehouse.",
     "shopCta": "Pick from the shop",
-    "enquireCta": "Request a service"
+    "basketTitle": "Your picks",
+    "basketEmpty": "Tap a fruit on the tree to add that service to your quote.",
+    "enquireCta": "Request a free quote"
   },
   "servicesSection": {
     "eyebrow": "What we do",

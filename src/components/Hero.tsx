@@ -1,7 +1,7 @@
 import { ChevronDown, Sparkles } from "lucide-react"
-import { hero } from "@/data/site"
+import { hero, landing } from "@/data/site"
 import { HeroTree } from "@/components/HeroTree"
-import { TreeSign } from "@/components/TreeSign"
+import { BasketCard, PicksBar, ShopCard } from "@/components/HeroCards"
 import { useTreeIntro } from "@/lib/useTreeIntro"
 import { cn } from "@/lib/utils"
 
@@ -46,7 +46,7 @@ export function Hero() {
       id="top"
       aria-label="Welcome to Green Hygiene"
       className={cn(
-        "relative flex min-h-[calc(100svh-5rem)] flex-col items-center justify-start px-2 pb-16 pt-6 sm:justify-center sm:px-4 sm:pb-20 sm:pt-14",
+        "relative flex min-h-[calc(100svh-5rem)] flex-col items-center justify-center px-4 pb-14 pt-8 sm:px-6 lg:pb-16 lg:pt-10",
         phase === "done" ? "overflow-hidden" : "overflow-visible"
       )}
     >
@@ -76,6 +76,20 @@ export function Hero() {
         </button>
       )}
 
+      {/* intro: the phrase pops up under the centred tree, then hands over to the headline */}
+      {phase !== "done" && (
+        <p
+          className={cn(
+            "pointer-events-none fixed inset-x-4 bottom-[13vh] z-[80] text-center text-3xl font-semibold tracking-tight text-foreground transition-opacity duration-500 sm:text-5xl",
+            // the pop-in animation would pin opacity, so drop it when fading out
+            phase === "intro" ? "intro-caption" : "opacity-0"
+          )}
+          aria-hidden
+        >
+          {landing.headlineStart} <span className="text-gradient-brand">{landing.headlineAccent}</span>
+        </p>
+      )}
+
       <p
         className={cn(
           "relative z-10 inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-white/80 px-4 py-1.5 text-sm font-medium text-brand-green-ink backdrop-blur",
@@ -86,14 +100,25 @@ export function Hero() {
         {hero.eyebrow}
       </p>
 
-      {/* the tree: the centrepiece (and the intro's star) */}
-      <div className={cn("relative mt-4 w-full", phase !== "done" ? "z-[70]" : "z-10")}>
-        <div ref={flipRef}>
-          <HeroTree className="mx-auto w-[min(100%,560px,calc((100svh-15rem)*0.82))] min-w-[300px]">
-            <TreeSign onNavigate={intro ? skip : undefined} />
-          </HeroTree>
-        </div>
+      <div className={cn("relative z-10 mx-auto mt-4 max-w-3xl text-center", phase === "settle" && "hero-settle")}>
+        <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          {landing.headlineStart} <span className="text-gradient-brand">{landing.headlineAccent}</span>
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground sm:text-lg">{landing.subline}</p>
       </div>
+
+      <div className="relative mx-auto mt-4 grid w-full max-w-[1360px] grid-cols-1 items-center gap-6 md:grid-cols-2 xl:mt-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,540px)_minmax(0,1fr)] xl:gap-10 [&>*]:min-w-0">
+        {/* the tree: the centrepiece (and the intro's star) */}
+        <div className={cn("relative order-1 md:col-span-2 xl:order-2 xl:col-span-1", phase !== "done" ? "z-[70]" : "z-10")}>
+          <div ref={flipRef}>
+            <HeroTree className="mx-auto w-[min(100%,540px,calc((100svh-19rem)*0.92))] min-w-[280px]" />
+          </div>
+        </div>
+        <BasketCard className={cn("order-2 w-full max-w-md justify-self-center md:justify-self-end xl:order-3 xl:max-w-sm xl:justify-self-start", phase === "settle" && "hero-slide-right")} />
+        <ShopCard className={cn("order-3 w-full max-w-md justify-self-center md:justify-self-start xl:order-1 xl:max-w-sm xl:justify-self-end", phase === "settle" && "hero-slide-left")} />
+      </div>
+
+      <PicksBar />
 
       <a
         href="#explore"

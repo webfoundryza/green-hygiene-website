@@ -12,7 +12,7 @@ import siteJson from "../../content/site.json"
 // All copy below lives in content/site.json and is editable in the /admin CMS.
 export const company = siteJson.company
 export const hero = siteJson.hero
-export const treeSign = siteJson.treeSign
+export const landing = siteJson.landing
 export const servicesSection = siteJson.servicesSection
 export const liveRefill = siteJson.liveRefill
 export const refillPlanner = siteJson.refillPlanner
