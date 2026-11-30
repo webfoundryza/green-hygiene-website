@@ -1,6 +1,5 @@
 import { Hero } from "@/components/Hero"
 import { Clients } from "@/components/Clients"
-import { Services } from "@/components/Services"
 import { ShopTeaser } from "@/components/ShopTeaser"
 import { RefillsShowcase } from "@/components/RefillsShowcase"
 import { AboutSection } from "@/components/AboutSection"
@@ -11,8 +10,9 @@ export function Home() {
   return (
     <>
       <Hero />
-      <Clients />
-      <Services />
+      <div id="explore" className="scroll-mt-20">
+        <Clients />
+      </div>
       <ShopTeaser />
       <RefillsShowcase />
       <AboutSection />

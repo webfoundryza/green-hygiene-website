@@ -11,6 +11,7 @@ import { WishlistProvider } from "@/lib/wishlist"
 import { ServiceSelectionProvider } from "@/lib/serviceSelection"
 import { Home } from "@/pages/Home"
 import { ShopPage } from "@/pages/ShopPage"
+import { ServicesPage } from "@/pages/ServicesPage"
 import { About } from "@/pages/About"
 import { WishlistPage } from "@/pages/WishlistPage"
 import { RefillsPage } from "@/pages/RefillsPage"
@@ -31,6 +32,7 @@ function PageRoutes() {
     >
       <Routes location={location}>
         <Route path="/" element={<Home />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/shop" element={<ShopPage />} />
         <Route path="/refills" element={<RefillsPage />} />
         <Route path="/about" element={<About />} />

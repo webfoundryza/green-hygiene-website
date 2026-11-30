@@ -23,7 +23,7 @@ export const trustPoints = siteJson.trustPoints
 export type NavItem = { label: string; to: string; hash?: string }
 
 export const nav: NavItem[] = [
-  { label: "Services", to: "/", hash: "#services" },
+  { label: "Services", to: "/services" },
   { label: "Shop", to: "/shop" },
   { label: "Refills", to: "/refills" },
   { label: "About", to: "/about" },

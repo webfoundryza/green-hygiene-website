@@ -3,6 +3,7 @@ import { Pause, Play } from "lucide-react"
 import { services } from "@/data/site"
 import { EMBLEM_PATHS } from "@/data/emblem"
 import { useReducedMotion } from "@/lib/motion"
+import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
 
 // ── Geometry helpers (viewBox 560 × 600) ────────────────────────────────────
@@ -135,6 +136,42 @@ export function HeroTree({ className, children }: { className?: string; children
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
   const [hover, setHover] = useState<number | null>(null)
+  const { has, toggle } = useServiceSelection()
+  const [pickKey, setPickKey] = useState<Record<number, number>>({})
+  const [hintGone, setHintGone] = useState(false)
+  const [hintReady, setHintReady] = useState(false)
+  const showHint = hintReady && !hintGone
+
+  // Show the "tap a fruit" nudge once, after the sign has landed, for a few seconds.
+  useEffect(() => {
+    let seen = false
+    try {
+      seen = !!localStorage.getItem("gh_fruit_hint_seen")
+    } catch {
+      /* ignore */
+    }
+    if (seen) return
+    const on = window.setTimeout(() => setHintReady(true), reduced ? 600 : 5600)
+    const off = window.setTimeout(() => setHintGone(true), reduced ? 7000 : 11600)
+    return () => {
+      clearTimeout(on)
+      clearTimeout(off)
+    }
+  }, [reduced])
+
+  function pick(i: number) {
+    const title = services[i]?.title
+    if (!title) return
+    const adding = !has(title)
+    toggle(title)
+    if (adding && !reduced) setPickKey((k) => ({ ...k, [i]: Date.now() }))
+    setHintGone(true)
+    try {
+      localStorage.setItem("gh_fruit_hint_seen", "1")
+    } catch {
+      /* ignore */
+    }
+  }
   const wrapRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<SVGGElement>(null)
 
@@ -276,51 +313,93 @@ export function HeroTree({ className, children }: { className?: string; children
               </g>
             )}
 
-            {/* logo fruit — hover one to see its service */}
-            {FRUITS.map((f, i) => (
-              <g key={`f${i}`} transform={`translate(${f.x - STEM_X * FRUIT_SCALE} ${f.y})`}>
-                <g className="fruit-drop" style={css({ "--d": `${2.0 + i * 0.12}s` })}>
-                  <g className="fruit-swing" style={css({ "--sd": `${-(i * 0.7)}s` })}>
-                    <g
-                      onPointerEnter={() => setHover(i)}
-                      onPointerLeave={() => setHover((h) => (h === i ? null : h))}
-                      style={{
-                        transformBox: "fill-box",
-                        transformOrigin: "50% 0%",
-                        transform: hover === i ? "scale(1.18)" : "scale(1)",
-                        transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)",
-                      }}
-                    >
-                      <path d={`M${STEM_X * FRUIT_SCALE} -8 L${STEM_X * FRUIT_SCALE} 3`} stroke="#4a3220" strokeWidth="2.4" strokeLinecap="round" />
-                      <g transform={`scale(${FRUIT_SCALE})`}>
-                        {/* soft shadow */}
-                        <g transform="translate(2.5 4)" opacity="0.28">
-                          {EMBLEM_PATHS.map((p) => (
-                            <path key={`s${p.name}`} d={p.d} fill="#0f2a17" stroke="#0f2a17" strokeWidth={7} strokeLinejoin="round" />
-                          ))}
+            {/* logo fruit — each one is a service you can pick */}
+            {FRUITS.map((f, i) => {
+              const title = labelled[i]?.title
+              const picked = !!title && has(title)
+              const lift = hover === i
+              return (
+                <g key={`f${i}`} transform={`translate(${f.x - STEM_X * FRUIT_SCALE} ${f.y})`}>
+                  <g className="fruit-drop" style={css({ "--d": `${2.0 + i * 0.12}s` })}>
+                    <g className="fruit-swing" style={css({ "--sd": `${-(i * 0.7)}s` })}>
+                      {/* re-keyed on each pick so the drop-and-regrow plays again */}
+                      <g key={pickKey[i] ?? 0} className={pickKey[i] ? "fruit-pick" : undefined}>
+                        <g
+                          style={{
+                            transformBox: "fill-box",
+                            transformOrigin: "50% 0%",
+                            transform: lift ? "scale(1.18)" : "scale(1)",
+                            transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                          }}
+                        >
+                          <path d={`M${STEM_X * FRUIT_SCALE} -8 L${STEM_X * FRUIT_SCALE} 3`} stroke="#4a3220" strokeWidth="2.4" strokeLinecap="round" />
+                          <g transform={`scale(${FRUIT_SCALE})`}>
+                            <g transform="translate(2.5 4)" opacity="0.28">
+                              {EMBLEM_PATHS.map((p) => (
+                                <path key={`s${p.name}`} d={p.d} fill="#0f2a17" stroke="#0f2a17" strokeWidth={7} strokeLinejoin="round" />
+                              ))}
+                            </g>
+                            {EMBLEM_PATHS.map((p) => (
+                              <path key={`o${p.name}`} d={p.d} fill="#fff" stroke="#fff" strokeWidth={7} strokeLinejoin="round" />
+                            ))}
+                            {EMBLEM_PATHS.map((p) => (
+                              <path key={p.name} d={p.d} fill={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} />
+                            ))}
+                          </g>
+                          {/* picked: a tick badge */}
+                          {picked && (
+                            // position on the outer <g>: the pop animation's CSS transform
+                            // would otherwise replace the SVG transform attribute
+                            <g transform={`translate(${FRUIT_W - 2} ${FRUIT_H * 0.32})`}>
+                              <g className="leaf-pop" style={css({ "--d": "0.55s" })}>
+                                <circle r="10" fill="#2f7a23" stroke="#fff" strokeWidth="2.5" />
+                                <path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                              </g>
+                            </g>
+                          )}
                         </g>
-                        {/* white outline so the fruit reads against the leaves */}
-                        {EMBLEM_PATHS.map((p) => (
-                          <path key={`o${p.name}`} d={p.d} fill="#fff" stroke="#fff" strokeWidth={7} strokeLinejoin="round" />
-                        ))}
-                        {EMBLEM_PATHS.map((p) => (
-                          <path key={p.name} d={p.d} fill={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} />
-                        ))}
                       </g>
                     </g>
                   </g>
                 </g>
-              </g>
-            ))}
+              )
+            })}
           </g>
         </g>
       </svg>
 
-      {/* service name for the hovered fruit (decorative; services are listed below) */}
+      {/* real buttons over each fruit: tap / click / keyboard to pick a service */}
+      <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
+        {FRUITS.map((f, i) => {
+          const s = labelled[i]
+          if (!s) return null
+          const picked = has(s.title)
+          const cx = f.x - STEM_X * FRUIT_SCALE + FRUIT_W / 2
+          const cy = f.y + FRUIT_H / 2
+          return (
+            <button
+              key={s.title}
+              type="button"
+              aria-pressed={picked}
+              aria-label={picked ? `${s.title}: added to your request. Press to remove.` : `Pick ${s.title}: add it to your request`}
+              onClick={() => pick(i)}
+              onPointerEnter={() => setHover(i)}
+              onPointerLeave={() => setHover((h) => (h === i ? null : h))}
+              onFocus={() => setHover(i)}
+              onBlur={() => setHover((h) => (h === i ? null : h))}
+              className="fruit-hit absolute size-[max(44px,11cqw)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:outline-offset-0"
+              style={{ left: `${(cx / 560) * 100}%`, top: `${(cy / 600) * 100}%`, pointerEvents: "auto" }}
+            />
+          )
+        })}
+      </div>
+
+      {/* service name for the hovered / focused fruit */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         {FRUITS.map((f, i) => {
           const s = labelled[i]
           if (!s) return null
+          const picked = has(s.title)
           return (
             <span
               key={s.title}
@@ -334,11 +413,23 @@ export function HeroTree({ className, children }: { className?: string; children
                 transform: `translate(-50%, ${hover === i ? "0" : "-4px"})`,
               }}
             >
-              {s.title}
+              {picked ? `✓ ${s.title}` : `+ ${s.title}`}
             </span>
           )
         })}
       </div>
+
+      {/* one-time nudge toward the interaction */}
+      {showHint && (
+        <div
+          className="hint-pop pointer-events-none absolute z-10 whitespace-nowrap rounded-full bg-brand-green-ink px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg"
+          style={{ left: `${((FRUITS[0].x + 4) / 560) * 100}%`, top: `${((FRUITS[0].y - 34) / 600) * 100}%`, transform: "translateX(-50%)" }}
+          aria-hidden
+        >
+          Tap a fruit to add a service
+          <span className="absolute left-1/2 top-full size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand-green-ink" />
+        </div>
+      )}
 
       {children}
 
