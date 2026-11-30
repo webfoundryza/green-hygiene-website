@@ -29,7 +29,9 @@ function ServiceBranch({ s, index }: { s: Service; index: number }) {
     <li
       ref={ref}
       className={cn(
-        "relative pl-16 lg:grid lg:grid-cols-2 lg:pl-0",
+        // rows overlap on desktop (-mt-24), so the row itself must not catch
+        // clicks meant for the card above; only the card is interactive
+        "pointer-events-none relative pl-16 lg:grid lg:grid-cols-2 lg:pl-0",
         index > 0 && "lg:-mt-24",
         (inView || reduced) && "is-in"
       )}
@@ -73,7 +75,7 @@ function ServiceBranch({ s, index }: { s: Service; index: number }) {
 
       <article
         className={cn(
-          "group relative flex flex-col rounded-2xl border bg-card p-6 shadow-sm transition-[transform,box-shadow,border-color,opacity] duration-500 hover:shadow-xl motion-safe:hover:-translate-y-1.5",
+          "group pointer-events-auto relative flex flex-col rounded-2xl border bg-card p-6 shadow-sm transition-[transform,box-shadow,border-color,opacity] duration-500 hover:shadow-xl motion-safe:hover:-translate-y-1.5",
           right ? "lg:col-start-2 lg:ml-14" : "lg:col-start-1 lg:mr-14",
           added ? "border-brand-green-ink/60 ring-1 ring-brand-green-ink/30" : "border-border",
           a.ring,
