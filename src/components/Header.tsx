@@ -15,7 +15,7 @@ function WishlistButton() {
   return (
     <Link
       to="/wishlist"
-      className="relative inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-raspberry"
+      className="relative hidden size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-raspberry min-[360px]:inline-flex"
       aria-label={`Wishlist (${count} saved)`}
     >
       <Heart className="size-5.5" />
@@ -35,8 +35,10 @@ function CartButton() {
   const { count, setOpen } = useCart()
   return (
     <button
+      type="button"
       onClick={() => setOpen(true)}
-      className="relative inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
+      aria-haspopup="dialog"
+      className="relative inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-ink"
       aria-label={`Open cart (${count} items)`}
     >
       <ShoppingBag className="size-5.5" />
@@ -79,21 +81,23 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
-      <div className="grid h-20 w-full grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 py-3 sm:px-8 lg:px-10">
+      <div className="flex h-20 w-full items-center justify-between gap-3 px-4 py-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
         <Link to="/" className="flex shrink-0 items-center justify-self-start" aria-label="Green Hygiene — home">
           <img
             src="/brand/logo.png"
             alt="Green Hygiene"
-            className="h-11 w-auto sm:h-14"
+            width={446}
+            height={80}
+            className="h-8 w-auto max-w-none min-[400px]:h-10 sm:h-14"
           />
         </Link>
 
-        <nav className="hidden items-center gap-9 justify-self-center lg:flex lg:gap-12">
+        <nav aria-label="Main" className="hidden items-center gap-9 justify-self-center lg:flex lg:gap-12">
           {nav.map((item) => (
             <Link
               key={item.label}
               to={toTarget(item)}
-              className="text-lg font-medium text-foreground/80 transition-colors hover:text-brand-green-deep"
+              className="text-lg font-medium text-foreground/85 transition-colors hover:text-brand-green-ink"
             >
               {item.label}
             </Link>
@@ -104,9 +108,11 @@ export function Header() {
           <WishlistButton />
           <CartButton />
           <button
+            type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-deep"
-            aria-label="Open menu"
+            aria-controls="site-menu"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-brand-green/50 hover:text-brand-green-ink"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
@@ -123,7 +129,7 @@ export function Header() {
             tabIndex={-1}
             onClick={close}
           />
-          <div className="border-t border-border bg-background/95 backdrop-blur-md">
+          <div id="site-menu" className="border-t border-border bg-background/95 backdrop-blur-md">
             <div className="w-full px-5 py-6 sm:px-8 lg:px-10">
               {/* main nav — shown wherever the inline bar nav is hidden (< lg) */}
               <div className="lg:hidden">
@@ -141,6 +147,13 @@ export function Header() {
                       {item.label}
                     </Link>
                   ))}
+                  <Link
+                    to="/wishlist"
+                    onClick={close}
+                    className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-accent"
+                  >
+                    Wishlist
+                  </Link>
                 </div>
               </div>
 
@@ -154,7 +167,7 @@ export function Header() {
                   onClick={close}
                   className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand-green/50 hover:bg-accent"
                 >
-                  <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-deep">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-ink">
                     <ShoppingBag className="size-4" />
                   </span>
                   All products
@@ -166,7 +179,7 @@ export function Header() {
                     onClick={close}
                     className="flex items-center gap-3 rounded-xl border border-border px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-brand-green/50 hover:bg-accent"
                   >
-                    <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-deep">
+                    <span className="flex size-9 items-center justify-center rounded-lg bg-brand-green/10 text-brand-green-ink">
                       <c.icon className="size-4" />
                     </span>
                     {c.label}

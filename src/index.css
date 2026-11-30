@@ -44,6 +44,10 @@
     --color-brand-lime: var(--brand-lime);
     --color-brand-blue: var(--brand-blue);
     --color-brand-raspberry: var(--brand-raspberry);
+    --color-brand-green-ink: var(--brand-green-ink);
+    --color-forest: var(--forest);
+    --color-forest-2: var(--forest-2);
+    --color-forest-muted: var(--forest-muted);
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -60,6 +64,15 @@
     --brand-lime: #8dc63f;
     --brand-blue: #5bc2e7;
     --brand-raspberry: #c02060;
+    /* Text-safe green: brand-green-deep is 4.2:1 on white (fails AA for body
+       text), so small green text and primary buttons use this darker ink
+       (5.3:1 on white). Brand colours above are unchanged. */
+    --brand-green-ink: #2f7a23;
+    /* Dark "forest" surface for the refills section. Lime #8dc63f on it is
+       7.5:1, white is 15.4:1, forest-muted is 8.7:1. */
+    --forest: #0f2a17;
+    --forest-2: #163a20;
+    --forest-muted: #b8c7bc;
 
     --background: oklch(1 0 0);
     --foreground: oklch(0.21 0.02 150);
@@ -67,12 +80,12 @@
     --card-foreground: oklch(0.21 0.02 150);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.21 0.02 150);
-    --primary: #43a432;
+    --primary: #2f7a23;
     --primary-foreground: oklch(0.99 0 0);
     --secondary: oklch(0.96 0.02 150);
     --secondary-foreground: oklch(0.3 0.04 150);
     --muted: oklch(0.97 0.01 150);
-    --muted-foreground: oklch(0.5 0.02 150);
+    --muted-foreground: oklch(0.47 0.02 150);
     --accent: oklch(0.95 0.04 150);
     --accent-foreground: oklch(0.3 0.05 150);
     --destructive: oklch(0.577 0.245 27.325);
@@ -138,7 +151,13 @@
     }
   html {
     @apply font-sans;
-    scroll-behavior: smooth;
+    }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  :focus-visible {
+    outline: 3px solid var(--brand-green-ink);
+    outline-offset: 2px;
     }
   ::selection {
     background: var(--brand-lime);
@@ -155,11 +174,13 @@
   );
 }
 
+/* Text version of the swoosh. Uses darker stops than brand-swoosh so every
+   point of the gradient stays above 4.5:1 on white (brand blue alone is 2:1). */
 @utility text-gradient-brand {
   background-image: linear-gradient(
     90deg,
-    var(--brand-green-deep),
-    var(--brand-blue),
+    var(--brand-green-ink),
+    #1a7fa8,
     var(--brand-raspberry)
   );
   -webkit-background-clip: text;
@@ -197,16 +218,61 @@
 
 @keyframes marquee-left {
   from { transform: translateX(0); }
-  to   { transform: translateX(-25%); }
+  to   { transform: translateX(-50%); }
 }
 
-@utility animate-marquee-left {
-  animation: marquee-left 22s linear infinite;
+@utility animate-marquee {
+  animation: marquee-left 32s linear infinite;
 }
 
+/* Rotating hero word: each word slides up into place. */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@utility animate-word-in {
+  animation: word-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Foam bubbles rising inside the illustrative refill card. */
+@keyframes bubble-rise {
+  0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+  15%  { opacity: 0.9; }
+  100% { transform: translateY(-140px) scale(1.1); opacity: 0; }
+}
+
+@utility animate-bubble {
+  animation: bubble-rise var(--bubble-dur, 3.6s) ease-in infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+
+@keyframes foam-wobble {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50%      { transform: translateX(-6%) scaleY(1.08); }
+}
+
+@utility animate-foam {
+  animation: foam-wobble 4s ease-in-out infinite;
+}
+
+/* Paused state for any looping animation (marquee / bubbles). */
+@utility motion-paused {
+  animation-play-state: paused !important;
+  & * { animation-play-state: paused !important; }
+}
+
+/* Every animation above is decorative: switch them all off for people who
+   ask the OS for reduced motion. JS-driven motion (count-up, parallax,
+   rotating word, reveal) checks the same media query in code. */
 @media (prefers-reduced-motion: reduce) {
   .animate-badge-pop,
-  .animate-marquee-left {
+  .animate-marquee,
+  .animate-word-in,
+  .animate-bubble,
+  .animate-foam,
+  .animate-page-in {
     animation: none !important;
   }
+  .animate-bubble { opacity: 0 !important; }
 }

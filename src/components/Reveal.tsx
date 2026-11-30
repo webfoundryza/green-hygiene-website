@@ -1,13 +1,11 @@
 import { type ReactNode } from "react"
 import { useInView } from "@/lib/useInView"
-
-const prefersReduced = () =>
-  typeof window !== "undefined" &&
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+import { useReducedMotion } from "@/lib/motion"
+import { cn } from "@/lib/utils"
 
 /**
  * Fades + slides its children up the first time they scroll into view.
- * Respects prefers-reduced-motion (shows immediately, no animation).
+ * With reduced motion the content is shown immediately, unanimated.
  */
 export function Reveal({
   children,
@@ -18,16 +16,19 @@ export function Reveal({
   delay?: number
   className?: string
 }) {
+  const reduced = useReducedMotion()
   const { ref, inView } = useInView<HTMLDivElement>()
-  const shown = prefersReduced() || inView
+  const shown = reduced || inView
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-      } ${className}`}
-      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+      className={cn(
+        !reduced && "transition-[opacity,transform] duration-700 ease-out",
+        shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+        className
+      )}
+      style={{ transitionDelay: shown && !reduced ? `${Math.min(delay, 400)}ms` : "0ms" }}
     >
       {children}
     </div>

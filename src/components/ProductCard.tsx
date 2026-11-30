@@ -2,7 +2,9 @@ import { Heart, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { type Product } from "@/data/products"
-import { formatZar, useCart } from "@/lib/cart"
+import { useCart } from "@/lib/cart"
+import { formatZar } from "@/lib/format"
+import { ProductImage } from "@/components/ProductImage"
 import { useWishlist } from "@/lib/wishlist"
 
 export function ProductCard({ product }: { product: Product }) {
@@ -11,15 +13,16 @@ export function ProductCard({ product }: { product: Product }) {
   const saved = has(product.id)
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden border-border transition-all hover:-translate-y-1 hover:shadow-lg">
-      <div className="relative aspect-square bg-white">
-        <img
+    <Card className="group flex h-full flex-col overflow-hidden border-border transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
+      <div className="relative aspect-square overflow-hidden bg-white">
+        <ProductImage
           src={product.image}
-          alt={product.name}
-          className="size-full object-contain p-4"
-          loading="lazy"
+          alt={`${product.brand} ${product.name}`}
+          category={product.category}
+          className="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
         <button
+          type="button"
           onClick={() => toggle(product.id)}
           aria-pressed={saved}
           aria-label={
@@ -35,7 +38,7 @@ export function ProductCard({ product }: { product: Product }) {
         </button>
       </div>
       <CardContent className="flex flex-1 flex-col px-5">
-        <div className="text-xs font-semibold uppercase tracking-wider text-brand-green-deep">
+        <div className="text-xs font-semibold uppercase tracking-wider text-brand-green-ink">
           {product.brand}
         </div>
         <h3 className="mt-1 font-semibold leading-snug text-foreground">
@@ -50,7 +53,7 @@ export function ProductCard({ product }: { product: Product }) {
               {formatZar(product.price)}
             </div>
             <div className="text-xs text-muted-foreground">
-              ex VAT · code {product.code}
+              incl. VAT · {product.unit} · code {product.code}
             </div>
           </div>
           <Button

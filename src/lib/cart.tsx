@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useMemo,
   useState,
@@ -26,20 +27,12 @@ type CartContextValue = {
 
 const CartContext = createContext<CartContextValue | null>(null)
 
-export function formatZar(amount: number) {
-  return new Intl.NumberFormat("en-ZA", {
-    style: "currency",
-    currency: "ZAR",
-    minimumFractionDigits: 0,
-  }).format(amount)
-}
-
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<CartLine[]>([])
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
 
-  function add(product: Product) {
+  const add = useCallback((product: Product) => {
     setLines((prev) => {
       const found = prev.find((l) => l.product.id === product.id)
       if (found) {
@@ -51,23 +44,21 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
     // toast feedback instead of auto-opening the drawer
     setNotice({ name: product.name, key: Date.now() })
-  }
+  }, [])
 
-  function setQty(id: string, qty: number) {
+  const setQty = useCallback((id: string, qty: number) => {
     setLines((prev) =>
       qty <= 0
         ? prev.filter((l) => l.product.id !== id)
         : prev.map((l) => (l.product.id === id ? { ...l, qty } : l))
     )
-  }
+  }, [])
 
-  function remove(id: string) {
+  const remove = useCallback((id: string) => {
     setLines((prev) => prev.filter((l) => l.product.id !== id))
-  }
+  }, [])
 
-  function clear() {
-    setLines([])
-  }
+  const clear = useCallback(() => setLines([]), [])
 
   const value = useMemo<CartContextValue>(() => {
     const count = lines.reduce((n, l) => n + l.qty, 0)
@@ -84,7 +75,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       remove,
       clear,
     }
-  }, [lines, open, notice])
+  }, [lines, open, notice, add, setQty, remove, clear])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

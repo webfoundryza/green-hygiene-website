@@ -20,7 +20,7 @@ export function Wishlist() {
     <section className="scroll-mt-20 py-20 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">
             Saved for reorder
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
@@ -34,7 +34,7 @@ export function Wishlist() {
 
         {saved.length === 0 ? (
           <div className="mx-auto mt-14 flex max-w-md flex-col items-center rounded-2xl border border-border bg-card p-10 text-center">
-            <div className="flex size-14 items-center justify-center rounded-full bg-brand-green/10 text-brand-green-deep">
+            <div className="flex size-14 items-center justify-center rounded-full bg-brand-green/10 text-brand-green-ink">
               <Heart className="size-6" />
             </div>
             <h2 className="mt-4 text-lg font-semibold text-foreground">

@@ -17,7 +17,7 @@ export function TrustBar({ className = "" }: { className?: string }) {
           const Icon = icons[p.icon]
           return (
             <div key={p.title} className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-deep">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-ink">
                 <Icon className="size-5" />
               </span>
               <div>

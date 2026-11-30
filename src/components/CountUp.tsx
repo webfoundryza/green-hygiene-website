@@ -1,55 +1,39 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { useInView } from "@/lib/useInView"
+import { useReducedMotion } from "@/lib/motion"
 
 /**
- * Counts up to a numeric value when scrolled into view, preserving any
- * suffix (e.g. "100%", "5+"). Non-numeric values (e.g. "Cape Town") render
- * as-is. Respects prefers-reduced-motion.
+ * Counts up to a numeric value when scrolled into view, keeping any suffix
+ * ("100%", "5+"). Non-numeric values ("Cape Town") render as-is. With
+ * reduced motion the final value is shown immediately. Screen readers get
+ * the final value via the sr-only copy.
  */
-export function CountUp({
-  value,
-  className,
-}: {
-  value: string
-  className?: string
-}) {
+export function CountUp({ value, className }: { value: string; className?: string }) {
   const match = value.match(/^(\d[\d,.]*)(.*)$/)
   const target = match ? parseFloat(match[1].replace(/,/g, "")) : null
   const suffix = match ? match[2] : ""
 
+  const reduced = useReducedMotion()
   const { ref, inView } = useInView<HTMLSpanElement>(0.95)
-  const [display, setDisplay] = useState(
-    target === null ? value : `0${suffix}`
-  )
-  const started = useRef(false)
+  const [current, setCurrent] = useState(0)
 
   useEffect(() => {
-    if (target === null || !inView || started.current) return
-    started.current = true
-
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches
-    if (reduced) {
-      setDisplay(`${target}${suffix}`)
-      return
-    }
-
+    if (target === null || reduced || !inView) return
     const duration = 1100
     const start = performance.now()
-    const id = setInterval(() => {
-      const p = Math.min(1, (performance.now() - start) / duration)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setDisplay(`${Math.round(target * eased)}${suffix}`)
-      if (p >= 1) clearInterval(id)
-    }, 30)
+    let frame = requestAnimationFrame(function tick(now) {
+      const p = Math.min(1, (now - start) / duration)
+      setCurrent(Math.round(target * (1 - Math.pow(1 - p, 3))))
+      if (p < 1) frame = requestAnimationFrame(tick)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [inView, target, reduced])
 
-    return () => clearInterval(id)
-  }, [inView, target, suffix])
-
+  const shown = target === null ? value : `${reduced ? target : current}${suffix}`
   return (
     <span ref={ref} className={className}>
-      {display}
+      <span aria-hidden>{shown}</span>
+      <span className="sr-only">{value}</span>
     </span>
   )
 }

@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# Green Hygiene website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React 19 + TypeScript + Vite + Tailwind CSS v4. Content lives in `content/*.json` and is editable through Decap CMS at `/admin`.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev       # http://localhost:5173
+npm run build     # type-check + production build to dist/
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Content
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| File | What it holds | CMS section |
+| --- | --- | --- |
+| `content/site.json` | Company details, hero, services, illustrative refill card, refill planner copy, values, stats, team, clients, trust points | Site Content → Company & Pages |
+| `content/products.json` | Dispensers (one row per finish) | Catalogue → Dispensers |
+| `content/refills.json` | Refills & consumables | Catalogue → Refills & Consumables |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Prices are in rand **including VAT**. The site never changes them; the refill planner backs VAT out (15%) to give an estimate that excludes VAT and delivery.
+
+## Product photos
+
+Most catalogue rows still record a supplier image URL on nuwkem.co.za. **Those photos belong to Nuwkem and must not be hotlinked or copied until the client confirms the rights in writing.**
+
+- Only site-local images (paths starting with `/`, e.g. `/products/soap-1100/pure-white.jpg` or CMS uploads under `/uploads/`) are rendered. Everything else shows the branded placeholder tile (`src/components/ProductImage.tsx`).
+- `vite.config.ts` also blanks remote `image` values at build time, so no supplier URL ships in the bundle.
+- After written sign-off, run `scripts/fetch-nuwkem-images.mjs` (see the header comment in that file). `--dry-run` previews without making any network requests.
+
+## Forms (Netlify)
+
+The "Request a service" form posts JSON to `/api/service-request`. That is the Netlify Function in `netlify/functions/service-request.mts`, which:
+
+1. validates server-side with the same rules as the browser (`src/lib/serviceRequest.ts`), and
+2. forwards valid requests to Netlify Forms (form name `service-request`, declared as a hidden form in `index.html`).
+
+The success message only appears after both steps succeed. To finish the setup in Netlify: enable form detection (Forms → Enable), then add an email notification under Site settings → Forms → Form notifications, pointing at the inbox the client chooses.
+
+`/api/*` only exists on Netlify (or under `netlify dev`). Under plain `npm run dev`, the form shows its error state, which is expected.
+
+## Checkout
+
+Online checkout is not connected. The cart drawer shows a disabled "Checkout — coming soon" button and an "Email this order for a quote" fallback until a payment provider (card + Instant EFT) is chosen.
+
+## Motion & accessibility
+
+All motion respects `prefers-reduced-motion`: the CSS animations are switched off in `src/index.css`, and the JS-driven ones (parallax, rotating word, count-up, reveal) check `useReducedMotion()` from `src/lib/motion.ts`. The marquee and the foam card each have a pause button. The rotating word runs once and stops in under five seconds.
+
+## Reference
+
+`docs/` holds review-only material (for example the approved mock-up). It is not part of the build.
