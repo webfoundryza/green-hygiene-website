@@ -9,6 +9,7 @@ import { SERVICE_OPTIONS, validateServiceRequest, type Field, type FieldErrors }
 import { submitServiceRequest } from "@/lib/submitServiceRequest"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
+import { LeafScatter, SectionEyebrow } from "@/components/nature"
 
 type Status = "idle" | "submitting" | "success" | "error"
 
@@ -91,14 +92,16 @@ export function Contact() {
     [errors[f] ? `${f}-error` : "", extra ?? ""].filter(Boolean).join(" ") || undefined
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="contact" aria-labelledby="contact-heading" className="relative scroll-mt-24 pb-36 pt-16 sm:pb-44 sm:pt-24">
+      <LeafScatter className="right-2 top-4 w-24 sm:right-10" opacity={0.45} />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-sm">
           <div className="h-2.5 w-full brand-swoosh" aria-hidden />
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] [&>*]:min-w-0">
             {/* details + map */}
             <div className="flex flex-col bg-secondary/40 p-6 sm:p-10">
-              <h2 id="contact-heading" className="text-3xl font-semibold tracking-tight text-foreground">
+              <SectionEyebrow>Let&apos;s grow together</SectionEyebrow>
+              <h2 id="contact-heading" className="mt-2 text-3xl font-semibold tracking-tight text-foreground">
                 Request a service
               </h2>
               <p className="mt-3 text-muted-foreground">

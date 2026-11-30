@@ -137,9 +137,20 @@ collections:
               - { name: shopTitle, label: "Shop card title", widget: string }
               - { name: shopBody, label: "Shop card text", widget: text }
               - { name: shopCta, label: "Shop card button", widget: string }
-              - { name: basketTitle, label: "Basket card title", widget: string }
-              - { name: basketEmpty, label: "Basket card text (nothing picked yet)", widget: text }
-              - { name: enquireCta, label: "Basket card button", widget: string }
+              - { name: basketTitle, label: "Quote card title", widget: string }
+              - { name: basketEmpty, label: "Quote card text", widget: text }
+              - { name: enquireCta, label: "Quote card button", widget: string }
+          - name: treeLinks
+            label: "Home · Tree fruit (links)"
+            label_singular: "Fruit link"
+            widget: list
+            summary: "{{fields.label}} → {{fields.to}}"
+            hint: "One per fruit on the tree (6 fruit). Hovering a fruit shows the preview image, title and text; clicking goes to the link."
+            fields:
+              - { name: label, label: "Page name", widget: string }
+              - { name: description, label: "Preview text", widget: string }
+              - { name: to, label: "Link", widget: string, hint: "A site path, e.g. /shop, /refills#planner or /#contact" }
+              - { name: image, label: "Preview image", widget: image, choose_url: false, hint: "560 × 350 screenshot. Regenerate with scripts/capture-previews.mjs" }
 
           # ── Home page: services section ("Add a service") ────────────────
           - name: servicesSection

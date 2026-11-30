@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react"
 import { activeCategories, productGroups } from "@/data/products"
 import { DispenserCard } from "@/components/DispenserCard"
 import { Reveal } from "@/components/Reveal"
+import { HillDivider, LeafScatter, SectionEyebrow } from "@/components/nature"
 
 // Featured: the dispenser with confirmed local photos first, then one model
 // from each of the next few categories.
@@ -17,11 +18,13 @@ const featured = (() => {
 
 export function ShopTeaser() {
   return (
-    <section id="shop" aria-labelledby="shop-teaser-heading" className="scroll-mt-24 bg-secondary/40 py-20 sm:py-28">
+    <section id="shop" aria-labelledby="shop-teaser-heading" className="relative scroll-mt-24 overflow-hidden bg-[#f6faf3] pb-32 pt-14 sm:pb-40 sm:pt-20">
+      <LeafScatter className="-right-4 top-6 w-28 sm:w-36" />
+      <LeafScatter className="-left-6 bottom-28 w-24 rotate-180" opacity={0.35} />
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">Shop</p>
+            <SectionEyebrow>Shop</SectionEyebrow>
             <h2 id="shop-teaser-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
               Dispensers and washroom essentials
             </h2>
@@ -61,6 +64,9 @@ export function ShopTeaser() {
           ))}
         </ul>
       </div>
+      {/* night orchard hills leading into the refills section */}
+      <HillDivider fill="#163a20" shape="rolling" className="h-16 sm:h-24 lg:h-28" />
+      <HillDivider fill="#0f2a17" shape="soft" />
     </section>
   )
 }

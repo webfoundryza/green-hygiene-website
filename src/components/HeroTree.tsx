@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react"
-import { Pause, Play } from "lucide-react"
-import { services } from "@/data/site"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { Link, useNavigate } from "react-router-dom"
+import { ArrowRight, Pause, Play } from "lucide-react"
+import { treeLinks } from "@/data/site"
 import { EMBLEM_PATHS } from "@/data/emblem"
 import { FRUIT_COLOURS } from "@/data/fruit"
 import { useReducedMotion } from "@/lib/motion"
-import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
 
 // ── Geometry helpers (viewBox 560 × 600) ────────────────────────────────────
@@ -132,17 +132,110 @@ const FRUITS: { x: number; y: number }[] = [
   { x: 214, y: 300 },
 ]
 
+/** "/refills#planner" → { pathname: "/refills", hash: "#planner" } */
+function toLocation(to: string) {
+  const [pathname, hash] = to.split("#")
+  return hash ? { pathname: pathname || "/", hash: `#${hash}` } : to
+}
+
+type TreeLink = (typeof treeLinks)[number]
+
+/** Floating page preview anchored to a fruit, kept inside the tree's box. */
+function FruitPreview({
+  link,
+  fruit,
+  colour,
+  boxRef,
+  onEnter,
+  onLeave,
+  onGo,
+}: {
+  link: TreeLink
+  fruit: { x: number; y: number }
+  colour: string
+  boxRef: React.RefObject<HTMLDivElement | null>
+  onEnter: () => void
+  onLeave: () => void
+  onGo: () => void
+}) {
+  const cardRef = useRef<HTMLAnchorElement>(null)
+  const [pos, setPos] = useState<{ left: number; top: number; below: boolean } | null>(null)
+
+  useLayoutEffect(() => {
+    const box = boxRef.current
+    const card = cardRef.current
+    if (!box || !card) return
+    const bw = box.clientWidth
+    const bh = box.clientHeight
+    const cw = card.offsetWidth
+    const ch = card.offsetHeight
+    const cx = ((fruit.x - STEM_X * FRUIT_SCALE + FRUIT_W / 2) / 560) * bw
+    const fy = (fruit.y / 600) * bh
+    const fh = (FRUIT_H / 600) * bh
+    // prefer opening upward (it may overlap the headline while open); only
+    // drop below the fruit when there truly isn't room above
+    const roomAbove = fy + box.getBoundingClientRect().top - 88 // keep clear of the sticky header
+    const below = roomAbove < ch + 14
+    const left = Math.min(Math.max(cx - cw / 2, 4), bw - cw - 4)
+    const top = below ? fy + fh + 14 : fy - ch - 14
+    setPos({ left, top, below })
+  }, [boxRef, fruit])
+
+  return (
+    <Link
+      ref={cardRef}
+      to={toLocation(link.to)}
+      onClick={(e) => {
+        e.preventDefault()
+        onGo()
+      }}
+      onPointerEnter={onEnter}
+      onPointerLeave={onLeave}
+      tabIndex={-1}
+      aria-hidden
+      className="preview-pop absolute z-20 block w-[min(280px,72%)] overflow-hidden rounded-2xl bg-white text-left shadow-2xl shadow-black/20 ring-1 ring-border"
+      style={{ left: pos?.left ?? 0, top: pos?.top ?? 0, visibility: pos ? "visible" : "hidden", transformOrigin: pos?.below ? "50% 0%" : "50% 100%" }}
+    >
+      {/* mini browser bar */}
+      <div className="flex items-center gap-1.5 border-b border-border bg-muted/70 px-3 py-1.5">
+        <span className="size-2 rounded-full bg-[#c02060]/70" />
+        <span className="size-2 rounded-full bg-[#5bc2e7]/80" />
+        <span className="size-2 rounded-full bg-[#4faf3e]/80" />
+        <span className="ml-2 truncate rounded bg-white px-2 py-0.5 text-[10px] text-muted-foreground">greenhygiene.co.za{link.to === "/" ? "" : link.to}</span>
+      </div>
+      <img src={link.image} alt="" width={560} height={350} className="aspect-[16/10] w-full bg-muted object-cover object-top" />
+      <div className="flex items-start gap-3 p-3">
+        <span className="mt-1 size-3 shrink-0 rounded-full" style={{ background: colour }} />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold leading-tight text-foreground">{link.label}</p>
+          <p className="mt-0.5 text-xs leading-snug text-muted-foreground">{link.description}</p>
+          <p className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-green-ink">
+            Open page <ArrowRight className="size-3" />
+          </p>
+        </div>
+      </div>
+    </Link>
+  )
+}
+
 export function HeroTree({ className }: { className?: string }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
-  const [hover, setHover] = useState<number | null>(null)
-  const { has, toggle } = useServiceSelection()
+  const navigate = useNavigate()
+  // which fruit's page preview is open (hover, focus, or first tap on touch)
+  const [active, setActive] = useState<number | null>(null)
   const [pickKey, setPickKey] = useState<Record<number, number>>({})
   const [hintGone, setHintGone] = useState(false)
   const [hintReady, setHintReady] = useState(false)
-  const showHint = hintReady && !hintGone
+  const [canHover] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches)
+  const lastPointer = useRef<string>("mouse")
+  // was this fruit's preview already open when the finger went down? (a tap
+  // also focuses the link, which opens the preview before the click fires)
+  const openAtDown = useRef(false)
+  const closeTimer = useRef<number | undefined>(undefined)
+  const showHint = hintReady && !hintGone && active === null
 
-  // Show the "tap a fruit" nudge once, after the sign has landed, for a few seconds.
+  // Show the "explore" nudge once, after the fruit have landed, for a few seconds.
   useEffect(() => {
     let seen = false
     try {
@@ -159,12 +252,7 @@ export function HeroTree({ className }: { className?: string }) {
     }
   }, [reduced])
 
-  function pick(i: number) {
-    const title = services[i]?.title
-    if (!title) return
-    const adding = !has(title)
-    toggle(title)
-    if (adding && !reduced) setPickKey((k) => ({ ...k, [i]: Date.now() }))
+  const markHintSeen = () => {
     setHintGone(true)
     try {
       localStorage.setItem("gh_fruit_hint_seen", "1")
@@ -172,8 +260,63 @@ export function HeroTree({ className }: { className?: string }) {
       /* ignore */
     }
   }
+
+  const open = (i: number) => {
+    window.clearTimeout(closeTimer.current)
+    setActive(i)
+    markHintSeen()
+  }
+  // small delay so the pointer can travel from the fruit onto the preview card
+  const closeSoon = (i: number) => {
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => setActive((a) => (a === i ? null : a)), 180)
+  }
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
+  // Pluck the fruit (quick drop), then go to its page.
+  const go = (i: number) => {
+    const link = treeLinks[i]
+    if (!link) return
+    if (reduced) {
+      navigate(toLocation(link.to))
+      return
+    }
+    setPickKey((k) => ({ ...k, [i]: Date.now() }))
+    window.setTimeout(() => navigate(toLocation(link.to)), 380)
+  }
+
+  const onFruitClick = (e: React.MouseEvent, i: number) => {
+    e.preventDefault()
+    // touch: first tap shows the preview, second tap (or the card) navigates
+    if (lastPointer.current === "touch" && !openAtDown.current) {
+      open(i)
+      return
+    }
+    go(i)
+  }
+
   const wrapRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<SVGGElement>(null)
+
+  // Warm the preview images as soon as the pointer comes near the tree.
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const warm = () => {
+      treeLinks.forEach((l) => {
+        const img = new Image()
+        img.src = l.image
+      })
+      wrap.removeEventListener("pointerenter", warm)
+      wrap.removeEventListener("focusin", warm)
+    }
+    wrap.addEventListener("pointerenter", warm)
+    wrap.addEventListener("focusin", warm)
+    return () => {
+      wrap.removeEventListener("pointerenter", warm)
+      wrap.removeEventListener("focusin", warm)
+    }
+  }, [])
 
   // Crown leans gently toward the pointer (fine pointers only).
   useEffect(() => {
@@ -206,7 +349,7 @@ export function HeroTree({ className }: { className?: string }) {
     }
   }, [reduced, paused])
 
-  const labelled = services.slice(0, FRUITS.length)
+  const links = treeLinks.slice(0, FRUITS.length)
   const css = (v: Record<string, string>) => v as React.CSSProperties
 
   return (
@@ -305,16 +448,14 @@ export function HeroTree({ className }: { className?: string }) {
               </g>
             ))}
 
-            {/* logo fruit — each one is a service you can pick */}
+            {/* logo fruit — each one leads to a page of the site */}
             {FRUITS.map((f, i) => {
-              const title = labelled[i]?.title
-              const picked = !!title && has(title)
-              const lift = hover === i
+              const lift = active === i
               return (
                 <g key={`f${i}`} transform={`translate(${f.x - STEM_X * FRUIT_SCALE} ${f.y})`}>
                   <g className="fruit-drop" style={css({ "--d": `${2.0 + i * 0.12}s` })}>
                     <g className="fruit-swing" style={css({ "--sd": `${-(i * 0.7)}s` })}>
-                      {/* re-keyed on each pick so the drop-and-regrow plays again */}
+                      {/* re-keyed on each pluck so the drop animation plays again */}
                       <g key={pickKey[i] ?? 0} className={pickKey[i] ? "fruit-pick" : undefined}>
                         <g
                           style={{
@@ -338,17 +479,6 @@ export function HeroTree({ className }: { className?: string }) {
                               <path key={p.name} d={p.d} fill={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} />
                             ))}
                           </g>
-                          {/* picked: a tick badge */}
-                          {picked && (
-                            // position on the outer <g>: the pop animation's CSS transform
-                            // would otherwise replace the SVG transform attribute
-                            <g transform={`translate(${FRUIT_W - 2} ${FRUIT_H * 0.32})`}>
-                              <g className="leaf-pop" style={css({ "--d": "0.55s" })}>
-                                <circle r="10" fill="#2f7a23" stroke="#fff" strokeWidth="2.5" />
-                                <path d="M-4.5 0.5 L-1.2 3.8 L4.8 -3" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-                              </g>
-                            </g>
-                          )}
                         </g>
                       </g>
                     </g>
@@ -360,56 +490,47 @@ export function HeroTree({ className }: { className?: string }) {
         </g>
       </svg>
 
-      {/* real buttons over each fruit: tap / click / keyboard to pick a service */}
+      {/* real links over each fruit: hover / focus previews the page, click goes there */}
       <div className="absolute inset-0" style={{ pointerEvents: "none" }}>
         {FRUITS.map((f, i) => {
-          const s = labelled[i]
-          if (!s) return null
-          const picked = has(s.title)
+          const link = links[i]
+          if (!link) return null
           const cx = f.x - STEM_X * FRUIT_SCALE + FRUIT_W / 2
           const cy = f.y + FRUIT_H / 2
           return (
-            <button
-              key={s.title}
-              type="button"
-              aria-pressed={picked}
-              aria-label={picked ? `${s.title}: added to your request. Press to remove.` : `Pick ${s.title}: add it to your request`}
-              onClick={() => pick(i)}
-              onPointerEnter={() => setHover(i)}
-              onPointerLeave={() => setHover((h) => (h === i ? null : h))}
-              onFocus={() => setHover(i)}
-              onBlur={() => setHover((h) => (h === i ? null : h))}
-              className="fruit-hit absolute size-[max(44px,11cqw)] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full focus-visible:outline-offset-0"
+            <Link
+              key={link.label}
+              to={toLocation(link.to)}
+              aria-label={`${link.label}: ${link.description}`}
+              onPointerDown={(e) => {
+                lastPointer.current = e.pointerType
+                openAtDown.current = active === i
+              }}
+              onClick={(e) => onFruitClick(e, i)}
+              onPointerEnter={(e) => e.pointerType !== "touch" && open(i)}
+              onPointerLeave={(e) => e.pointerType !== "touch" && closeSoon(i)}
+              onFocus={() => open(i)}
+              onBlur={() => closeSoon(i)}
+              className="absolute size-[max(44px,11cqw)] -translate-x-1/2 -translate-y-1/2 rounded-full focus-visible:outline-offset-0"
               style={{ left: `${(cx / 560) * 100}%`, top: `${(cy / 600) * 100}%`, pointerEvents: "auto" }}
             />
           )
         })}
       </div>
 
-      {/* service name for the hovered / focused fruit */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        {FRUITS.map((f, i) => {
-          const s = labelled[i]
-          if (!s) return null
-          const picked = has(s.title)
-          return (
-            <span
-              key={s.title}
-              className={cn(
-                "absolute whitespace-nowrap rounded-full bg-forest px-3 py-1 text-xs font-semibold text-white shadow-lg transition-[opacity,transform] duration-200",
-                hover === i ? "opacity-100" : "opacity-0"
-              )}
-              style={{
-                left: `${(f.x / 560) * 100}%`,
-                top: `${((f.y + FRUIT_H * 1.18 + 8) / 600) * 100}%`,
-                transform: `translate(-50%, ${hover === i ? "0" : "-4px"})`,
-              }}
-            >
-              {picked ? `✓ ${s.title}` : `+ ${s.title}`}
-            </span>
-          )
-        })}
-      </div>
+      {/* page preview for the active fruit */}
+      {active !== null && links[active] && (
+        <FruitPreview
+          key={active}
+          link={links[active]}
+          fruit={FRUITS[active]}
+          colour={FRUIT_COLOURS[active % FRUIT_COLOURS.length]}
+          boxRef={wrapRef}
+          onEnter={() => open(active)}
+          onLeave={() => closeSoon(active)}
+          onGo={() => go(active)}
+        />
+      )}
 
       {/* one-time nudge toward the interaction */}
       {showHint && (
@@ -418,7 +539,7 @@ export function HeroTree({ className }: { className?: string }) {
           style={{ left: `${((FRUITS[0].x + 4) / 560) * 100}%`, top: `${((FRUITS[0].y - 34) / 600) * 100}%`, transform: "translateX(-50%)" }}
           aria-hidden
         >
-          Tap a fruit to add a service
+          {canHover ? "Hover a fruit to preview a page" : "Tap a fruit to explore"}
           <span className="absolute left-1/2 top-full size-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-brand-green-ink" />
         </div>
       )}

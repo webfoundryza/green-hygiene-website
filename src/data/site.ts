@@ -13,6 +13,7 @@ import siteJson from "../../content/site.json"
 export const company = siteJson.company
 export const hero = siteJson.hero
 export const landing = siteJson.landing
+export const treeLinks = siteJson.treeLinks
 export const servicesSection = siteJson.servicesSection
 export const liveRefill = siteJson.liveRefill
 export const refillPlanner = siteJson.refillPlanner

@@ -7,7 +7,7 @@ export function ServicesPage() {
     <>
       <ServicesIntro />
       <Services />
-      <div className="mx-auto max-w-[1440px] px-4 pb-20 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 pb-28 sm:px-8 sm:pb-36">
         <TrustBar />
       </div>
     </>

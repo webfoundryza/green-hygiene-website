@@ -35,10 +35,48 @@
     "shopTitle": "Shop the harvest",
     "shopBody": "Dispensers, soap, paper and refills, shipped from our Cape Town warehouse.",
     "shopCta": "Pick from the shop",
-    "basketTitle": "Your picks",
-    "basketEmpty": "Tap a fruit on the tree to add that service to your quote.",
+    "basketTitle": "Get a free quote",
+    "basketEmpty": "Choose the services you need and we'll tailor a quote for your premises.",
     "enquireCta": "Request a free quote"
   },
+  "treeLinks": [
+    {
+      "label": "Shop",
+      "description": "Dispensers in every finish, from Pure White to stainless steel.",
+      "to": "/shop",
+      "image": "/previews/shop.jpg"
+    },
+    {
+      "label": "Refills",
+      "description": "Soap, sanitiser, paper and liners for every dispenser.",
+      "to": "/refills",
+      "image": "/previews/refills.jpg"
+    },
+    {
+      "label": "Services",
+      "description": "Colour coding, deep cleans, pest control and washroom servicing.",
+      "to": "/services",
+      "image": "/previews/services.jpg"
+    },
+    {
+      "label": "About us",
+      "description": "Meet the family-run Cape Town team behind the promise.",
+      "to": "/about",
+      "image": "/previews/about.jpg"
+    },
+    {
+      "label": "Refill planner",
+      "description": "Estimate your monthly refill spend in under a minute.",
+      "to": "/refills#planner",
+      "image": "/previews/planner.jpg"
+    },
+    {
+      "label": "Get a quote",
+      "description": "Tell us about your premises for a free, tailored quote.",
+      "to": "/#contact",
+      "image": "/previews/quote.jpg"
+    }
+  ],
   "servicesSection": {
     "eyebrow": "What we do",
     "title": "Complete washroom hygiene, handled",

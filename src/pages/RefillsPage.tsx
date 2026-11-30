@@ -6,7 +6,7 @@ export function RefillsPage() {
     <>
       <Refills />
       <div id="planner">
-        <RefillsShowcase showIntro={false} heading="Plan your refills" />
+        <RefillsShowcase showIntro={false} heading="Plan your refills" nextFill="#0f2a17" />
       </div>
     </>
   )

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
+import { FRUIT_COLOURS } from "@/data/fruit"
 import { company, team, values } from "@/data/site"
 import { Reveal } from "@/components/Reveal"
 
@@ -16,10 +18,11 @@ function initials(name: string) {
 /** Home-page "About" band: family-run story, values, and the team. */
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-heading" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="about" aria-labelledby="about-heading" className="relative scroll-mt-24 overflow-hidden py-16 sm:py-24">
+      <LeafScatter className="-right-2 top-6 w-24" opacity={0.4} />
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-14 [&>*]:min-w-0 px-4 sm:px-8 lg:grid-cols-2 lg:items-start">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">About Green Hygiene</p>
+          <SectionEyebrow>About Green Hygiene</SectionEyebrow>
           <h2 id="about-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             A family-run team that means business
           </h2>
@@ -60,8 +63,8 @@ export function AboutSection() {
               <li key={v.title} className="h-full">
                 <Reveal delay={i * 70} className="h-full">
                   <div className="h-full rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-lg">
-                    <span className="inline-flex size-9 items-center justify-center rounded-full bg-brand-green/15 text-brand-green-ink">
-                      <Check className="size-5" aria-hidden />
+                    <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-secondary">
+                      <MiniFruit colour={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} className="h-6 w-5" />
                     </span>
                     <h3 className="mt-4 font-semibold text-foreground">{v.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{v.body}</p>

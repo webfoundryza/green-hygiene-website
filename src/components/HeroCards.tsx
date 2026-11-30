@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Droplets, Hand, Phone, RefreshCw, ShoppingBasket, X } from "lucide-react"
-import { company, landing } from "@/data/site"
-import { FRUIT_COLOURS, fruitColour } from "@/data/fruit"
-import { EMBLEM_PATHS } from "@/data/emblem"
+import { ArrowRight, Check, Droplets, Hand, Phone, RefreshCw, ShoppingBasket } from "lucide-react"
+import { company, landing, services } from "@/data/site"
+import { fruitColour } from "@/data/fruit"
+import { MiniFruit } from "@/components/nature"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
 
@@ -11,17 +11,6 @@ const card =
   "relative overflow-hidden rounded-3xl bg-white/90 text-left shadow-xl shadow-black/[0.06] ring-1 ring-border backdrop-blur"
 // outer wrapper: positions the card and lets the vine sit outside its clipped corners
 const wrap = "relative"
-
-/** A small solid-colour emblem, matching the fruit on the tree. */
-function MiniFruit({ colour, className }: { colour: string; className?: string }) {
-  return (
-    <svg viewBox="0 0 68 80" className={className} aria-hidden>
-      {EMBLEM_PATHS.map((p) => (
-        <path key={p.name} d={p.d} fill={colour} />
-      ))}
-    </svg>
-  )
-}
 
 /** Decorative dashed vine with a leaf, linking a card to the tree (wide screens). */
 function Vine({ side }: { side: "left" | "right" }) {
@@ -126,36 +115,32 @@ export function BasketCard({ className }: { className?: string }) {
           </span>
         </div>
 
-        <div aria-live="polite">
-          {n === 0 ? (
-            <div className="mt-4 flex items-center gap-3 rounded-2xl border border-dashed border-brand-green/40 bg-brand-green/[0.04] p-3.5">
-              <span className="flex shrink-0 -space-x-2" aria-hidden>
-                {FRUIT_COLOURS.map((c) => (
-                  <MiniFruit key={c} colour={c} className="h-7 w-6 drop-shadow-[0_1px_0_#fff]" />
-                ))}
-              </span>
-              <p className="text-sm leading-snug text-muted-foreground">{landing.basketEmpty}</p>
-            </div>
-          ) : (
-            <ul className="mt-4 flex flex-wrap gap-2" aria-label="Services in your quote">
-              {selected.map((title) => (
-                <li key={title}>
-                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background py-1 pl-2 pr-1 text-sm font-medium text-foreground">
-                    <MiniFruit colour={fruitColour(title)} className="h-4 w-3.5" />
-                    {title}
-                    <button
-                      type="button"
-                      onClick={() => toggle(title)}
-                      className="inline-flex size-7 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
-                      aria-label={`Remove ${title}`}
-                    >
-                      <X className="size-3.5" />
-                    </button>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )}
+        <p className="mt-3 text-sm leading-snug text-muted-foreground">{landing.basketEmpty}</p>
+        <div role="group" aria-label="Services for your quote" className="mt-3 flex flex-wrap gap-2">
+          {services.map((sv) => {
+            const on = selected.includes(sv.title)
+            return (
+              <button
+                key={sv.title}
+                type="button"
+                onClick={() => toggle(sv.title)}
+                aria-pressed={on}
+                className={cn(
+                  "inline-flex min-h-9 items-center gap-1.5 rounded-full border py-1 pl-2 pr-3 text-sm font-medium transition-colors",
+                  on
+                    ? "border-brand-green-ink bg-brand-green-ink text-white"
+                    : "border-border bg-background text-foreground hover:border-brand-green-ink"
+                )}
+              >
+                {on ? (
+                  <Check className="size-3.5" aria-hidden />
+                ) : (
+                  <MiniFruit colour={fruitColour(sv.title)} className="h-4 w-3.5" />
+                )}
+                {sv.title}
+              </button>
+            )
+          })}
         </div>
 
         <Link

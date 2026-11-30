@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight } from "lucide-react"
+import { HillDivider, LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
 import { LiveRefillCard } from "@/components/LiveRefillCard"
 import { RefillPlanner } from "@/components/RefillPlanner"
 import { refillProducts } from "@/data/products"
@@ -14,22 +15,32 @@ const points = [
 export function RefillsShowcase({
   showIntro = true,
   heading = "Keep every dispenser stocked",
+  nextFill = "#ffffff",
 }: {
   showIntro?: boolean
   heading?: string
+  /** background colour of whatever follows, for the hill edge at the bottom */
+  nextFill?: string
 }) {
   return (
     <section
       id="refills"
       aria-labelledby="refills-heading"
-      className="relative scroll-mt-24 overflow-hidden bg-forest py-20 text-white sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-forest pb-28 pt-12 text-white sm:pb-36 sm:pt-16"
     >
       <div className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-brand-green/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-48 -left-32 size-[28rem] rounded-full bg-brand-blue/10 blur-3xl" aria-hidden />
+      {/* a few fireflies */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        {[[8, 18], [22, 9], [47, 14], [63, 6], [78, 20], [91, 11], [35, 30], [70, 34]].map(([x, y], i) => (
+          <span key={i} className="absolute size-1.5 rounded-full bg-brand-lime/70 shadow-[0_0_10px_3px_rgba(141,198,63,0.45)]" style={{ left: `${x}%`, top: `${y}%` }} />
+        ))}
+      </div>
+      <LeafScatter className="right-4 bottom-24 w-28" opacity={0.25} />
 
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 [&>*]:min-w-0">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-lime">Refills &amp; consumables</p>
+          <SectionEyebrow tone="dark">Refills &amp; consumables</SectionEyebrow>
           <h2 id="refills-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
             {heading}
           </h2>
@@ -40,9 +51,9 @@ export function RefillsShowcase({
                 us handle the restocking on your service visits.
               </p>
               <ul className="mt-6 space-y-2.5">
-                {points.map((p) => (
+                {points.map((p, i) => (
                   <li key={p} className="flex items-start gap-2.5 text-white">
-                    <Check className="mt-0.5 size-5 shrink-0 text-brand-lime" aria-hidden />
+                    <MiniFruit colour={["#e04a86", "#5bc2e7", "#8dc63f"][i % 3]} className="mt-0.5 h-5 w-4 shrink-0" />
                     {p}
                   </li>
                 ))}
@@ -61,6 +72,7 @@ export function RefillsShowcase({
 
         <RefillPlanner />
       </div>
+      <HillDivider fill={nextFill} shape="soft" />
     </section>
   )
 }
