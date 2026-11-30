@@ -346,6 +346,38 @@
   animation: canopy-sway 7s ease-in-out 2.4s infinite;
 }
 
+/* Grow from a point (limbs, ground) and grow the trunk up from its base. */
+@keyframes grow-from {
+  from { transform: scale(0); }
+  to   { transform: scale(1); }
+}
+.grow-from {
+  transform-box: view-box;
+  transform: scale(0);
+  animation: grow-from var(--dur, 0.8s) cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+}
+@keyframes trunk-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.trunk-grow {
+  transform-box: view-box;
+  transform-origin: 280px 574px;
+  transform: scaleY(0);
+  animation: trunk-grow 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+/* Logo fruit swing gently on their stems. */
+@keyframes fruit-swing {
+  0%, 100% { transform: rotate(-4deg); }
+  50%      { transform: rotate(4deg); }
+}
+.fruit-swing {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: fruit-swing 3.8s ease-in-out var(--sd, 0s) infinite;
+}
+
 /* The logo fruit: after it lands, a gentle bob (part of the sway). Hover lifts it. */
 @keyframes crown-bob {
   0%, 100% { transform: translateY(0); }
@@ -374,7 +406,8 @@
   .leaf-pop, .blob-pop { animation: none; transform: none; }
   .fruit-drop, .tree-label { animation: none; opacity: 1; transform: translate(var(--tx, 0), 0); }
   .fruit-drop { transform: none; }
-  .canopy-sway, .crown-fruit { animation: none; }
+  .canopy-sway, .crown-fruit, .fruit-swing { animation: none; }
+  .grow-from, .trunk-grow { animation: none; transform: none; }
   .trunk-fill { transform: none; }
   .branch-node { transition: none; transform: none; }
   .branch-line { transition: none; stroke-dashoffset: 0; }

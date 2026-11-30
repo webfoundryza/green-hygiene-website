@@ -1,114 +1,144 @@
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
-import { services, type Accent } from "@/data/site"
-import { EMBLEM_PATHS, EMBLEM_VIEWBOX } from "@/data/emblem"
+import { services } from "@/data/site"
+import { EMBLEM_PATHS } from "@/data/emblem"
 import { useReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
-// ── Geometry (viewBox 560 × 600) ────────────────────────────────────────────
-// One trunk, six branches — one per service, each bearing a soap-drop "fruit"
-// in that service's accent colour. Purely decorative: the services are listed
-// properly (and accessibly) in the Services section.
+// ── Geometry helpers (viewBox 560 × 600) ────────────────────────────────────
 
-const TRUNK = "M280 572 C 285 505, 272 440, 280 372 S 282 282, 280 244"
+type P = [number, number]
+const r1 = (v: number) => Math.round(v * 10) / 10
 
-type Branch = { d: string; start: number; end: [number, number]; side: "l" | "r" }
-const BRANCHES: Branch[] = [
-  { d: "M280 446 C 236 436, 176 418, 126 384", start: 446, end: [126, 384], side: "l" },
-  { d: "M281 424 C 328 414, 398 398, 444 362", start: 424, end: [444, 362], side: "r" },
-  { d: "M280 372 C 242 352, 186 318, 148 272", start: 372, end: [148, 272], side: "l" },
-  { d: "M281 352 C 322 332, 386 300, 420 252", start: 352, end: [420, 252], side: "r" },
-  { d: "M280 300 C 262 268, 226 222, 202 172", start: 300, end: [202, 172], side: "l" },
-  { d: "M281 290 C 300 252, 342 210, 366 162", start: 290, end: [366, 162], side: "r" },
-]
-
-// leaf: base at (0,0), tip at (0,-46)
-// Emblem drawn from vector paths (src/data/emblem.ts, 68 × 80 artboard).
-const EMBLEM_W = 94
-const EMBLEM_H = (EMBLEM_W / EMBLEM_VIEWBOX.width) * EMBLEM_VIEWBOX.height
-
-const LEAF = "M0 0 C 15 -9, 19 -30, 0 -46 C -19 -30, -15 -9, 0 0 Z"
-const LEAF_COLOURS = ["#4faf3e", "#8dc63f", "#3a8c2c", "#6cbf45", "#2f7a23"]
-
-const FRUIT: Record<Accent, string> = {
-  green: "#4faf3e",
-  blue: "#5bc2e7",
-  raspberry: "#c02060",
-  lime: "#8dc63f",
+function bezier(p0: P, p1: P, p2: P, p3: P, t: number): [P, P] {
+  const u = 1 - t
+  const pt: P = [
+    u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
+    u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
+  ]
+  const d: P = [
+    3 * u * u * (p1[0] - p0[0]) + 6 * u * t * (p2[0] - p1[0]) + 3 * t * t * (p3[0] - p2[0]),
+    3 * u * u * (p1[1] - p0[1]) + 6 * u * t * (p2[1] - p1[1]) + 3 * t * t * (p3[1] - p2[1]),
+  ]
+  return [pt, d]
 }
 
-type Leaf = { x: number; y: number; r: number; s: number; c: string; d: number }
+/** A filled, tapering limb along a cubic curve: width w0 at the base → w1 at the tip. */
+function limb(p0: P, p1: P, p2: P, p3: P, w0: number, w1: number, n = 22) {
+  const left: P[] = []
+  const right: P[] = []
+  for (let i = 0; i <= n; i++) {
+    const t = i / n
+    const [pt, d] = bezier(p0, p1, p2, p3, t)
+    const len = Math.hypot(d[0], d[1]) || 1
+    const nx = -d[1] / len
+    const ny = d[0] / len
+    const w = (w0 + (w1 - w0) * Math.pow(t, 0.85)) / 2
+    left.push([pt[0] + nx * w, pt[1] + ny * w])
+    right.push([pt[0] - nx * w, pt[1] - ny * w])
+  }
+  const tip = bezier(p0, p1, p2, p3, 1)[0]
+  const pts = [...left, [tip[0], tip[1]] as P, ...right.reverse()]
+  return "M" + pts.map((p) => `${r1(p[0])} ${r1(p[1])}`).join("L") + "Z"
+}
 
-// Leaves clustered around each branch tip + a crown at the trunk top.
-const LEAVES: Leaf[] = (() => {
-  const out: Leaf[] = []
-  const clusters: { at: [number, number]; angles: number[]; t: number }[] = [
-    ...BRANCHES.map((b, i) => ({
-      at: b.end,
-      angles: b.side === "l" ? [-80, -40, -5, 30] : [80, 40, 5, -30],
-      t: 1.15 + i * 0.12,
-    })),
-    { at: [280, 252], angles: [-78, -48, 48, 78], t: 1.9 },
-  ]
-  clusters.forEach((c, ci) =>
-    c.angles.forEach((a, ai) =>
-      out.push({
-        x: c.at[0],
-        y: c.at[1],
-        r: a,
-        s: 0.75 + ((ci + ai) % 3) * 0.15,
-        c: LEAF_COLOURS[(ci * 2 + ai) % LEAF_COLOURS.length],
-        d: c.t + ai * 0.07,
-      })
-    )
-  )
-  // a few leaves along the branches
-  BRANCHES.forEach((b, i) => {
-    const [ex, ey] = b.end
-    out.push({
-      x: (280 + ex) / 2,
-      y: (b.start + ey) / 2 - 6,
-      r: b.side === "l" ? -55 : 55,
-      s: 0.6,
-      c: LEAF_COLOURS[(i + 1) % LEAF_COLOURS.length],
-      d: 1 + i * 0.1,
-    })
-  })
+// ── The tree ────────────────────────────────────────────────────────────────
+
+const BASE: P = [280, 572]
+
+const TRUNK = limb(BASE, [288, 486], [268, 410], [277, 330], 46, 20)
+const ROOT_FLARE = "M240 574 C 258 566, 266 548, 265 524 L 295 524 C 295 548, 304 566, 322 574 Z"
+const BARK = ["M272 548 C 270 506, 276 470, 272 430", "M289 520 C 291 488, 286 452, 290 410", "M279 470 C 281 450, 278 432, 281 414"]
+
+type Limb = { d: string; from: P; delay: number }
+const mk = (p0: P, p1: P, p2: P, p3: P, w0: number, w1: number, delay: number): Limb => ({ d: limb(p0, p1, p2, p3, w0, w1), from: p0, delay })
+const LIMBS: Limb[] = [
+  // main limbs
+  mk([276, 342], [240, 318], [204, 286], [166, 252], 21, 7, 0.7),
+  mk([279, 346], [322, 320], [362, 288], [398, 248], 21, 7, 0.75),
+  mk([277, 336], [271, 282], [291, 222], [284, 168], 18, 5, 0.8),
+  // a low limb below the canopy
+  mk([280, 430], [258, 418], [236, 404], [214, 382], 10, 3, 0.65),
+  mk([279, 404], [300, 394], [322, 382], [340, 362], 9, 3, 0.7),
+  // secondary limbs
+  mk([206, 288], [186, 288], [164, 294], [138, 306], 8, 2.5, 1.0),
+  mk([192, 270], [190, 246], [184, 222], [176, 196], 7, 2.5, 1.05),
+  mk([360, 284], [384, 286], [408, 292], [432, 302], 8, 2.5, 1.05),
+  mk([378, 266], [382, 242], [384, 218], [382, 190], 7, 2.5, 1.1),
+  mk([281, 246], [266, 226], [250, 206], [234, 178], 6, 2, 1.1),
+  mk([285, 222], [302, 204], [320, 186], [338, 160], 6, 2, 1.15),
+]
+
+const GRASS = [
+  "M214 576 q 4 -14 2 -24 q 6 10 4 24 Z", "M232 576 q -2 -12 -8 -20 q 12 6 12 20 Z",
+  "M330 576 q 2 -14 8 -22 q -2 12 -2 22 Z", "M350 576 q -4 -10 -2 -18 q 6 8 8 18 Z",
+  "M300 578 q 1 -10 -2 -16 q 6 6 6 16 Z", "M252 578 q 3 -9 1 -15 q 5 7 4 15 Z",
+]
+
+// Foliage: clumps placed on a dome-shaped crown, each drawn as a dark
+// underside, a mid body and (on the lit, top-left side) a highlight.
+type Clump = { x: number; y: number; r: number; tone: number; delay: number }
+const CROWN = { cx: 282, cy: 240, rx: 190, ry: 132 }
+const CLUMPS: Clump[] = (() => {
+  const out: Clump[] = []
+  const N = 52
+  const golden = Math.PI * (3 - Math.sqrt(5))
+  for (let i = 0; i < N; i++) {
+    const rad = Math.sqrt((i + 0.5) / N)
+    const a = i * golden
+    const sx = Math.cos(a) * rad
+    const sy = Math.sin(a) * rad
+    const x = CROWN.cx + sx * CROWN.rx
+    const y = CROWN.cy + sy * CROWN.ry * (sy > 0 ? 0.72 : 1) // flatter underside
+    const r = 30 + ((i * 37) % 15) // 30–44, deterministic variety
+    out.push({ x, y, r, tone: i % 3, delay: 1.0 + rad * 0.9 + (i % 4) * 0.03 })
+  }
   return out
 })()
+const MID = ["#3a8c2c", "#43a035", "#4faf3e"]
 
-// soft foliage masses behind the leaves (back → front)
-const CANOPY = [
-  { cx: 168, cy: 330, r: 74, c: "#8dc63f", o: 0.22, d: 1.0 },
-  { cx: 404, cy: 318, r: 78, c: "#8dc63f", o: 0.22, d: 1.05 },
-  { cx: 196, cy: 222, r: 82, c: "#4faf3e", o: 0.18, d: 1.15 },
-  { cx: 372, cy: 210, r: 84, c: "#4faf3e", o: 0.18, d: 1.2 },
-  { cx: 282, cy: 168, r: 86, c: "#8dc63f", o: 0.24, d: 1.3 },
-  { cx: 282, cy: 272, r: 104, c: "#4faf3e", o: 0.12, d: 1.1 },
+// small leaves around the crown's edge for a natural silhouette
+const LEAF = "M0 0 C 9 -6, 12 -19, 0 -30 C -12 -19, -9 -6, 0 0 Z"
+const EDGE_LEAVES = Array.from({ length: 34 }, (_, i) => {
+  const a = (i / 34) * Math.PI * 2 + 0.12
+  const sy = Math.sin(a)
+  const x = CROWN.cx + Math.cos(a) * (CROWN.rx + 22)
+  const y = CROWN.cy + sy * (CROWN.ry + 18) * (sy > 0 ? 0.76 : 1)
+  const deg = (a * 180) / Math.PI + 90
+  return { x, y, deg, c: i % 3 === 0 ? "#8dc63f" : i % 3 === 1 ? "#4faf3e" : "#3a8c2c", s: 0.8 + (i % 3) * 0.15, delay: 1.7 + (i % 6) * 0.05 }
+})
+
+// leaf tufts on the two low limbs below the crown
+const TUFTS = [
+  ...[-70, -30, 10, 50].map((deg, i) => ({ x: 214, y: 382, deg: deg - 40, c: ["#4faf3e", "#8dc63f", "#3a8c2c", "#4faf3e"][i], s: 0.9, delay: 1.4 + i * 0.06 })),
+  ...[-50, -10, 30, 70].map((deg, i) => ({ x: 340, y: 362, deg: deg + 30, c: ["#3a8c2c", "#4faf3e", "#8dc63f", "#4faf3e"][i], s: 0.9, delay: 1.5 + i * 0.06 })),
 ]
 
-const ROOTS = [
-  "M280 572 C 250 580, 214 584, 178 596",
-  "M280 572 C 310 580, 352 586, 392 594",
-  "M280 572 C 268 584, 252 592, 236 600",
-  "M280 572 C 296 586, 316 594, 334 600",
-]
+// ── Logo fruit ──────────────────────────────────────────────────────────────
+// The Green Hygiene emblem, each fruit in a single brand colour.
+const FRUIT_COLOURS = ["#b81c59", "#3fa9d6", "#4cb042"] // cherry, blue, green
+const FRUIT_W = 50
+const FRUIT_SCALE = FRUIT_W / 68
+const FRUIT_H = 80 * FRUIT_SCALE
+const STEM_X = 32.5 // where the emblem's two leaves meet, in emblem units
 
-const BUBBLES = [
-  { x: 168, y: 250, r: 5, dur: "4.2s", delay: "2.6s" },
-  { x: 404, y: 236, r: 7, dur: "5s", delay: "3.2s" },
-  { x: 182, y: 330, r: 4, dur: "3.8s", delay: "3.8s" },
-  { x: 392, y: 300, r: 6, dur: "4.6s", delay: "2.9s" },
-  { x: 452, y: 170, r: 5, dur: "4.4s", delay: "4.1s" },
+const FRUITS: { x: number; y: number }[] = [
+  { x: 146, y: 262 },
+  { x: 418, y: 252 },
+  { x: 218, y: 182 },
+  { x: 350, y: 168 },
+  { x: 282, y: 238 },
+  { x: 214, y: 300 },
 ]
 
 export function HeroTree({ className }: { className?: string }) {
   const reduced = useReducedMotion()
   const [paused, setPaused] = useState(false)
+  const [hover, setHover] = useState<number | null>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const tiltRef = useRef<SVGGElement>(null)
 
-  // Canopy leans gently toward the pointer (fine pointers only).
+  // Crown leans gently toward the pointer (fine pointers only).
   useEffect(() => {
     const wrap = wrapRef.current
     const g = tiltRef.current
@@ -123,7 +153,7 @@ export function HeroTree({ className }: { className?: string }) {
     }
     const onMove = (e: PointerEvent) => {
       const r = wrap.getBoundingClientRect()
-      target = ((e.clientX - r.left) / r.width - 0.5) * 5 // ±2.5deg
+      target = ((e.clientX - r.left) / r.width - 0.5) * 4
       if (!frame) frame = requestAnimationFrame(tick)
     }
     const onLeave = () => {
@@ -139,7 +169,8 @@ export function HeroTree({ className }: { className?: string }) {
     }
   }, [reduced, paused])
 
-  const labelled = services.slice(0, BRANCHES.length)
+  const labelled = services.slice(0, FRUITS.length)
+  const css = (v: Record<string, string>) => v as React.CSSProperties
 
   return (
     <div ref={wrapRef} className={cn("relative select-none", className)}>
@@ -150,149 +181,150 @@ export function HeroTree({ className }: { className?: string }) {
         focusable="false"
       >
         <defs>
-          <linearGradient id="gh-trunk" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0" stopColor="#163a20" />
-            <stop offset="1" stopColor="#2f7a23" />
+          <linearGradient id="gh-bark" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#4a3220" />
+            <stop offset="0.45" stopColor="#7a5638" />
+            <stop offset="1" stopColor="#553a25" />
           </linearGradient>
-          <radialGradient id="gh-glow" cx="50%" cy="45%" r="50%">
-            <stop offset="0" stopColor="#8dc63f" stopOpacity="0.32" />
-            <stop offset="0.55" stopColor="#5bc2e7" stopOpacity="0.12" />
+          <radialGradient id="gh-sky" cx="50%" cy="42%" r="55%">
+            <stop offset="0" stopColor="#8dc63f" stopOpacity="0.22" />
+            <stop offset="0.6" stopColor="#5bc2e7" stopOpacity="0.08" />
             <stop offset="1" stopColor="#5bc2e7" stopOpacity="0" />
           </radialGradient>
-          <radialGradient id="gh-halo" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.95" />
-            <stop offset="0.6" stopColor="#fff" stopOpacity="0.6" />
-            <stop offset="1" stopColor="#fff" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="gh-shine" cx="35%" cy="35%" r="65%">
-            <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
-            <stop offset="0.35" stopColor="#fff" stopOpacity="0" />
+          <radialGradient id="gh-ground" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#6cbf45" stopOpacity="0.55" />
+            <stop offset="1" stopColor="#6cbf45" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* canopy glow + ground */}
-        <circle cx="280" cy="290" r="250" fill="url(#gh-glow)" />
-        <ellipse cx="280" cy="578" rx="170" ry="14" fill="#0f2a17" opacity="0.08" />
+        <circle cx="280" cy="270" r="270" fill="url(#gh-sky)" />
 
-        {/* roots */}
-        <g fill="none" stroke="#2f7a23" strokeWidth="3" strokeLinecap="round" opacity="0.45">
-          {ROOTS.map((d, i) => (
-            <path key={d} d={d} pathLength={1} className="tree-draw" style={{ "--d": `${0.1 + i * 0.08}s`, "--dur": "0.8s" } as React.CSSProperties} />
+        {/* ground */}
+        <g className="grow-from" style={css({ transformOrigin: "280px 574px", "--d": "0s", "--dur": "0.6s" })}>
+          <ellipse cx="282" cy="578" rx="150" ry="16" fill="url(#gh-ground)" />
+          <ellipse cx="282" cy="576" rx="70" ry="6" fill="#0f2a17" opacity="0.18" />
+          {GRASS.map((d) => (
+            <path key={d} d={d} fill="#4faf3e" />
           ))}
         </g>
 
         <g className="canopy-sway">
           <g ref={tiltRef} style={{ transformBox: "view-box", transformOrigin: "280px 572px" }}>
-            {/* foliage masses */}
-            {CANOPY.map((b, i) => (
+            {/* trunk */}
+            <g className="trunk-grow">
+              <path d={ROOT_FLARE} fill="url(#gh-bark)" />
+              <path d={TRUNK} fill="url(#gh-bark)" />
+              <g fill="none" stroke="#3a2617" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round">
+                {BARK.map((d) => (
+                  <path key={d} d={d} />
+                ))}
+              </g>
+            </g>
+
+            {/* foliage, back layer (dark underside) */}
+            {CLUMPS.map((c, i) => (
               <circle
-                key={i}
-                cx={b.cx}
-                cy={b.cy}
-                r={b.r}
-                fill={b.c}
-                fillOpacity={b.o}
+                key={`b${i}`}
+                cx={c.x + 5}
+                cy={c.y + 10}
+                r={c.r}
+                fill="#24601b"
                 className="blob-pop"
-                style={{ "--d": `${b.d}s` } as React.CSSProperties}
+                style={css({ "--d": `${c.delay}s` })}
               />
             ))}
 
-            {/* trunk */}
-            <path d={TRUNK} pathLength={1} fill="none" stroke="url(#gh-trunk)" strokeWidth="20" strokeLinecap="round" className="tree-draw" style={{ "--d": "0.15s", "--dur": "1s" } as React.CSSProperties} />
+            {/* limbs (disappear into the foliage) */}
+            {LIMBS.map((l, i) => (
+              <path
+                key={i}
+                d={l.d}
+                fill="url(#gh-bark)"
+                className="grow-from"
+                style={css({ transformOrigin: `${l.from[0]}px ${l.from[1]}px`, "--d": `${l.delay}s`, "--dur": "0.7s" })}
+              />
+            ))}
 
-            {/* branches */}
-            <g fill="none" stroke="#2f7a23" strokeLinecap="round">
-              {BRANCHES.map((b, i) => (
-                <path
-                  key={b.d}
-                  d={b.d}
-                  pathLength={1}
-                  strokeWidth={9 - Math.floor(i / 2) * 1.5}
-                  className="tree-draw"
-                  style={{ "--d": `${0.6 + i * 0.12}s`, "--dur": "0.75s" } as React.CSSProperties}
-                />
-              ))}
-            </g>
-
-            {/* leaves */}
-            {LEAVES.map((l, i) => (
-              <g key={i} transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s})`}>
-                <g className="leaf-pop" style={{ "--d": `${l.d}s` } as React.CSSProperties}>
-                  <path d={LEAF} fill={l.c} />
-                  <path d="M0 -4 L0 -40" stroke="#fff" strokeOpacity="0.35" strokeWidth="1.6" strokeLinecap="round" />
-                </g>
+            {/* foliage, body + highlights (leaves gaps so limbs show through) */}
+            {CLUMPS.map((c, i) => (
+              <g key={`m${i}`} className="blob-pop" style={css({ "--d": `${c.delay + 0.05}s` })}>
+                <circle cx={c.x} cy={c.y} r={c.r * 0.92} fill={MID[c.tone]} />
+                {(c.x < CROWN.cx + 40 || c.y < CROWN.cy - 30) && (
+                  <circle cx={c.x - c.r * 0.22} cy={c.y - c.r * 0.26} r={c.r * 0.58} fill="#5fb840" fillOpacity="0.55" />
+                )}
               </g>
             ))}
 
-            {/* soap-drop fruit, one per service */}
-            {BRANCHES.map((b, i) => {
-              const accent = labelled[i]?.accent ?? "green"
-              const [x, y] = b.end
-              return (
-                <g key={`f${i}`} transform={`translate(${x + (b.side === "l" ? 6 : -6)} ${y + 12})`}>
-                  <g className="fruit-drop" style={{ "--d": `${1.9 + i * 0.1}s` } as React.CSSProperties}>
-                    <path d="M0 0 L0 8" stroke="#2f7a23" strokeWidth="2.5" strokeLinecap="round" />
-                    <path d="M0 8 C 7 17, 13 24, 13 30 A13 13 0 1 1 -13 30 C -13 24, -7 17, 0 8 Z" fill={FRUIT[accent]} />
-                    <path d="M0 8 C 7 17, 13 24, 13 30 A13 13 0 1 1 -13 30 C -13 24, -7 17, 0 8 Z" fill="url(#gh-shine)" />
+            {/* edge leaves */}
+            {EDGE_LEAVES.map((l, i) => (
+              <g key={`e${i}`} transform={`translate(${r1(l.x)} ${r1(l.y)}) rotate(${r1(l.deg)}) scale(${l.s})`}>
+                <path d={LEAF} fill={l.c} className="leaf-pop" style={css({ "--d": `${l.delay}s` })} />
+              </g>
+            ))}
+
+            {TUFTS.map((l, i) => (
+              <g key={`t${i}`} transform={`translate(${l.x} ${l.y}) rotate(${l.deg}) scale(${l.s})`}>
+                <path d={LEAF} fill={l.c} className="leaf-pop" style={css({ "--d": `${l.delay}s` })} />
+              </g>
+            ))}
+
+            {/* logo fruit — hover one to see its service */}
+            {FRUITS.map((f, i) => (
+              <g key={`f${i}`} transform={`translate(${f.x - STEM_X * FRUIT_SCALE} ${f.y})`}>
+                <g className="fruit-drop" style={css({ "--d": `${2.0 + i * 0.12}s` })}>
+                  <g className="fruit-swing" style={css({ "--sd": `${-(i * 0.7)}s` })}>
+                    <g
+                      onPointerEnter={() => setHover(i)}
+                      onPointerLeave={() => setHover((h) => (h === i ? null : h))}
+                      style={{
+                        transformBox: "fill-box",
+                        transformOrigin: "50% 0%",
+                        transform: hover === i ? "scale(1.18)" : "scale(1)",
+                        transition: "transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                      }}
+                    >
+                      <path d={`M${STEM_X * FRUIT_SCALE} -8 L${STEM_X * FRUIT_SCALE} 3`} stroke="#4a3220" strokeWidth="2.4" strokeLinecap="round" />
+                      <g transform={`scale(${FRUIT_SCALE})`}>
+                        {/* soft shadow */}
+                        <g transform="translate(2.5 4)" opacity="0.28">
+                          {EMBLEM_PATHS.map((p) => (
+                            <path key={`s${p.name}`} d={p.d} fill="#0f2a17" stroke="#0f2a17" strokeWidth={7} strokeLinejoin="round" />
+                          ))}
+                        </g>
+                        {/* white outline so the fruit reads against the leaves */}
+                        {EMBLEM_PATHS.map((p) => (
+                          <path key={`o${p.name}`} d={p.d} fill="#fff" stroke="#fff" strokeWidth={7} strokeLinejoin="round" />
+                        ))}
+                        {EMBLEM_PATHS.map((p) => (
+                          <path key={p.name} d={p.d} fill={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} />
+                        ))}
+                      </g>
+                    </g>
                   </g>
                 </g>
-              )
-            })}
-
-            {/* the crowning fruit: the Green Hygiene emblem, as vector paths (crisp at any size) */}
-            <g className="crown-fruit">
-              <circle cx="280" cy="196" r="68" fill="url(#gh-halo)" className="blob-pop" style={{ "--d": "2.5s" } as React.CSSProperties} />
-              <g className="fruit-drop" style={{ "--d": "2.65s" } as React.CSSProperties}>
-                <g transform={`translate(${280 - EMBLEM_W / 2} ${254 - EMBLEM_H}) scale(${EMBLEM_W / EMBLEM_VIEWBOX.width})`}>
-                  {EMBLEM_PATHS.map((p) => (
-                    <path key={p.name} d={p.d} fill={p.fill} />
-                  ))}
-                </g>
               </g>
-            </g>
+            ))}
           </g>
         </g>
-
-        {/* foam bubbles drifting up from the canopy */}
-        {!reduced &&
-          BUBBLES.map((b, i) => (
-            <circle
-              key={i}
-              cx={b.x}
-              cy={b.y}
-              r={b.r}
-              fill="#fff"
-              fillOpacity="0.5"
-              stroke="#5bc2e7"
-              strokeOpacity="0.7"
-              strokeWidth="1.5"
-              className="animate-bubble"
-              style={{ transformBox: "fill-box", "--bubble-dur": b.dur, "--bubble-delay": b.delay } as React.CSSProperties}
-            />
-          ))}
       </svg>
 
-      {/* service labels on the fruit (decorative; hidden on small screens) */}
-      <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
-        {BRANCHES.map((b, i) => {
+      {/* service name for the hovered fruit (decorative; services are listed below) */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden>
+        {FRUITS.map((f, i) => {
           const s = labelled[i]
           if (!s) return null
-          const [x, y] = b.end
-          const left = b.side === "l"
-          // the top pair sit beside their fruit, keeping the logo fruit clear
-          const outward = i >= BRANCHES.length - 2
           return (
             <span
               key={s.title}
-              className="tree-label absolute whitespace-nowrap rounded-full border border-border bg-background/90 px-3 py-1 text-xs font-semibold text-foreground shadow-sm backdrop-blur"
-              style={
-                {
-                  left: `${((x + (outward ? (left ? -18 : 18) : left ? 6 : -6)) / 560) * 100}%`,
-                  top: `${((y + (outward ? 30 : 70)) / 600) * 100}%`,
-                  "--tx": outward ? (left ? "-100%" : "0%") : "-50%",
-                  "--d": `${2.3 + i * 0.1}s`,
-                } as React.CSSProperties
-              }
+              className={cn(
+                "absolute whitespace-nowrap rounded-full bg-forest px-3 py-1 text-xs font-semibold text-white shadow-lg transition-[opacity,transform] duration-200",
+                hover === i ? "opacity-100" : "opacity-0"
+              )}
+              style={{
+                left: `${(f.x / 560) * 100}%`,
+                top: `${((f.y + FRUIT_H * 1.18 + 8) / 600) * 100}%`,
+                transform: `translate(-50%, ${hover === i ? "0" : "-4px"})`,
+              }}
             >
               {s.title}
             </span>
