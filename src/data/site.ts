@@ -15,7 +15,6 @@ export const hero = siteJson.hero
 export const landing = siteJson.landing
 export const treeLinks = siteJson.treeLinks
 export const servicesSection = siteJson.servicesSection
-export const liveRefill = siteJson.liveRefill
 export const refillPlanner = siteJson.refillPlanner
 
 // Delivery & trust points — icon is a string key resolved in TrustBar.

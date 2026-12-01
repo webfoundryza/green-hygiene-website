@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Link } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
 import { Heart, Menu, ShoppingBag, X } from "lucide-react"
 import { nav, type NavItem } from "@/data/site"
 import { categories } from "@/data/products"
@@ -95,13 +95,27 @@ export function Header() {
 
         <nav aria-label="Main" className="hidden items-center gap-9 justify-self-center lg:flex lg:gap-12">
           {nav.map((item) => (
-            <Link
+            <NavLink
               key={item.label}
               to={toTarget(item)}
-              className="text-lg font-medium text-foreground/85 transition-colors hover:text-brand-green-ink"
+              className={({ isActive }) =>
+                `relative text-lg font-medium transition-colors hover:text-brand-green-ink ${
+                  isActive ? "text-brand-green-ink" : "text-foreground/85"
+                }`
+              }
             >
-              {item.label}
-            </Link>
+              {({ isActive }) => (
+                <>
+                  {item.label}
+                  {isActive && (
+                    <svg viewBox="0 0 40 10" className="absolute -bottom-2.5 left-1/2 h-2.5 w-10 -translate-x-1/2" aria-hidden>
+                      <path d="M2 6 C 12 2, 26 2, 38 6" fill="none" stroke="#4faf3e" strokeWidth="2" strokeLinecap="round" />
+                      <path d="M20 4 C 23 0, 27 0, 29 1 C 27 4, 23 5, 20 4 Z" fill="#8dc63f" />
+                    </svg>
+                  )}
+                </>
+              )}
+            </NavLink>
           ))}
         </nav>
 

@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom"
-import { ArrowRight, Phone, Sparkles } from "lucide-react"
+import { ArrowRight, Phone } from "lucide-react"
+import { HillDivider, LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
+import { FRUIT_COLOURS } from "@/data/fruit"
 import { Button } from "@/components/ui/button"
 import { company, hero, stats } from "@/data/site"
 import { CountUp } from "@/components/CountUp"
@@ -10,20 +12,15 @@ import { asset } from "@/lib/asset"
 export function ServicesIntro() {
   const words = hero.rotatingWords.length ? hero.rotatingWords : ["more than clean"]
   return (
-    <section aria-labelledby="services-page-heading" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute -left-24 -top-32 size-96 rounded-full bg-brand-green/15 blur-3xl" />
-        <div className="absolute right-0 top-10 size-96 rounded-full bg-brand-blue/15 blur-3xl" />
-      </div>
+    <section aria-labelledby="services-page-heading" className="relative overflow-hidden bg-[#f6faf3] pb-24 sm:pb-28">
+      <LeafScatter className="-right-4 top-6 w-32" opacity={0.45} />
+      <LeafScatter className="-left-6 bottom-24 w-24 rotate-180" opacity={0.3} />
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-4 pb-6 pt-10 sm:px-8 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:pt-20 [&>*]:min-w-0">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-brand-green/10 px-4 py-1.5 text-sm font-medium text-brand-green-ink">
-            <Sparkles className="size-4" aria-hidden />
-            {hero.eyebrow}
-          </span>
+          <SectionEyebrow>Our services</SectionEyebrow>
           <h1
             id="services-page-heading"
-            className="mt-6 text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-[4rem]"
+            className="mt-3 text-[2.5rem] font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-[4rem]"
           >
             <span className="sr-only">
               {hero.headlineStart} {words.join(", ")}.
@@ -66,21 +63,18 @@ export function ServicesIntro() {
               className="aspect-[16/9] w-full object-cover"
             />
           </div>
-          <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-2xl border border-border bg-card px-3 py-3 text-center">
-                <dt className="sr-only">{s.label}</dt>
-                <dd>
-                  <CountUp value={s.value} className="block text-lg font-semibold text-brand-green-ink" />
-                  <span aria-hidden className="mt-0.5 block text-xs leading-tight text-muted-foreground">
-                    {s.label}
-                  </span>
-                </dd>
-              </div>
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Green Hygiene at a glance">
+            {stats.map((st, i) => (
+              <li key={st.label} className="flex flex-col items-center rounded-2xl bg-white px-3 py-3 text-center shadow-sm ring-1 ring-border">
+                <MiniFruit colour={FRUIT_COLOURS[i % FRUIT_COLOURS.length]} className="h-5 w-4" />
+                <CountUp value={st.value} className="mt-1 block text-lg font-semibold text-brand-green-ink" />
+                <span className="block text-xs leading-tight text-muted-foreground">{st.label}</span>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </div>
+      <HillDivider fill="#ffffff" shape="rolling" />
     </section>
   )
 }

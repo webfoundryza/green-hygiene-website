@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import { Routes, Route, useLocation } from "react-router-dom"
 import { Header } from "@/components/Header"
 import { Footer } from "@/components/Footer"
@@ -10,12 +10,15 @@ import { CartProvider } from "@/lib/cart"
 import { WishlistProvider } from "@/lib/wishlist"
 import { ServiceSelectionProvider } from "@/lib/serviceSelection"
 import { Home } from "@/pages/Home"
-import { ShopPage } from "@/pages/ShopPage"
-import { ServicesPage } from "@/pages/ServicesPage"
-import { ContactPage } from "@/pages/ContactPage"
-import { About } from "@/pages/About"
-import { WishlistPage } from "@/pages/WishlistPage"
-import { RefillsPage } from "@/pages/RefillsPage"
+
+// Each page loads its own code on demand (the home page ships with the app),
+// so no page pays for every other page's JavaScript up front.
+const ShopPage = lazy(() => import("@/pages/ShopPage").then((m) => ({ default: m.ShopPage })))
+const RefillsPage = lazy(() => import("@/pages/RefillsPage").then((m) => ({ default: m.RefillsPage })))
+const ServicesPage = lazy(() => import("@/pages/ServicesPage").then((m) => ({ default: m.ServicesPage })))
+const About = lazy(() => import("@/pages/About").then((m) => ({ default: m.About })))
+const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })))
+const WishlistPage = lazy(() => import("@/pages/WishlistPage").then((m) => ({ default: m.WishlistPage })))
 
 function PageRoutes() {
   const location = useLocation()
@@ -31,6 +34,8 @@ function PageRoutes() {
       key={location.pathname}
       className={navigated ? "animate-page-in outline-none" : "outline-none"}
     >
+      {/* a full-screen placeholder keeps the footer out of view while a page loads (no layout shift) */}
+      <Suspense fallback={<div className="min-h-[100svh]" aria-busy="true" />}>
       <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<ServicesPage />} />
@@ -40,6 +45,7 @@ function PageRoutes() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
       </Routes>
+      </Suspense>
     </main>
   )
 }

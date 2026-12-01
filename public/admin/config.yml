@@ -178,16 +178,6 @@ collections:
                 widget: select
                 options: ["green", "blue", "raspberry", "lime"]
           # ── Refills: illustrative card + planner ─────────────────────────
-          - name: liveRefill
-            label: "Refills · Illustrative refill card"
-            widget: object
-            collapsed: true
-            hint: "The animated foam card. It is an ILLUSTRATION, not live dispenser data — keep the badge and caption saying so."
-            fields:
-              - { name: badge, label: "Badge", widget: string, default: "Illustration" }
-              - { name: title, label: "Title", widget: string }
-              - { name: subtitle, label: "Subtitle", widget: string }
-              - { name: caption, label: "Caption (disclaimer)", widget: text }
           - name: refillPlanner
             label: "Refills · Refill planner"
             widget: object

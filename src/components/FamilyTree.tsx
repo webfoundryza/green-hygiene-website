@@ -1,7 +1,5 @@
-import { Link } from "react-router-dom"
-import { ArrowRight, Phone } from "lucide-react"
-import { company, team } from "@/data/site"
-import { FRUIT_COLOURS } from "@/data/fruit"
+import { team } from "@/data/site"
+import { ForestCta } from "@/components/PageParts"
 import { MiniFruit, SectionEyebrow } from "@/components/nature"
 import { Reveal } from "@/components/Reveal"
 import { cn } from "@/lib/utils"
@@ -166,36 +164,11 @@ export function FamilyTree() {
         </ul>
 
         {/* ── closing call to action ── */}
-        <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-forest px-6 py-10 text-center text-white sm:px-12">
-          <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-brand-green/25 blur-3xl" aria-hidden />
-          <div className="relative mx-auto flex max-w-xl flex-col items-center">
-            <span className="flex gap-1.5" aria-hidden>
-              {FRUIT_COLOURS.map((c) => (
-                <MiniFruit key={c} colour={c === "#4cb042" ? "#8dc63f" : c === "#3fa9d6" ? "#5bc2e7" : "#e04a86"} className="h-7 w-6" />
-              ))}
-            </span>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Work with a family that means business</h2>
-            <p className="mt-2 text-forest-muted">
-              Tell us about your premises and we&apos;ll put together a tailored, cost-conscious quote.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                to="/contact"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-lime px-6 font-semibold text-forest transition-colors hover:bg-[#a3d65a]"
-              >
-                Request a free quote
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-              <a
-                href={company.phoneHref}
-                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-5 font-semibold text-white transition-colors hover:border-brand-lime hover:text-brand-lime"
-              >
-                <Phone className="size-4" aria-hidden />
-                {company.phone}
-              </a>
-            </div>
-          </div>
-        </div>
+        <ForestCta
+          className="mt-16"
+          title="Work with a family that means business"
+          body="Tell us about your premises and we'll put together a tailored, cost-conscious quote."
+        />
       </div>
     </section>
   )

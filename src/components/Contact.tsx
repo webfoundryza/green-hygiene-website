@@ -9,7 +9,7 @@ import { SERVICE_OPTIONS, validateServiceRequest, type Field, type FieldErrors }
 import { submitServiceRequest } from "@/lib/submitServiceRequest"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
-import { LeafScatter, SectionEyebrow } from "@/components/nature"
+import { PageHero } from "@/components/PageParts"
 
 type Status = "idle" | "submitting" | "success" | "error"
 
@@ -92,21 +92,21 @@ export function Contact() {
     [errors[f] ? `${f}-error` : "", extra ?? ""].filter(Boolean).join(" ") || undefined
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="relative scroll-mt-24 pb-36 pt-16 sm:pb-44 sm:pt-24">
-      <LeafScatter className="right-2 top-4 w-24 sm:right-10" opacity={0.45} />
+    <>
+    <PageHero
+      id="contact-heading"
+      eyebrow="Let's grow together"
+      title={<>Request a <span className="text-gradient-brand">service</span></>}
+      intro="Tell us about your premises and we'll put together a tailored, cost-conscious quote. No obligation."
+    />
+    <section id="contact" aria-label="Contact details and request form" className="relative scroll-mt-24 pb-36 pt-4 sm:pb-44">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-sm">
           <div className="h-2.5 w-full brand-swoosh" aria-hidden />
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] [&>*]:min-w-0">
             {/* details + map */}
             <div className="flex flex-col bg-secondary/40 p-6 sm:p-10">
-              <SectionEyebrow>Let&apos;s grow together</SectionEyebrow>
-              <h1 id="contact-heading" className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Request a service
-              </h1>
-              <p className="mt-3 text-muted-foreground">
-                Tell us about your premises and we'll put together a tailored, cost-conscious quote — no obligation.
-              </p>
+              <h2 className="text-2xl font-semibold tracking-tight text-foreground">Get in touch</h2>
 
               <ul className="mt-8 space-y-5">
                 {details.map((d) => (
@@ -306,5 +306,6 @@ export function Contact() {
         </div>
       </div>
     </section>
+    </>
   )
 }

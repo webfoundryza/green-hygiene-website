@@ -119,12 +119,6 @@
       "accent": "blue"
     }
   ],
-  "liveRefill": {
-    "badge": "Illustration",
-    "title": "Refill run",
-    "subtitle": "1100ml Auto-Foam Dispenser · Reception washroom",
-    "caption": "Illustrative example only. Green Hygiene does not offer live dispenser monitoring — our team checks levels in person on each service visit."
-  },
   "refillPlanner": {
     "eyebrow": "Refill planner",
     "title": "Estimate your monthly refill spend",

@@ -6,6 +6,7 @@ import { useReducedMotion } from "@/lib/motion"
 import { useScrollProgress } from "@/lib/useScrollProgress"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
+import { SectionEyebrow } from "@/components/nature"
 
 const accentMap: Record<Accent, { leaf: string; bg: string; text: string; ring: string }> = {
   green: { leaf: "#4faf3e", bg: "bg-brand-green/10", text: "text-brand-green-ink", ring: "hover:border-brand-green/60" },
@@ -125,7 +126,7 @@ export function Services() {
     <section id="services" aria-labelledby="services-heading" className="scroll-mt-24 py-20 sm:py-28">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">{servicesSection.eyebrow}</p>
+          <SectionEyebrow className="justify-center">{servicesSection.eyebrow}</SectionEyebrow>
           <h2 id="services-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             {servicesSection.title}
           </h2>

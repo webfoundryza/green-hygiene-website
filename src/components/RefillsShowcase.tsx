@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom"
 import { ArrowDown } from "lucide-react"
 import { HillDivider, LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
-import { LiveRefillCard } from "@/components/LiveRefillCard"
+import { QuickRestock } from "@/components/QuickRestock"
 import { RefillPlanner } from "@/components/RefillPlanner"
 import { refillProducts } from "@/data/products"
 
@@ -71,7 +71,7 @@ export function RefillsShowcase({
               </Link>
             </>
           )}
-          <LiveRefillCard className="mt-10 max-w-md" />
+          <QuickRestock className="mt-10 max-w-md" />
         </div>
 
         <div id="planner" className="scroll-mt-24">

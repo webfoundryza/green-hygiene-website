@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom"
-import { Heart, ShoppingCart, Trash2 } from "lucide-react"
+import { ShoppingCart, Trash2 } from "lucide-react"
+import { PageHero } from "@/components/PageParts"
+import { MiniFruit } from "@/components/nature"
+import { FRUIT_COLOURS } from "@/data/fruit"
 import { Button } from "@/components/ui/button"
 import { products, refillProducts } from "@/data/products"
 import { ProductCard } from "@/components/ProductCard"
@@ -17,26 +20,22 @@ export function Wishlist() {
   const addAll = () => saved.forEach((p) => add(p))
 
   return (
-    <section className="scroll-mt-20 py-20 sm:py-28">
+    <>
+    <PageHero
+      id="wishlist-heading"
+      eyebrow="Saved for reorder"
+      title="Your wishlist"
+      intro="Keep the products you order regularly in one place, then refill your cart in a single click next time you run low."
+    />
+    <section aria-label="Saved products" className="scroll-mt-20 pb-36 pt-4 sm:pb-44">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">
-            Saved for reorder
-          </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Your wishlist
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Keep the products you order regularly in one place — then refill your
-            cart in a single click next time you run low.
-          </p>
-        </div>
-
         {saved.length === 0 ? (
-          <div className="mx-auto mt-14 flex max-w-md flex-col items-center rounded-2xl border border-border bg-card p-10 text-center">
-            <div className="flex size-14 items-center justify-center rounded-full bg-brand-green/10 text-brand-green-ink">
-              <Heart className="size-6" />
-            </div>
+          <div className="mx-auto mt-6 flex max-w-md flex-col items-center rounded-3xl bg-white p-10 text-center shadow-lg shadow-black/[0.04] ring-1 ring-border">
+            <span className="flex gap-1.5" aria-hidden>
+              {FRUIT_COLOURS.map((c) => (
+                <MiniFruit key={c} colour={c} className="h-9 w-8" />
+              ))}
+            </span>
             <h2 className="mt-4 text-lg font-semibold text-foreground">
               Nothing saved yet
             </h2>
@@ -53,7 +52,7 @@ export function Wishlist() {
           </div>
         ) : (
           <>
-            <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-5 py-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-4 shadow-sm ring-1 ring-border">
               <p className="text-sm text-muted-foreground">
                 <span className="font-semibold text-foreground">{count}</span>{" "}
                 {count === 1 ? "item" : "items"} saved
@@ -85,5 +84,6 @@ export function Wishlist() {
         )}
       </div>
     </section>
+    </>
   )
 }

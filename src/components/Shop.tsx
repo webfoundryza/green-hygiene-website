@@ -1,10 +1,10 @@
-import { Link } from "react-router-dom"
-import { ArrowRight, Building2, SearchX } from "lucide-react"
+import { SearchX } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { activeCategories, groupMatches, productGroups, type CategoryId } from "@/data/products"
 import { CatalogueFilters } from "@/components/CatalogueFilters"
 import { DispenserCard } from "@/components/DispenserCard"
 import { TrustBar } from "@/components/TrustBar"
+import { ForestCta, PageHero } from "@/components/PageParts"
 import { Reveal } from "@/components/Reveal"
 import { useCatalogueParams } from "@/lib/useCatalogueParams"
 
@@ -18,19 +18,16 @@ export function Shop() {
   const list = active === "all" ? searched : searched.filter((g) => g.category === active)
 
   return (
-    <section id="shop" aria-labelledby="shop-heading" className="scroll-mt-24 py-16 sm:py-24">
+    <>
+    <PageHero
+      id="shop-heading"
+      eyebrow="Shop · TICRA™ dispensers"
+      title={<>Washroom dispensers, <span className="text-gradient-brand">in every finish</span></>}
+      intro="Choose your finish, from Pure White to Velora Stainless Steel. Prices in rand, including VAT. Shipped from our Cape Town warehouse."
+    />
+    <section id="shop" className="scroll-mt-24 pb-36 pt-4 sm:pb-44">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">Shop · TICRA™ dispensers</p>
-          <h1 id="shop-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Washroom dispensers, in every finish
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Choose your finish, from Pure White to Velora Stainless Steel. Prices in rand, including VAT. Shipped from our
-            Cape Town warehouse.
-          </p>
-        </div>
-
+        <h2 className="sr-only">Products</h2>
         <div className="mt-10">
           <CatalogueFilters
             categories={activeCategories}
@@ -64,7 +61,6 @@ export function Shop() {
           </div>
         ) : (
           <>
-          <h2 className="sr-only">Products</h2>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {list.map((g, i) => (
               <li key={g.group} className="h-full">
@@ -80,33 +76,14 @@ export function Shop() {
         <TrustBar className="mt-14" />
 
         {/* corporate / trade-account track */}
-        <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-border bg-card">
-          <div className="grid items-center gap-6 p-6 sm:grid-cols-[1fr_auto] sm:p-10">
-            <div className="flex items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-ink">
-                <Building2 className="size-6" aria-hidden />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold text-foreground">Buying for a business?</h2>
-                <p className="mt-1.5 max-w-xl text-muted-foreground">
-                  Open a trade account for purchase-order ordering, monthly invoicing on terms and volume pricing — the way
-                  our corporate clients prefer to buy.
-                </p>
-              </div>
-            </div>
-            <Button
-              render={<Link to="/contact" />}
-              nativeButton={false}
-              size="lg"
-              variant="outline"
-              className="h-11 rounded-full px-6 text-base"
-            >
-              Request a trade account
-              <ArrowRight className="size-4" aria-hidden />
-            </Button>
-          </div>
-        </div>
+        <ForestCta
+          className="mt-10"
+          title="Buying for a business?"
+          body="Open a trade account for purchase-order ordering, monthly invoicing on terms and volume pricing, the way our corporate clients prefer to buy."
+          cta="Request a trade account"
+        />
       </div>
     </section>
+    </>
   )
 }
