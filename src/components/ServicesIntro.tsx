@@ -35,7 +35,7 @@ export function ServicesIntro() {
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{hero.intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button
-              render={<Link to={{ pathname: "/", hash: "#contact" }} />}
+              render={<Link to="/contact" />}
               nativeButton={false}
               size="lg"
               className="h-12 rounded-full px-6 text-base"

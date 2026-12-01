@@ -101,9 +101,9 @@ export function Contact() {
             {/* details + map */}
             <div className="flex flex-col bg-secondary/40 p-6 sm:p-10">
               <SectionEyebrow>Let&apos;s grow together</SectionEyebrow>
-              <h2 id="contact-heading" className="mt-2 text-3xl font-semibold tracking-tight text-foreground">
+              <h1 id="contact-heading" className="mt-2 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 Request a service
-              </h2>
+              </h1>
               <p className="mt-3 text-muted-foreground">
                 Tell us about your premises and we'll put together a tailored, cost-conscious quote — no obligation.
               </p>

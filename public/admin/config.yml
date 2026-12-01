@@ -134,9 +134,6 @@ collections:
               - { name: headlineStart, label: "Headline (start)", widget: string, hint: "e.g. Hygiene that" }
               - { name: headlineAccent, label: "Headline (coloured end)", widget: string, hint: "e.g. grows on you." }
               - { name: subline, label: "Line under the headline", widget: text }
-              - { name: shopTitle, label: "Shop card title", widget: string }
-              - { name: shopBody, label: "Shop card text", widget: text }
-              - { name: shopCta, label: "Shop card button", widget: string }
               - { name: basketTitle, label: "Quote card title", widget: string }
               - { name: basketEmpty, label: "Quote card text", widget: text }
               - { name: enquireCta, label: "Quote card button", widget: string }
@@ -221,7 +218,8 @@ collections:
               - { name: value, label: "Value", widget: string }
               - { name: label, label: "Label", widget: string }
           - name: team
-            label: "Team"
+            label: "Team (About page family tree)"
+            hint: "The FIRST person is shown at the top of the family tree (the director); everyone else branches off below."
             label_singular: "Team member"
             widget: list
             summary: "{{fields.name}} — {{fields.role}}"

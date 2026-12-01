@@ -95,7 +95,7 @@ export function Shop() {
               </div>
             </div>
             <Button
-              render={<Link to={{ pathname: "/", hash: "#contact" }} />}
+              render={<Link to="/contact" />}
               nativeButton={false}
               size="lg"
               variant="outline"

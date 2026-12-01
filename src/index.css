@@ -343,7 +343,8 @@
 .canopy-sway {
   transform-box: view-box;
   transform-origin: 280px 570px;
-  animation: canopy-sway 7s ease-in-out 2.4s infinite;
+  /* one gentle sway as the tree settles, then still (no pause control needed) */
+  animation: canopy-sway 4.5s ease-in-out 2.4s 1;
 }
 
 /* Grow from a point (limbs, ground) and grow the trunk up from its base. */
@@ -375,7 +376,8 @@
 .fruit-swing {
   transform-box: fill-box;
   transform-origin: 50% 0%;
-  animation: fruit-swing 3.8s ease-in-out var(--sd, 0s) infinite;
+  /* a short swing as the fruit lands, then still */
+  animation: fruit-swing 2.4s ease-in-out calc(2.6s + var(--sd, 0s) * -0.2) 1;
 }
 
 /* The hanging sign drops in on its ropes with a little bounce. */

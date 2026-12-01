@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { ArrowRight, Pause, Play } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { treeLinks } from "@/data/site"
 import { EMBLEM_PATHS } from "@/data/emblem"
 import { FRUIT_COLOURS } from "@/data/fruit"
@@ -221,7 +221,6 @@ function FruitPreview({
 
 export function HeroTree({ className }: { className?: string }) {
   const reduced = useReducedMotion()
-  const [paused, setPaused] = useState(false)
   const navigate = useNavigate()
   // which fruit's page preview is open (hover, focus, or first tap on touch)
   const [active, setActive] = useState<number | null>(null)
@@ -323,7 +322,7 @@ export function HeroTree({ className }: { className?: string }) {
   useEffect(() => {
     const wrap = wrapRef.current
     const g = tiltRef.current
-    if (!wrap || !g || reduced || paused || !window.matchMedia("(pointer: fine)").matches) return
+    if (!wrap || !g || reduced || !window.matchMedia("(pointer: fine)").matches) return
     let target = 0
     let current = 0
     let frame = 0
@@ -348,7 +347,7 @@ export function HeroTree({ className }: { className?: string }) {
       wrap.removeEventListener("pointerleave", onLeave)
       if (frame) cancelAnimationFrame(frame)
     }
-  }, [reduced, paused])
+  }, [reduced])
 
   const links = treeLinks.slice(0, FRUITS.length)
   const css = (v: Record<string, string>) => v as React.CSSProperties
@@ -357,7 +356,7 @@ export function HeroTree({ className }: { className?: string }) {
     <div ref={wrapRef} className={cn("relative select-none [container-type:inline-size]", className)}>
       <svg
         viewBox="0 0 560 600"
-        className={cn("block h-auto w-full overflow-visible", paused && "motion-paused")}
+        className="block h-auto w-full overflow-visible"
         aria-hidden
         focusable="false"
       >
@@ -545,17 +544,6 @@ export function HeroTree({ className }: { className?: string }) {
         </div>
       )}
 
-      {!reduced && (
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? "Play tree animation" : "Pause tree animation"}
-          className="absolute right-2 top-2 inline-flex size-9 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground backdrop-blur hover:text-foreground"
-        >
-          {paused ? <Play className="size-4" /> : <Pause className="size-4" />}
-        </button>
-      )}
     </div>
   )
 }
