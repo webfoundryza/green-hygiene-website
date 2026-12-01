@@ -183,7 +183,7 @@ export function RefillPlanner({ className }: { className?: string }) {
       </div>
 
       <Link
-        to={{ pathname: "/", hash: "#contact" }}
+        to="/contact"
         onClick={() => deliveryServiceTitle && addService(deliveryServiceTitle)}
         className="mt-5 inline-flex h-11 items-center gap-2 rounded-full border border-white/25 px-5 text-sm font-semibold text-white transition-colors hover:border-brand-lime hover:text-brand-lime"
       >

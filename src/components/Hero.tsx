@@ -1,7 +1,7 @@
-import { ChevronDown, Sparkles } from "lucide-react"
-import { hero, landing } from "@/data/site"
+import { ChevronDown } from "lucide-react"
+import { landing } from "@/data/site"
 import { HeroTree } from "@/components/HeroTree"
-import { BasketCard, PicksBar, ShopCard } from "@/components/HeroCards"
+import { BasketCard, PicksBar } from "@/components/HeroCards"
 import { useTreeIntro } from "@/lib/useTreeIntro"
 import { cn } from "@/lib/utils"
 
@@ -39,7 +39,6 @@ function HeroScene() {
 
 export function Hero() {
   const { phase, flipRef, skip } = useTreeIntro()
-  const intro = phase === "intro"
 
   return (
     <section
@@ -66,15 +65,6 @@ export function Hero() {
           <div className="absolute left-1/2 top-1/2 size-[90vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(141,198,63,0.18),rgba(91,194,231,0.06)_55%,transparent_70%)]" />
         </div>
       )}
-      {intro && (
-        <button
-          type="button"
-          onClick={skip}
-          className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-border bg-background/90 px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm backdrop-blur hover:text-foreground"
-        >
-          Skip intro
-        </button>
-      )}
 
       {/* intro: the phrase pops up under the centred tree, then hands over to the headline */}
       {phase !== "done" && (
@@ -90,32 +80,22 @@ export function Hero() {
         </p>
       )}
 
-      <p
-        className={cn(
-          "relative z-10 inline-flex items-center gap-2 rounded-full border border-brand-green/30 bg-white/80 px-4 py-1.5 text-sm font-medium text-brand-green-ink backdrop-blur",
-          phase === "settle" && "hero-settle"
-        )}
-      >
-        <Sparkles className="size-4" aria-hidden />
-        {hero.eyebrow}
-      </p>
 
-      <div className={cn("relative z-10 mx-auto mt-4 max-w-3xl text-center", phase === "settle" && "hero-settle")}>
+      <div className={cn("relative z-10 mx-auto max-w-3xl text-center", phase === "settle" && "hero-settle")}>
         <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
           {landing.headlineStart} <span className="text-gradient-brand">{landing.headlineAccent}</span>
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground sm:text-lg">{landing.subline}</p>
       </div>
 
-      <div className="relative mx-auto mt-4 grid w-full max-w-[1360px] grid-cols-1 items-center gap-6 md:grid-cols-2 xl:mt-2 xl:grid-cols-[minmax(0,1fr)_minmax(0,540px)_minmax(0,1fr)] xl:gap-10 [&>*]:min-w-0">
+      <div className="relative mx-auto mt-4 grid w-full max-w-[1100px] grid-cols-1 items-center gap-6 xl:mt-2 xl:grid-cols-[minmax(0,560px)_minmax(0,380px)] xl:justify-center xl:gap-20 [&>*]:min-w-0">
         {/* the tree: the centrepiece (and the intro's star) */}
-        <div className={cn("relative order-1 md:col-span-2 xl:order-2 xl:col-span-1", phase !== "done" ? "z-[70]" : "z-10")}>
+        <div className={cn("relative", phase !== "done" ? "z-[70]" : "z-10")}>
           <div ref={flipRef}>
             <HeroTree className="mx-auto w-[min(100%,540px,calc((100svh-19rem)*0.92))] min-w-[280px]" />
           </div>
         </div>
-        <BasketCard className={cn("order-2 w-full max-w-md justify-self-center md:justify-self-end xl:order-3 xl:max-w-sm xl:justify-self-start", phase === "settle" && "hero-slide-right")} />
-        <ShopCard className={cn("order-3 w-full max-w-md justify-self-center md:justify-self-start xl:order-1 xl:max-w-sm xl:justify-self-end", phase === "settle" && "hero-slide-left")} />
+        <BasketCard className={cn("w-full max-w-md justify-self-center xl:max-w-sm xl:justify-self-start", phase === "settle" && "hero-slide-right")} />
       </div>
 
       <PicksBar />

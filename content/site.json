@@ -31,12 +31,9 @@
   "landing": {
     "headlineStart": "Hygiene that",
     "headlineAccent": "grows on you.",
-    "subline": "Dispensers, refills and washroom services, freshly picked for Cape Town businesses.",
-    "shopTitle": "Shop the harvest",
-    "shopBody": "Dispensers, soap, paper and refills, shipped from our Cape Town warehouse.",
-    "shopCta": "Pick from the shop",
+    "subline": "Washroom hygiene products and services for Cape Town businesses. Tap a fruit to explore the site.",
     "basketTitle": "Get a free quote",
-    "basketEmpty": "Choose the services you need and we'll tailor a quote for your premises.",
+    "basketEmpty": "Tick the services you need and we'll put together a tailored quote for your premises.",
     "enquireCta": "Request a free quote"
   },
   "treeLinks": [
@@ -73,7 +70,7 @@
     {
       "label": "Get a quote",
       "description": "Tell us about your premises for a free, tailored quote.",
-      "to": "/#contact",
+      "to": "/contact",
       "image": "/previews/quote.jpg"
     }
   ],
@@ -175,8 +172,8 @@
   ],
   "team": [
     {
-      "name": "Tammy Green",
-      "role": "Sales Director"
+      "name": "Tammy Dollman",
+      "role": "Director"
     },
     {
       "name": "Ruark Stark",

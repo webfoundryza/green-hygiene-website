@@ -3,7 +3,6 @@ import { Pause, Play } from "lucide-react"
 import { clients } from "@/data/site"
 import { useReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
-import { HillDivider } from "@/components/nature"
 
 function Item({ name, hidden }: { name: string; hidden?: boolean }) {
   return (
@@ -27,7 +26,7 @@ export function Clients() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section aria-labelledby="clients-heading" className="relative bg-[#c2e2ab] pb-20 pt-6 sm:pb-24">
+    <section aria-labelledby="clients-heading" className="relative bg-[#c2e2ab] pb-32 pt-6 sm:pb-40">
       <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-3 px-4 sm:px-8">
         <h2 id="clients-heading" className="text-center text-sm font-semibold text-[#24481c]">
           Trusted by leading South African brands
@@ -74,7 +73,6 @@ export function Clients() {
           </ul>
         </div>
       )}
-      <HillDivider fill="#f6faf3" shape="rolling" />
     </section>
   )
 }

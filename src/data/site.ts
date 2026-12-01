@@ -28,7 +28,7 @@ export const nav: NavItem[] = [
   { label: "Shop", to: "/shop" },
   { label: "Refills", to: "/refills" },
   { label: "About", to: "/about" },
-  { label: "Contact", to: "/", hash: "#contact" },
+  { label: "Contact", to: "/contact" },
 ]
 
 export type Accent = "green" | "blue" | "raspberry" | "lime"

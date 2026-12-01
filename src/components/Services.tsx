@@ -161,7 +161,7 @@ export function Services() {
             )}
           </p>
           <Link
-            to={{ pathname: "/", hash: "#contact" }}
+            to="/contact"
             className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-[#276a1d]"
           >
             Request a service

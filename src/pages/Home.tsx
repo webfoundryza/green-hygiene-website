@@ -1,11 +1,9 @@
 import { Hero } from "@/components/Hero"
 import { Clients } from "@/components/Clients"
-import { ShopTeaser } from "@/components/ShopTeaser"
-import { RefillsShowcase } from "@/components/RefillsShowcase"
-import { AboutSection } from "@/components/AboutSection"
-import { TrustBar } from "@/components/TrustBar"
-import { Contact } from "@/components/Contact"
 
+// The landing page is just the tree scene and the client meadow. Everything
+// else lives on its own page (Shop, Refills, Services, About, Contact), and
+// the tree's fruit lead there.
 export function Home() {
   return (
     <>
@@ -13,13 +11,6 @@ export function Home() {
       <div id="explore" className="scroll-mt-20">
         <Clients />
       </div>
-      <ShopTeaser />
-      <RefillsShowcase />
-      <AboutSection />
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-        <TrustBar />
-      </div>
-      <Contact />
     </>
   )
 }

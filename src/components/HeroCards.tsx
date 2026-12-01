@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowRight, Check, Droplets, Hand, Phone, RefreshCw, ShoppingBasket } from "lucide-react"
+import { ArrowRight, Check, Phone, ShoppingBasket } from "lucide-react"
 import { company, landing, services } from "@/data/site"
 import { fruitColour } from "@/data/fruit"
 import { MiniFruit } from "@/components/nature"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
-import { asset } from "@/lib/asset"
 
 const card =
   "relative overflow-hidden rounded-3xl bg-white/90 text-left shadow-xl shadow-black/[0.06] ring-1 ring-border backdrop-blur"
@@ -27,63 +26,6 @@ function Vine({ side }: { side: "left" | "right" }) {
       <path d="M2 30 C 30 30, 46 12, 84 18" fill="none" stroke="#4faf3e" strokeWidth="2.5" strokeDasharray="5 6" strokeLinecap="round" />
       <path d="M44 22 C 50 14, 58 13, 62 16 C 58 22, 50 25, 44 22 Z" fill="#8dc63f" />
     </svg>
-  )
-}
-
-const quickLinks = [
-  { label: "Soap dispensers", to: { pathname: "/shop", search: "?category=soap" }, icon: Droplets },
-  { label: "Paper towel", to: { pathname: "/shop", search: "?category=paper-towel" }, icon: Hand },
-  { label: "Refills", to: "/refills", icon: RefreshCw },
-]
-
-export function ShopCard({ className }: { className?: string }) {
-  return (
-    <aside aria-labelledby="shop-card-title" className={cn(wrap, className)}>
-      <Vine side="left" />
-      <div className={card}>
-      <div className="h-1.5 w-full brand-swoosh" aria-hidden />
-      <div className="p-5 sm:p-6">
-        <div className="flex items-start gap-4">
-          <div className="size-20 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-border">
-            <img
-              src={asset("/products/soap-1100/pure-white.jpg")}
-              alt=""
-              width={600}
-              height={600}
-              loading="lazy"
-              className="size-full object-contain p-1.5"
-            />
-          </div>
-          <div className="min-w-0">
-            <h2 id="shop-card-title" className="text-lg font-semibold text-foreground">
-              {landing.shopTitle}
-            </h2>
-            <p className="mt-1 text-sm leading-snug text-muted-foreground">{landing.shopBody}</p>
-          </div>
-        </div>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {quickLinks.map((q) => (
-            <li key={q.label}>
-              <Link
-                to={q.to}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-background px-3 text-sm font-medium text-foreground transition-colors hover:border-brand-green-ink hover:text-brand-green-ink"
-              >
-                <q.icon className="size-3.5" aria-hidden />
-                {q.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <Link
-          to="/shop"
-          className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border-2 border-brand-green-ink px-5 text-sm font-semibold text-brand-green-ink transition-colors hover:bg-brand-green-ink hover:text-white"
-        >
-          {landing.shopCta}
-          <ArrowRight className="size-4" aria-hidden />
-        </Link>
-      </div>
-      </div>
-    </aside>
   )
 }
 
@@ -145,7 +87,7 @@ export function BasketCard({ className }: { className?: string }) {
         </div>
 
         <Link
-          to={{ pathname: "/", hash: "#contact" }}
+          to="/contact"
           className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-base font-semibold text-primary-foreground shadow-md shadow-brand-green-ink/20 transition-colors hover:bg-[#276a1d]"
         >
           {landing.enquireCta}
@@ -204,7 +146,7 @@ export function PicksBar() {
       inert={!show}
     >
       <Link
-        to={{ pathname: "/", hash: "#contact" }}
+        to="/contact"
         className="flex h-12 items-center gap-2 rounded-full bg-brand-green-ink pl-2 pr-4 text-sm font-semibold text-white shadow-lg shadow-black/20"
       >
         <span className="flex size-8 items-center justify-center rounded-full bg-white/20">
