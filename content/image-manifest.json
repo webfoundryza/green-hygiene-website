@@ -1,0 +1,1369 @@
+{
+  "generatedBy": "scripts/fetch-nuwkem-images.mjs",
+  "images": [
+    {
+      "local": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-pure-white-side-jpg.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Pure-White-Side.jpg.jpeg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-1000-pure-white"
+      ]
+    },
+    {
+      "local": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-crescent-silver-2-side-2-e1772790361332.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Crescent-Silver-2-Side-2-e1772790361332.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-1000-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-graphite-black-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Graphite-Black-2-Side.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-1000-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/soap-1000/1000ml-ticra-manual-refillable-dispenser-ssteel.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1000ml-Ticra-Manual-Refillable-Dispenser-SSteel.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-1000-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/soap-800/ticra-800ml-foam-soap-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-pure-white"
+      ]
+    },
+    {
+      "local": "/products/soap-800/ticra-800ml-foam-soap-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/soap-800/ticra-800ml-foam-soap-dispenser-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/soap-800/graphite-steel-800ml-foam-soap-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/graphite-steel-800ml-foam-soap-dispenser_side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/soap-800/velora-steel-800ml-foam-soap-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velora-steel-800ml-foam-soap-dispenser_side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/soap-800/ember-bronze-steel-800ml-foam-soap-dispenser-side2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ember-bronze-steel-800ml-foam-soap-dispenser_side2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-800-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-pure-white-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Pure-White-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-850-pure-white"
+      ]
+    },
+    {
+      "local": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-crescent-silver-2-front-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Crescent-Silver-2-Front-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-850-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-graphite-black-2-front-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Graphite-Black-2-Front-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "soap-850-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-500/ticra-500ml-flex-manual-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Manual-Dispenser-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-500-pure-white"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-500/ticra-500ml-flex-dispenser-crescent-silver-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Dispenser-Crescent-Silver-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-500-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-500/ticra-500ml-flex-manual-dispenser-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Manual-Dispenser-Graphite-Black-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-500-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-400-pure-white"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-400/ticra-400ml-spray-sanitiser-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Spray-Sanitiser-Dispenser-Crescent-Silver-2-side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-400-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-Graphite-Black-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-400-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-graphite-black-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-Graphite-Black-Steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-400-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-400/ticra-400ml-seat-and-handle-dispenser-velora-stainless-steel.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Seat-and-Handle-Dispenser-Velora-Stainless-Steel.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-400-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-pure-white-side-jpg-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Pure-White-Side.jpg-1.jpeg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-1000-spray-pure-white"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-1000-spray-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-1000-spray-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-1000-spray/1000ml-ticra-manual-refillable-dispenser-ssteel-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1000ml-Ticra-Manual-Refillable-Dispenser-SSteel-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-1000-spray-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-pure-white"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-and-toilet-auto-cleaner-dispenser-graphite-black-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-and-Toilet-Auto-Cleaner-Dispenser-Graphite-Black-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-auto-cleaner-velora-stainless-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Velora-stainless-steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-graphite-black-steel-2-sid-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Graphite-Black-Steel-2-Sid-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-ember-bronze-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Ember-Bronze-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "urinal-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-stand/ticra-auto-hand-sanitiser-stand-white-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Auto-Hand-Sanitiser-Stand-White-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-stand-white"
+      ]
+    },
+    {
+      "local": "/products/sanitiser-stand/automatic-dispenser-stand-black.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Automatic-Dispenser-Stand-Black.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "sanitiser-stand-black"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-pure-white-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Pure-White-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-pure-white"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-graphite-black-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Graphite-Black-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-graphite-black-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-velora-stainless-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-ember-bronze-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-towel-Dispenser-Ember-bronze-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-folded-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-pure-white-side1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Pure-White-side1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-autocut-pure-white"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-crescent-silver-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Crescent-Silver-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-autocut-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-graphite-black-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Graphite-Black-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-autocut-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-autocut/ticra-manual-autocut-paper-towel-dispenser-graphite-black-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Manual-Autocut-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-autocut-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-autocut/ticra-manual-autocut-paper-towel-dispenser-velora-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Manual-Autocut-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-autocut-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-pure-white-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Pure-White-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-pure-white"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/graphite-black-plastic-mini-sensor.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Graphite-Black-Plastic-Mini-Sensor.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-graphite-black-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-velora-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/paper-towel-sensor/ticra-mini-sensor-ember-bronze-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Ember-Bronze-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "paper-towel-sensor-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-pure-white-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Pure-White-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-pure-white"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Graphite-Black-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-pure-white-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Pure-White-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-pure-white-mild-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-graphite-black-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Graphite-black-steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-decca/ticra-decca-toilet-roll-holder-velora-stainless-steel-1-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Velora-Stainless-Steel-1-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-decca-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/tr-2/ticra-toilet-roll-holder-2-pure-white-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Pure-White-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-2-pure-white-mild-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-2/ticra-toilet-roll-holder-2-crescent-silver-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Crescent-Silver-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-2-crescent-silver-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-2/ticra-toilet-roll-holder-2-velora-stainless-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Velora-Stainless-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-2-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/tr-2/ticra-toilet-roll-holder-2-graphite-black-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Graphite-Black-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-2-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-2/ticra-toilet-roll-holder-2-ember-bronze.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-ember-bronze.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-2-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/tr-3/ticra-toilet-roll-holder-3-pure-white-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Pure-White-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-3-pure-white-mild-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-3/ticra-toilet-roll-holder-3-crescent-silver-2-front.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Crescent-Silver-2-Front.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-3-crescent-silver-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-3/ticra-toilet-roll-holder-3-velora-stainless-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Velora-Stainless-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-3-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/tr-3/ticra-toilet-roll-holder-3-graphite-black-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Graphite-Black-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-3-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-3/ticra-toilet-roll-holder-3-ember-bronze-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-ember-Bronze-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-3-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/tr-university/ticra-university-padlocked-tr3s-pure-white-padlock-side-jpg.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-University-Padlocked-TR3s-Pure-White-Padlock-Side.jpg.jpeg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-university-white-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-university/ticra-university-padlocked-tr3s-velora-stainless-steel-padlock-side-jpg.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-University-Padlocked-TR3s-Velora-Stainless-Steel-Padlock-Side.jpg.jpeg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-university-velora"
+      ]
+    },
+    {
+      "local": "/products/tr-vr5/vandal-resistant-toilet-roll-holder-5-pure-white-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Vandal-Resistant-Toilet-Roll-Holder-5-Pure-White-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-vr5-white-steel"
+      ]
+    },
+    {
+      "local": "/products/tr-vr5/ticra-vandal-resistant-toilet-roll-holder-5-velora-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Vandal-Resistant-Toilet-Roll-Holder-5-Velora-Stainless-Steel-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "tr-vr5-velora"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-dispenser-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-pure-white"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-dispenser-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-dispenser-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-graphite-black-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Graphite-Black-Steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-graphite-black-steel"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-dispenser-velora-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-velora-stainless"
+      ]
+    },
+    {
+      "local": "/products/air-freshener/ticra-air-freshener-dispenser-ember-bronze-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Ember-Bronze-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "air-freshener-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/bin-12l/ticra-12l-sanitary-bin-pure-white-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Pure-White-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-12l-pure-white"
+      ]
+    },
+    {
+      "local": "/products/bin-12l/ticra-12l-sanitary-bin-crescent-silver-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Crescent-Silver-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-12l-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/bin-12l/ticra-12l-sanitary-bin-graphite-black-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Graphite-Black-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-12l-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/bin-12l/ticra-12l-sanitary-bin-ember-bronze-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Ember-Bronze-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-12l-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/bin-large/ticra-large-sanitary-bin-pure-white-1-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Pure-White-1-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-large-pure-white"
+      ]
+    },
+    {
+      "local": "/products/bin-large/ticra-large-sanitary-bin-crescent-silver-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Crescent-Silver-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-large-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/bin-large/ticra-large-sanitary-bin-graphite-black-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Graphite-Black-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-large-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/bin-large/ticra-large-sanitary-bin-ember-bronze-range-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/Ticra-Large-Sanitary-Bin-Ember-Bronze-Range-2-side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-large-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/bin-slimline/ticra-slimline-sanitary-bin-velora-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Velora-Stainless-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimline-velora"
+      ]
+    },
+    {
+      "local": "/products/bin-slimline/ticra-slimline-sanitary-bin-graphite-black-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Graphite-Black-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimline-graphite-steel"
+      ]
+    },
+    {
+      "local": "/products/bin-slimline/ticra-slimline-sanitary-bin-ember-bronze-1-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Ember-Bronze-1-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimline-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/bin-27l/ticra-27l-wall-bin-pure-white-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Pure-White-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-27l-pure-white"
+      ]
+    },
+    {
+      "local": "/products/bin-27l/ticra-27l-wall-bin-crescent-silver-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Crescent-Silver-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-27l-crescent-silver"
+      ]
+    },
+    {
+      "local": "/products/bin-27l/ticra-27l-wall-bin-graphite-black-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Graphite-Black-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-27l-graphite-black"
+      ]
+    },
+    {
+      "local": "/products/bin-slimwall/ticra-slimline-wall-bin-pure-white-steel-3-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Pure-White-Steel-3-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimwall-white-steel"
+      ]
+    },
+    {
+      "local": "/products/bin-slimwall/ticra-slimline-wall-bin-crescent-silver-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Crescent-Silver-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimwall-silver-steel"
+      ]
+    },
+    {
+      "local": "/products/bin-slimwall/ticra-slimline-wall-bin-graphite-black-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Graphite-Black-Steel-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimwall-graphite-steel"
+      ]
+    },
+    {
+      "local": "/products/bin-slimwall/ticra-slimline-wall-bin-velora-stainless-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Velora-Stainless-Steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimwall-velora"
+      ]
+    },
+    {
+      "local": "/products/bin-slimwall/ticra-slimline-wall-bin-ember-bronze-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Ember-Bronze-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "bin-slimwall-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/hand-dryer/ticra-energy-saving-hand-dryer-velora-stainless-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Velora-Stainless-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "dryer-velora"
+      ]
+    },
+    {
+      "local": "/products/hand-dryer/ticra-energy-saving-hand-dryer-pure-white-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Pure-White-2-Side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "dryer-white-steel"
+      ]
+    },
+    {
+      "local": "/products/hand-dryer/ticra-energy-saving-hand-dryer-crescent-silver-2-side-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Crescent-Silver-2-Side-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "dryer-silver-steel"
+      ]
+    },
+    {
+      "local": "/products/hand-dryer/ticra-energy-saving-hand-dryer-graphite-black-steel-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-energy-saving-hand-dryer-graphite-black-steel-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "dryer-graphite-steel"
+      ]
+    },
+    {
+      "local": "/products/hand-dryer/ticra-energy-saving-hand-dryer-ember-bronze-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-energy-Saving-Hand-Dryer-Ember-Bronze-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "dryer-ember-bronze"
+      ]
+    },
+    {
+      "local": "/products/smokers-pole/smokers-pole-1000-black.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Smokers-Pole-1000-Black.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "smokers-pole-black"
+      ]
+    },
+    {
+      "local": "/products/smokers-wall/ticra-smokers-station-stainless-steel-2-side-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Smokers-Station-Stainless-Steel-2-side-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "smokers-wall-station"
+      ]
+    },
+    {
+      "local": "/products/baby-changing/baby-changing-station-horizontal-600x600.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Baby-Changing-Station-Horizontal-600x600.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "baby-changing-horizontal"
+      ]
+    },
+    {
+      "local": "/products/impi-wall-stand/ticra-impi-wall-stand-2-1-e1773658200107.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Impi-Wall-Stand-2-1-e1773658200107.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "impi-wall-stand"
+      ]
+    },
+    {
+      "local": "/products/garage-floor-stand/ticra-garage-wipe-floor-stand-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Garage-Wipe-Floor-Stand-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "garage-floor-stand"
+      ]
+    },
+    {
+      "local": "/products/rubbermaid-pulse/rubbermaid-pulse-microfibre-mop-system.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Rubbermaid-Pulse-Microfibre-Mop-System.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "rubbermaid-pulse"
+      ]
+    },
+    {
+      "local": "/products/velcro-frame/velcro-aluminium-frame-with-squeegee-40cm-150x150-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velcro-Aluminium-Frame-with-Squeegee-40cm-150x150-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "velcro-frame-40cm"
+      ]
+    },
+    {
+      "local": "/products/velcro-sleeve/velcro-microfibre-wet-mop-sleeve-40cm-300x300-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velcro-Microfibre-Wet-Mop-Sleeve-40cm-300x300-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "velcro-sleeve-40cm"
+      ]
+    },
+    {
+      "local": "/products/hygen-duster/flexibleduster.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/FlexibleDuster.webp",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "hygen-duster"
+      ]
+    },
+    {
+      "local": "/products/condom-disp/ticra-condom-dispenser-velora-stainless-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Condom-Dispenser-Velora-Stainless-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "condom-disp-ss"
+      ]
+    },
+    {
+      "local": "/products/condom-disp/ticra-condom-dispenser-pure-white-steel-2-side.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Condom-Dispenser-Pure-White-Steel-2-Side.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "condom-disp-white"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-1100-ab/ticra-1100ml-foaming-antibacterial-soap-refill-2-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1100ml-Foaming-Antibacterial-Soap-Refill-2-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-1100-ab"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-1100-lot/ticra-1100ml-lotion-foam-with-moisturiser-refillable-1-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1100ml-Lotion-Foam-with-Moisturiser-Refillable-1-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-1100-lot"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-800-ab/ticra-800ml-anti-bacterial-foam-soap-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Anti-Bacterial-Foam-Soap-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-800-ab"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-800-lot/ticra-800ml-lotion-foam-soap-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Lotion-Foam-Soap-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-800-lot"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-500-ab/ticra-500ml-foam-antibacterial-soap-refill-1-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Foam-Antibacterial-Soap-Refill-1-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-500-ab"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-500-foam/ticra-500ml-foam-hand-soap-refil-2-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Foam-Hand-Soap-Refil-2-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-500-foam"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-500-hbs/ticra-500ml-lotion-hair-body-and-shampoo-refill-1-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Lotion-hair-body-and-shampoo-refill-1-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-500-hbs"
+      ]
+    },
+    {
+      "local": "/products/ref-soap-pink/ticra-5l-pink-hand-soap-2-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-5L-Pink-Hand-Soap-2-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-soap-pink-5l"
+      ]
+    },
+    {
+      "local": "/products/ref-san-400ml/ticra-400ml-foam-alcohol-hand-sanitiser-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Foam-Alcohol-Hand-Sanitiser-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-san-400ml"
+      ]
+    },
+    {
+      "local": "/products/ref-san-500ml/ticra-500ml-alcohol-hand-sanitiser-refill-1-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Alcohol-Hand-Sanitiser-Refill-1-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-san-500ml"
+      ]
+    },
+    {
+      "local": "/products/ref-san-1000ml/ticra-1000ml-alcohol-plus-hand-sanitiser-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Alcohol-plus-Hand-Sanitiser-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-san-1000ml"
+      ]
+    },
+    {
+      "local": "/products/ref-san-5l/ticra-5l-hand-sanitiser-2-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-5L-Hand-Sanitiser-2-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-san-5l"
+      ]
+    },
+    {
+      "local": "/products/ref-paper-folded/folded-towel-m-fold-2-ply-20-x-100-600x600-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Folded-Towel-M-Fold-2-Ply-20-x-100-600x600-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-paper-folded"
+      ]
+    },
+    {
+      "local": "/products/ref-paper-ac2ply/autocut-hand-paper-towel-refill-new.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/AutoCut-Hand-Paper-Towel-Refill-new.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-paper-ac2ply",
+        "ref-paper-ac1ply"
+      ]
+    },
+    {
+      "local": "/products/ref-paper-barrel/sc120155-b-tork-basic-paper-centrefeed-roll-white-1-ply-300m-6-pack.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/SC120155_B_tork_basic_paper_centrefeed_roll_white_1_ply_300m_6_pack.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-paper-barrel"
+      ]
+    },
+    {
+      "local": "/products/ref-paper-impi/mini-wipe-roll-impi-roll-600x600-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Mini-Wipe-Roll-Impi-Roll-600x600-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-paper-impi"
+      ]
+    },
+    {
+      "local": "/products/ref-paper-garage-r/garage-rolls-600x600-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Garage-Rolls-600x600-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-paper-garage-r",
+        "ref-paper-garage-rc"
+      ]
+    },
+    {
+      "local": "/products/ref-tp-2ply/toilet-rolls.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Toilet-Rolls.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-tp-2ply",
+        "ref-tp-1ply",
+        "ref-tp-recy"
+      ]
+    },
+    {
+      "local": "/products/ref-tp-decca/paper-towels.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Paper-Towels.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-tp-decca"
+      ]
+    },
+    {
+      "local": "/products/ref-air-75ml/ticra-75ml-devotions-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-75ml-Devotions-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-air-75ml"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-san-liners/ticra-sanitary-bin-liners-blue-100s-2-fold-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Liners-Blue-100s-2-fold-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-san-liners"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-svc-bags/ticra-sanitary-bin-service-bag-2-bag-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Service-Bag-2-bag-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-svc-bags"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-hygiene-30s/ticra-hygiene-sanitary-bag-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Hygiene-Sanitary-Bag-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-hygiene-30s"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-powder/ticra-sanitary-bin-deodorizer-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Deodorizer-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-powder"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-liners-100s/ticra-smokey-clear-small-bin-liners-100s-2.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Smokey-Clear-Small-Bin-Liners-100s-2.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-liners-100s",
+        "ref-bin-liners-20s"
+      ]
+    },
+    {
+      "local": "/products/ref-bin-refuse-20s/ticra-black-refuse-bags-20-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Black-Refuse-Bags-20-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-bin-refuse-20s"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-screen-marine/ticra-urica-urinal-screen-marine-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Marine-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-screen-marine"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-screen-apple/ticra-urica-urinal-screen-apple-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Apple-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-screen-apple"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-screen-strawberry/ticra-urica-urinal-screen-strawberry-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Strawberry-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-screen-strawberry"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-screen-lemon/ticra-urica-urinal-screen-lemon-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Lemon-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-screen-lemon"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-purinel-mand/ticra-mandarin-purinel-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mandarin-Purinel-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-purinel-mand"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-bio-purinel/ticra-bio-purinel-refill-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Bio-Purinel-Refill-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-bio-purinel"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-inline-kit/urinal-inline-kit.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Urinal-Inline-Kit.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-inline-kit"
+      ]
+    },
+    {
+      "local": "/products/ref-uri-saddle-kit/urinal-installation-saddle-kit.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Urinal-Installation-Saddle-Kit.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-uri-saddle-kit"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-aa-batt/1011100-alkaline-plus-aa-2-primary.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/1011100_alkaline_plus_AA_2_primary.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-aa-batt"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-c-batt/duracell-c.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/duracell-c.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-c-batt"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-d-batt/1010973-alkaline-plus-d-2-primary.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1010973_alkaline_plus_D_2_primary.png",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-d-batt"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-ss-cleaner/ticra-stainless-steel-cleaner-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/Ticra-Stainless-Steel-Cleaner-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-ss-cleaner"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-hepa/ticra-hepa-filter-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-HEPA-Filter-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-hepa"
+      ]
+    },
+    {
+      "local": "/products/ref-acc-seat-clean/ticra-400ml-spray-toilet-seat-and-handle-sanitiser-1-1.webp",
+      "sourceUrl": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Spray-Toilet-Seat-and-Handle-Sanitiser-1-1.jpg",
+      "licenceStatus": "rights confirmed by client: Nuwkem permission to use product photos, reported by the site owner (WebFoundry, for Green Hygiene) on 2026-12-01; keep the written confirmation on file",
+      "fetchedAt": "2026-12-01T18:47:21.572Z",
+      "products": [
+        "ref-acc-seat-clean"
+      ]
+    }
+  ]
+}

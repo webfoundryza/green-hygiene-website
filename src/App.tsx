@@ -14,6 +14,7 @@ import { Home } from "@/pages/Home"
 // Each page loads its own code on demand (the home page ships with the app),
 // so no page pays for every other page's JavaScript up front.
 const ShopPage = lazy(() => import("@/pages/ShopPage").then((m) => ({ default: m.ShopPage })))
+const ProductPage = lazy(() => import("@/pages/ProductPage").then((m) => ({ default: m.ProductPage })))
 const RefillsPage = lazy(() => import("@/pages/RefillsPage").then((m) => ({ default: m.RefillsPage })))
 const ServicesPage = lazy(() => import("@/pages/ServicesPage").then((m) => ({ default: m.ServicesPage })))
 const About = lazy(() => import("@/pages/About").then((m) => ({ default: m.About })))
@@ -40,6 +41,7 @@ function PageRoutes() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/shop" element={<ShopPage />} />
+        <Route path="/shop/:group" element={<ProductPage />} />
         <Route path="/refills" element={<RefillsPage />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<ContactPage />} />

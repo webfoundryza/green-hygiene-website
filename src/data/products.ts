@@ -5,6 +5,7 @@ import {
 } from "lucide-react"
 import productsJson from "../../content/products.json"
 import refillsJson from "../../content/refills.json"
+import compatJson from "../../content/compatibility.json"
 
 // ── Category types ──────────────────────────────────────────────────────────
 
@@ -77,13 +78,10 @@ export const finishMeta: Record<
 
 // ── Images ──────────────────────────────────────────────────────────────────
 //
-// The catalogue JSON still records the supplier (nuwkem.co.za) image URL for
-// most products. Those photos belong to Nuwkem and must not be hotlinked or
-// mirrored until the client confirms in writing that they hold the rights.
-// Until then only site-local paths (e.g. /products/soap-1100/pure-white.jpg
-// or CMS uploads under /uploads/) are rendered; everything else falls back to
-// the branded placeholder tile. scripts/fetch-nuwkem-images.mjs swaps the
-// URLs for local files once rights are confirmed.
+// Product photos are site-local files (public/products/…), fetched from the
+// supplier with permission by scripts/fetch-nuwkem-images.mjs. Only site-local
+// paths (or CMS uploads under /uploads/) are rendered; anything else, such as a
+// supplier URL whose photo could not be fetched, shows the branded placeholder.
 
 /** Returns a renderable, site-local image path, or null for the placeholder. */
 export function localImage(src: string | undefined | null): string | null {
@@ -235,3 +233,43 @@ export const frequencies: Frequency[] = [
   { id: "monthly",     label: "Monthly",       every: "month",    perMonth: 1     },
   { id: "quarterly",   label: "Quarterly",     every: "3 months", perMonth: 0.333 },
 ]
+
+// ── Dispenser ↔ refill compatibility (content/compatibility.json, CMS-editable) ──
+
+
+const refillById = new Map(refillProducts.map((p) => [p.id, p]))
+const compatByGroup = new Map(compatJson.dispensers.map((d) => [d.group, d]))
+const STEEL_CLEANER_ID = "ref-acc-ss-cleaner"
+
+export type Compatibility = {
+  refills: Product[]
+  batteries: Product[]
+  /** care products suggested for the dispenser (e.g. steel cleaner for steel finishes) */
+  care: Product[]
+}
+
+const pick = (ids: string[] = []) => ids.map((id) => refillById.get(id)).filter((p): p is Product => !!p)
+
+export function compatibilityFor(group: string): Compatibility {
+  const c = compatByGroup.get(group)
+  const g = productGroups.find((x) => x.group === group)
+  const hasSteel = !!g?.variants.some((v) => finishMeta[v.finish].body === "steel")
+  const cleaner = refillById.get(STEEL_CLEANER_ID)
+  return {
+    refills: pick(c?.refills),
+    batteries: pick(c?.batteries),
+    care: hasSteel && cleaner ? [cleaner] : [],
+  }
+}
+
+/** Dispenser models a refill (or battery) is listed as fitting. */
+export function dispensersForRefill(refillId: string): ProductGroup[] {
+  return compatJson.dispensers
+    .filter((d) => d.refills.includes(refillId) || d.batteries.includes(refillId))
+    .map((d) => productGroups.find((g) => g.group === d.group))
+    .filter((g): g is ProductGroup => !!g)
+}
+
+export function productGroupBySlug(slug: string) {
+  return productGroups.find((g) => g.group === slug)
+}

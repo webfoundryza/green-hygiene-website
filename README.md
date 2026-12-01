@@ -21,11 +21,16 @@ Prices are in rand **including VAT**. The site never changes them; the refill pl
 
 ## Product photos
 
-Most catalogue rows still record a supplier image URL on nuwkem.co.za. **Those photos belong to Nuwkem and must not be hotlinked or copied until the client confirms the rights in writing.**
+Product photos come from Nuwkem (the TICRA™ supplier), used with their permission as reported by the site owner on 2026-12-01. Keep the written confirmation on file.
 
-- Only site-local images (paths starting with `/`, e.g. `/products/soap-1100/pure-white.jpg` or CMS uploads under `/uploads/`) are rendered. Everything else shows the branded placeholder tile (`src/components/ProductImage.tsx`).
-- `vite.config.ts` also blanks remote `image` values at build time, so no supplier URL ships in the bundle.
-- After written sign-off, run `scripts/fetch-nuwkem-images.mjs` (see the header comment in that file). `--dry-run` previews without making any network requests.
+- 151 photos live under `public/products/<group>/` as WebP files, fetched by `scripts/fetch-nuwkem-images.mjs` (run it with `NODE_USE_ENV_PROXY=1` behind a proxy). `content/image-manifest.json` records each file's source URL and licence note.
+- Two catalogue links are broken on Nuwkem's own site (404): the Ember Bronze slimline autocut paper towel dispenser and the air freshener anti-theft bracket. Those two show the branded placeholder until a photo is added in the CMS.
+- Only site-local images are ever rendered. `vite.config.ts` also blanks any remaining remote `image` values at build time, so the site never hotlinks.
+
+## Refills, batteries and product pages
+
+- `content/compatibility.json` (CMS: Catalogue → "Refills & batteries per dispenser") lists the refills and batteries for each dispenser model. They are taken from the catalogue's own "Fits …" and battery descriptions.
+- Each dispenser has its own page at `/shop/<model>` with a photo gallery, finishes, price, and the matching refills, batteries and care products. Refill cards link back to the dispensers they fit.
 
 ## Hosting
 

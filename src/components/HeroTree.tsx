@@ -50,8 +50,17 @@ function limb(p0: P, p1: P, p2: P, p3: P, w0: number, w1: number, n = 22) {
 const BASE: P = [280, 572]
 
 const TRUNK = limb(BASE, [288, 486], [268, 410], [277, 330], 46, 20)
-const ROOT_FLARE = "M240 574 C 258 566, 266 548, 265 524 L 295 524 C 295 548, 304 566, 322 574 Z"
-const BARK = ["M272 548 C 270 506, 276 470, 272 430", "M289 520 C 291 488, 286 452, 290 410", "M279 470 C 281 450, 278 432, 281 414"]
+const ROOT_FLARE =
+  "M226 576 C 246 572, 258 562, 263 546 C 266 534, 266 526, 266 520 L 294 520 C 294 530, 296 540, 302 550 C 310 564, 326 572, 340 576 C 318 578, 300 574, 292 570 C 286 576, 274 576, 268 570 C 258 576, 240 578, 226 576 Z"
+// dark bark furrows and a few sunlit ridges
+const BARK_DARK = [
+  "M268 556 C 266 520, 274 484, 269 446 S 272 380, 270 350",
+  "M284 560 C 288 522, 280 486, 286 448 S 280 384, 283 352",
+  "M276 520 C 278 500, 274 482, 277 462",
+  "M291 498 C 293 476, 289 456, 292 432",
+  "M263 470 C 262 452, 266 436, 264 418",
+]
+const BARK_LIGHT = ["M262 540 C 260 512, 266 480, 262 452", "M273 430 C 271 404, 276 382, 273 360"]
 
 type Limb = { d: string; from: P; delay: number }
 const mk = (p0: P, p1: P, p2: P, p3: P, w0: number, w1: number, delay: number): Limb => ({ d: limb(p0, p1, p2, p3, w0, w1), from: p0, delay })
@@ -78,43 +87,112 @@ const GRASS = [
   "M300 578 q 1 -10 -2 -16 q 6 6 6 16 Z", "M252 578 q 3 -9 1 -15 q 5 7 4 15 Z",
 ]
 
-// Foliage: clumps placed on a dome-shaped crown, each drawn as a dark
-// underside, a mid body and (on the lit, top-left side) a highlight.
-type Clump = { x: number; y: number; r: number; tone: number; delay: number }
-const CROWN = { cx: 282, cy: 240, rx: 190, ry: 132 }
+// ── Foliage ────────────────────────────────────────────────────────────────
+// A natural, three-lobed crown built from irregular leaf masses. Each mass
+// has a dark underside, a body shaded by a sun from the top-left, and a
+// sprinkle of individual leaves for texture. Everything is generated from a
+// seeded random so the tree looks the same on every visit.
+
+function seeded(seed: number) {
+  let s = seed
+  return () => {
+    s = (s * 16807) % 2147483647
+    return (s - 1) / 2147483646
+  }
+}
+const rand = seeded(11)
+
+/** An irregular, organic blob outline (closed Catmull-Rom through wobbly points). */
+function blob(cx: number, cy: number, r: number, wobble = 0.09, n = 16) {
+  const pts: P[] = Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * Math.PI * 2 + rand() * 0.08
+    const k = 1 + (rand() - 0.5) * 2 * wobble
+    return [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k * 0.9]
+  })
+  let d = `M${r1(pts[0][0])} ${r1(pts[0][1])}`
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]
+    const c1: P = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
+    const c2: P = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
+    d += `C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(p2[0])} ${r1(p2[1])}`
+  }
+  return d + "Z"
+}
+
+const CROWN = { cx: 282, cy: 238 }
+// lobes of the crown: [cx, cy, rx, ry, count]
+const LOBES: [number, number, number, number, number][] = [
+  [186, 262, 92, 78, 11],
+  [284, 186, 104, 84, 13],
+  [382, 256, 92, 78, 11],
+  [284, 290, 120, 58, 9],
+]
+// natural greens, dark → sunlit
+const GREENS = ["#24561b", "#2f6f22", "#3f8a2c", "#56a83a", "#74bb45", "#9ccf5f"]
+const LEAF = "M0 0 C 9 -6, 12 -19, 0 -30 C -12 -19, -9 -6, 0 0 Z"
+
+type Clump = {
+  x: number
+  y: number
+  r: number
+  back: string
+  body: string
+  leaves: { x: number; y: number; rot: number; s: number; c: string }[]
+  delay: number
+}
+
 const CLUMPS: Clump[] = (() => {
   const out: Clump[] = []
-  const N = 52
   const golden = Math.PI * (3 - Math.sqrt(5))
-  for (let i = 0; i < N; i++) {
-    const rad = Math.sqrt((i + 0.5) / N)
-    const a = i * golden
-    const sx = Math.cos(a) * rad
-    const sy = Math.sin(a) * rad
-    const x = CROWN.cx + sx * CROWN.rx
-    const y = CROWN.cy + sy * CROWN.ry * (sy > 0 ? 0.72 : 1) // flatter underside
-    const r = 30 + ((i * 37) % 15) // 30–44, deterministic variety
-    out.push({ x, y, r, tone: i % 3, delay: 1.0 + rad * 0.9 + (i % 4) * 0.03 })
+  for (const [lx, ly, rx, ry, count] of LOBES) {
+    for (let i = 0; i < count; i++) {
+      const rad = Math.sqrt((i + 0.5) / count)
+      const a = i * golden + rand()
+      const x = lx + Math.cos(a) * rad * rx
+      const y = ly + Math.sin(a) * rad * ry
+      const r = 26 + rand() * 16
+      // how much sun this mass gets: up-and-left of the crown centre = brighter
+      const lit = Math.max(0, Math.min(1, 0.55 - ((x - CROWN.cx) / 380) * 0.6 - ((y - CROWN.cy) / 240) * 0.9))
+      const leaves = Array.from({ length: 9 }, () => {
+        const la = rand() * Math.PI * 2
+        const lr = Math.sqrt(rand()) * r * 0.85
+        const lx2 = x + Math.cos(la) * lr
+        const ly2 = y + Math.sin(la) * lr * 0.9
+        // leaves on the upper-left of each mass catch more light
+        const local = (x - lx2) / r * 0.25 + (y - ly2) / r * 0.35
+        const tone = Math.round(Math.max(1, Math.min(5, 1 + (lit + local) * 4.2 + (rand() - 0.5))))
+        return { x: lx2, y: ly2, rot: rand() * 360, s: 0.36 + rand() * 0.16, c: GREENS[tone] }
+      })
+      out.push({
+        x,
+        y,
+        r,
+        back: blob(x + 5, y + 9, r * 1.02),
+        body: blob(x, y, r * 0.96),
+        leaves,
+        delay: 1.0 + Math.hypot(x - CROWN.cx, y - CROWN.cy) / 260 + rand() * 0.12,
+      })
+    }
   }
-  return out
+  // draw higher masses first so lower (nearer) ones overlap them
+  return out.sort((a, b) => a.y - b.y)
 })()
-const MID = ["#3a8c2c", "#43a035", "#4faf3e"]
 
-// small leaves around the crown's edge for a natural silhouette
-const LEAF = "M0 0 C 9 -6, 12 -19, 0 -30 C -12 -19, -9 -6, 0 0 Z"
-const EDGE_LEAVES = Array.from({ length: 34 }, (_, i) => {
-  const a = (i / 34) * Math.PI * 2 + 0.12
-  const sy = Math.sin(a)
-  const x = CROWN.cx + Math.cos(a) * (CROWN.rx + 22)
-  const y = CROWN.cy + sy * (CROWN.ry + 18) * (sy > 0 ? 0.76 : 1)
-  const deg = (a * 180) / Math.PI + 90
-  return { x, y, deg, c: i % 3 === 0 ? "#8dc63f" : i % 3 === 1 ? "#4faf3e" : "#3a8c2c", s: 0.8 + (i % 3) * 0.15, delay: 1.7 + (i % 6) * 0.05 }
+// loose leaves around the crown's edge for a natural, leafy silhouette
+const EDGE_LEAVES = Array.from({ length: 46 }, (_, i) => {
+  const lobe = LOBES[i % 3]
+  const a = rand() * Math.PI * 2
+  const x = lobe[0] + Math.cos(a) * (lobe[2] + 14 + rand() * 10)
+  const y = lobe[1] + Math.sin(a) * (lobe[3] + 10 + rand() * 8)
+  const deg = (Math.atan2(y - CROWN.cy, x - CROWN.cx) * 180) / Math.PI + 90 + (rand() - 0.5) * 50
+  const up = y < CROWN.cy
+  return { x, y, deg, c: GREENS[up ? 3 + Math.floor(rand() * 3) : 1 + Math.floor(rand() * 2)], s: 0.42 + rand() * 0.22, delay: 1.7 + rand() * 0.35 }
 })
 
 // leaf tufts on the two low limbs below the crown
 const TUFTS = [
-  ...[-70, -30, 10, 50].map((deg, i) => ({ x: 214, y: 382, deg: deg - 40, c: ["#4faf3e", "#8dc63f", "#3a8c2c", "#4faf3e"][i], s: 0.9, delay: 1.4 + i * 0.06 })),
-  ...[-50, -10, 30, 70].map((deg, i) => ({ x: 340, y: 362, deg: deg + 30, c: ["#3a8c2c", "#4faf3e", "#8dc63f", "#4faf3e"][i], s: 0.9, delay: 1.5 + i * 0.06 })),
+  ...[-70, -30, 10, 50].map((deg, i) => ({ x: 214, y: 382, deg: deg - 40, c: GREENS[[3, 4, 2, 3][i]], s: 0.7, delay: 1.4 + i * 0.06 })),
+  ...[-50, -10, 30, 70].map((deg, i) => ({ x: 340, y: 362, deg: deg + 30, c: GREENS[[2, 3, 4, 3][i]], s: 0.7, delay: 1.5 + i * 0.06 })),
 ]
 
 // ── Logo fruit ──────────────────────────────────────────────────────────────
@@ -362,10 +440,21 @@ export function HeroTree({ className }: { className?: string }) {
       >
         <defs>
           <linearGradient id="gh-bark" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor="#4a3220" />
-            <stop offset="0.45" stopColor="#7a5638" />
-            <stop offset="1" stopColor="#553a25" />
+            <stop offset="0" stopColor="#8a6141" />
+            <stop offset="0.35" stopColor="#6f4b2f" />
+            <stop offset="0.75" stopColor="#4d331f" />
+            <stop offset="1" stopColor="#3a2616" />
           </linearGradient>
+          {/* a leaf mass lit from the top-left */}
+          <radialGradient id="gh-leaf" cx="34%" cy="30%" r="75%">
+            <stop offset="0" stopColor="#7cc04a" />
+            <stop offset="0.45" stopColor="#4f9e36" />
+            <stop offset="1" stopColor="#2c6a20" />
+          </radialGradient>
+          <radialGradient id="gh-shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stopColor="#0f2a17" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#0f2a17" stopOpacity="0" />
+          </radialGradient>
           <radialGradient id="gh-sky" cx="50%" cy="42%" r="55%">
             <stop offset="0" stopColor="#8dc63f" stopOpacity="0.22" />
             <stop offset="0.6" stopColor="#5bc2e7" stopOpacity="0.08" />
@@ -381,8 +470,9 @@ export function HeroTree({ className }: { className?: string }) {
 
         {/* ground */}
         <g className="grow-from" style={css({ transformOrigin: "280px 574px", "--d": "0s", "--dur": "0.6s" })}>
-          <ellipse cx="282" cy="578" rx="150" ry="16" fill="url(#gh-ground)" />
-          <ellipse cx="282" cy="576" rx="70" ry="6" fill="#0f2a17" opacity="0.18" />
+          <ellipse cx="282" cy="579" rx="160" ry="17" fill="url(#gh-ground)" />
+          {/* the crown's shadow, cast a little to the right (sun top-left) */}
+          <ellipse cx="300" cy="577" rx="120" ry="10" fill="url(#gh-shadow)" />
           {GRASS.map((d) => (
             <path key={d} d={d} fill="#4faf3e" />
           ))}
@@ -394,24 +484,19 @@ export function HeroTree({ className }: { className?: string }) {
             <g className="trunk-grow">
               <path d={ROOT_FLARE} fill="url(#gh-bark)" />
               <path d={TRUNK} fill="url(#gh-bark)" />
-              <g fill="none" stroke="#3a2617" strokeOpacity="0.4" strokeWidth="2" strokeLinecap="round">
-                {BARK.map((d) => (
-                  <path key={d} d={d} />
+              <g fill="none" strokeLinecap="round">
+                {BARK_DARK.map((d) => (
+                  <path key={d} d={d} stroke="#2e1e11" strokeOpacity="0.45" strokeWidth="1.8" />
+                ))}
+                {BARK_LIGHT.map((d) => (
+                  <path key={d} d={d} stroke="#a57a54" strokeOpacity="0.5" strokeWidth="1.4" />
                 ))}
               </g>
             </g>
 
             {/* foliage, back layer (dark underside) */}
             {CLUMPS.map((c, i) => (
-              <circle
-                key={`b${i}`}
-                cx={c.x + 5}
-                cy={c.y + 10}
-                r={c.r}
-                fill="#24601b"
-                className="blob-pop"
-                style={css({ "--d": `${c.delay}s` })}
-              />
+              <path key={`b${i}`} d={c.back} fill="#1d4716" className="blob-pop" style={css({ "--d": `${c.delay}s` })} />
             ))}
 
             {/* limbs (disappear into the foliage) */}
@@ -425,13 +510,18 @@ export function HeroTree({ className }: { className?: string }) {
               />
             ))}
 
-            {/* foliage, body + highlights (leaves gaps so limbs show through) */}
+            {/* foliage: shaded leaf masses with individual leaves (gaps let limbs show through) */}
             {CLUMPS.map((c, i) => (
               <g key={`m${i}`} className="blob-pop" style={css({ "--d": `${c.delay + 0.05}s` })}>
-                <circle cx={c.x} cy={c.y} r={c.r * 0.92} fill={MID[c.tone]} />
-                {(c.x < CROWN.cx + 40 || c.y < CROWN.cy - 30) && (
-                  <circle cx={c.x - c.r * 0.22} cy={c.y - c.r * 0.26} r={c.r * 0.58} fill="#5fb840" fillOpacity="0.55" />
-                )}
+                <path d={c.body} fill="url(#gh-leaf)" />
+                {c.leaves.map((l, k) => (
+                  <path
+                    key={k}
+                    d={LEAF}
+                    fill={l.c}
+                    transform={`translate(${r1(l.x)} ${r1(l.y)}) rotate(${r1(l.rot)}) scale(${r1(l.s * 100) / 100})`}
+                  />
+                ))}
               </g>
             ))}
 

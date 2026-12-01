@@ -1,0 +1,215 @@
+{
+  "dispensers": [
+    {
+      "group": "soap-1100",
+      "refills": [
+        "ref-soap-1100-ab",
+        "ref-soap-1100-lot"
+      ],
+      "batteries": [
+        "ref-acc-aa-batt"
+      ]
+    },
+    {
+      "group": "soap-1000",
+      "refills": [
+        "ref-soap-pink-5l",
+        "ref-san-5l"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "soap-800",
+      "refills": [
+        "ref-soap-800-ab",
+        "ref-soap-800-lot"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "soap-850",
+      "refills": [
+        "ref-san-1000ml"
+      ],
+      "batteries": [
+        "ref-acc-aa-batt"
+      ]
+    },
+    {
+      "group": "sanitiser-500",
+      "refills": [
+        "ref-san-500ml",
+        "ref-soap-500-ab",
+        "ref-soap-500-foam",
+        "ref-soap-500-hbs"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "sanitiser-400",
+      "refills": [
+        "ref-san-400ml"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "sanitiser-1000-spray",
+      "refills": [
+        "ref-san-5l"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "urinal-auto",
+      "refills": [
+        "ref-uri-purinel-mand",
+        "ref-uri-bio-purinel",
+        "ref-uri-inline-kit",
+        "ref-uri-saddle-kit"
+      ],
+      "batteries": [
+        "ref-acc-d-batt"
+      ]
+    },
+    {
+      "group": "sanitiser-stand",
+      "refills": [
+        "ref-san-500ml"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "paper-towel-folded",
+      "refills": [
+        "ref-paper-folded"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "paper-towel-autocut",
+      "refills": [
+        "ref-paper-ac2ply",
+        "ref-paper-ac1ply"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "paper-towel-sensor",
+      "refills": [
+        "ref-paper-ac2ply",
+        "ref-paper-ac1ply"
+      ],
+      "batteries": [
+        "ref-acc-aa-batt"
+      ]
+    },
+    {
+      "group": "tr-decca",
+      "refills": [
+        "ref-tp-decca"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "tr-2",
+      "refills": [
+        "ref-tp-2ply",
+        "ref-tp-1ply",
+        "ref-tp-recy"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "tr-3",
+      "refills": [
+        "ref-tp-2ply",
+        "ref-tp-1ply",
+        "ref-tp-recy"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "tr-university",
+      "refills": [
+        "ref-tp-2ply",
+        "ref-tp-1ply",
+        "ref-tp-recy"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "air-freshener",
+      "refills": [
+        "ref-air-75ml",
+        "ref-air-bracket"
+      ],
+      "batteries": [
+        "ref-acc-c-batt"
+      ]
+    },
+    {
+      "group": "bin-12l",
+      "refills": [
+        "ref-bin-san-liners",
+        "ref-bin-powder",
+        "ref-bin-svc-bags"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "bin-large",
+      "refills": [
+        "ref-bin-san-liners",
+        "ref-bin-powder",
+        "ref-bin-svc-bags"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "bin-slimline",
+      "refills": [
+        "ref-bin-liners-20s",
+        "ref-bin-powder"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "bin-27l",
+      "refills": [
+        "ref-bin-liners-20s",
+        "ref-bin-refuse-20s"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "bin-slimwall",
+      "refills": [
+        "ref-bin-liners-20s",
+        "ref-bin-refuse-20s"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "hand-dryer",
+      "refills": [
+        "ref-acc-hepa"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "impi-wall-stand",
+      "refills": [
+        "ref-paper-impi"
+      ],
+      "batteries": []
+    },
+    {
+      "group": "garage-floor-stand",
+      "refills": [
+        "ref-paper-garage-r",
+        "ref-paper-garage-rc"
+      ],
+      "batteries": []
+    }
+  ]
+}

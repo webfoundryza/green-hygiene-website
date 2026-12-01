@@ -80,6 +80,22 @@ collections:
               - { name: image, label: "Image", widget: image, choose_url: false, required: false, hint: "Upload a photo you have the rights to use. Without one, the branded placeholder is shown." }
               - { name: spec, label: "Short description", widget: text }
 
+      - name: compatibility
+        label: "Refills & batteries per dispenser"
+        file: "content/compatibility.json"
+        format: json
+        description: "Which refills and batteries go with each dispenser model. Shown on each product page and on the shop cards."
+        fields:
+          - name: dispensers
+            label: "Dispenser models"
+            label_singular: "Dispenser model"
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: "Model group ID", widget: string, hint: "The dispenser's Model group ID from the Dispensers list, e.g. soap-1100" }
+              - { name: refills, label: "Refill IDs that fit", widget: list, hint: "IDs from the Refills list, e.g. ref-soap-1100-ab" }
+              - { name: batteries, label: "Battery IDs (automatic dispensers)", widget: list, required: false, hint: "e.g. ref-acc-aa-batt. Leave empty for manual dispensers." }
+
   # ── Site content ─────────────────────────────────────────────────────────
   - name: site
     label: "Site Content"

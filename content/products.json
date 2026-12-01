@@ -89,7 +89,7 @@
       "finish": "pure-white",
       "code": "TIC1101L",
       "price": 351.45,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Pure-White-Side.jpg.jpeg",
+      "image": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-pure-white-side-jpg.webp",
       "capacity": "1000ml",
       "spec": "Manual push-pump · refillable · lockable lid · liquid soap or sanitiser."
     },
@@ -102,7 +102,7 @@
       "finish": "crescent-silver",
       "code": "TIC1101L-SAT",
       "price": 731.71,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Crescent-Silver-2-Side-2-e1772790361332.png",
+      "image": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-crescent-silver-2-side-2-e1772790361332.webp",
       "capacity": "1000ml",
       "spec": "Manual push-pump · refillable · lockable lid · liquid soap or sanitiser."
     },
@@ -115,7 +115,7 @@
       "finish": "graphite-black",
       "code": "TIC1101L-BLK",
       "price": 747.07,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Graphite-Black-2-Side.png",
+      "image": "/products/soap-1000/ticra-1000ml-refillable-liquid-dispenser-graphite-black-2-side.webp",
       "capacity": "1000ml",
       "spec": "Manual push-pump · refillable · lockable lid · liquid soap or sanitiser."
     },
@@ -128,7 +128,7 @@
       "finish": "velora-stainless",
       "code": "TIC1101L-S/S",
       "price": 1530.64,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1000ml-Ticra-Manual-Refillable-Dispenser-SSteel.jpg",
+      "image": "/products/soap-1000/1000ml-ticra-manual-refillable-dispenser-ssteel.webp",
       "capacity": "1000ml",
       "spec": "Vandal-resistant stainless steel · manual push-pump · refillable.",
       "tag": "Premium"
@@ -142,7 +142,7 @@
       "finish": "pure-white",
       "code": "FG450013",
       "price": 624.16,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-side.jpg",
+      "image": "/products/soap-800/ticra-800ml-foam-soap-dispenser-side.webp",
       "capacity": "800ml",
       "spec": "Manual push-pump foam · lockable · wall-mount · up to 2 000 shots."
     },
@@ -155,7 +155,7 @@
       "finish": "crescent-silver",
       "code": "SATI15",
       "price": 1048.59,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/soap-800/ticra-800ml-foam-soap-dispenser-crescent-silver-2-side-2.webp",
       "capacity": "800ml",
       "spec": "Manual push-pump foam · lockable · wall-mount · up to 2 000 shots."
     },
@@ -168,7 +168,7 @@
       "finish": "graphite-black",
       "code": "BLA11",
       "price": 1173.43,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Foam-Soap-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "image": "/products/soap-800/ticra-800ml-foam-soap-dispenser-graphite-black-2-side-1.webp",
       "capacity": "800ml",
       "spec": "Manual push-pump foam · lockable · wall-mount · up to 2 000 shots."
     },
@@ -181,7 +181,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC35",
       "price": 1240.64,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/graphite-steel-800ml-foam-soap-dispenser_side.jpg",
+      "image": "/products/soap-800/graphite-steel-800ml-foam-soap-dispenser-side.webp",
       "capacity": "800ml",
       "spec": "Vandal-resistant steel · push-pump foam · lockable · up to 2 000 shots."
     },
@@ -194,7 +194,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC22",
       "price": 2006.92,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velora-steel-800ml-foam-soap-dispenser_side.jpg",
+      "image": "/products/soap-800/velora-steel-800ml-foam-soap-dispenser-side.webp",
       "capacity": "800ml",
       "spec": "Vandal-resistant stainless steel · push-pump foam · lockable.",
       "tag": "Premium"
@@ -208,7 +208,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC51",
       "price": 1386.6,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ember-bronze-steel-800ml-foam-soap-dispenser_side2.jpg",
+      "image": "/products/soap-800/ember-bronze-steel-800ml-foam-soap-dispenser-side2.webp",
       "capacity": "800ml",
       "spec": "Vandal-resistant ember-bronze steel · push-pump foam · lockable."
     },
@@ -221,7 +221,7 @@
       "finish": "pure-white",
       "code": "TICNK01",
       "price": 1087,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Pure-White-2-Side-2.jpg",
+      "image": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-pure-white-2-side-2.webp",
       "capacity": "850ml",
       "spec": "Touch-free auto sensor · sealed cartridge · soap or sanitiser · lifetime warranty."
     },
@@ -234,7 +234,7 @@
       "finish": "crescent-silver",
       "code": "TICNK4",
       "price": 1805.27,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Crescent-Silver-2-Front-2.jpg",
+      "image": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-crescent-silver-2-front-2.webp",
       "capacity": "850ml",
       "spec": "Touch-free auto sensor · sealed cartridge · soap or sanitiser · lifetime warranty."
     },
@@ -247,7 +247,7 @@
       "finish": "graphite-black",
       "code": "TICNK3",
       "price": 1903.22,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-850ml-Auto-Refillable-Dispenser-Graphite-Black-2-Front-2.jpg",
+      "image": "/products/soap-850/ticra-850ml-auto-refillable-dispenser-graphite-black-2-front-2.webp",
       "capacity": "850ml",
       "spec": "Touch-free auto sensor · sealed cartridge · soap or sanitiser · lifetime warranty."
     },
@@ -260,7 +260,7 @@
       "finish": "pure-white",
       "code": "1787150",
       "price": 362.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Manual-Dispenser-side.jpg",
+      "image": "/products/sanitiser-500/ticra-500ml-flex-manual-dispenser-side.webp",
       "capacity": "500ml",
       "spec": "Manual push-pump · flexible for soap or sanitiser · lockable."
     },
@@ -273,7 +273,7 @@
       "finish": "crescent-silver",
       "code": "SATI08",
       "price": 716.35,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Dispenser-Crescent-Silver-2-side-1.jpg",
+      "image": "/products/sanitiser-500/ticra-500ml-flex-dispenser-crescent-silver-2-side-1.webp",
       "capacity": "500ml",
       "spec": "Manual push-pump · flexible for soap or sanitiser · lockable."
     },
@@ -286,7 +286,7 @@
       "finish": "graphite-black",
       "code": "BLA14",
       "price": 831.58,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Flex-Manual-Dispenser-Graphite-Black-2-side-1.jpg",
+      "image": "/products/sanitiser-500/ticra-500ml-flex-manual-dispenser-graphite-black-2-side-1.webp",
       "capacity": "500ml",
       "spec": "Manual push-pump · flexible for soap or sanitiser · lockable."
     },
@@ -299,7 +299,7 @@
       "finish": "pure-white",
       "code": "RSZ5607",
       "price": 505.09,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-side.jpg",
+      "image": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-side.webp",
       "capacity": "400ml",
       "spec": "Manual spray trigger · wall-mount · lockable."
     },
@@ -312,7 +312,7 @@
       "finish": "crescent-silver",
       "code": "SATI05",
       "price": 923.76,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Spray-Sanitiser-Dispenser-Crescent-Silver-2-side-2.jpg",
+      "image": "/products/sanitiser-400/ticra-400ml-spray-sanitiser-dispenser-crescent-silver-2-side-2.webp",
       "capacity": "400ml",
       "spec": "Manual spray trigger · wall-mount · lockable."
     },
@@ -325,7 +325,7 @@
       "finish": "graphite-black",
       "code": "BLA06",
       "price": 1044.75,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-Graphite-Black-2-side-1.jpg",
+      "image": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-graphite-black-2-side-1.webp",
       "capacity": "400ml",
       "spec": "Manual spray trigger · wall-mount · lockable."
     },
@@ -338,7 +338,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC36",
       "price": 1238.72,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Manual-Spray-Dispenser-Graphite-Black-Steel-2.jpg",
+      "image": "/products/sanitiser-400/ticra-400ml-manual-spray-dispenser-graphite-black-steel-2.webp",
       "capacity": "400ml",
       "spec": "Vandal-resistant steel · manual spray · lockable."
     },
@@ -351,7 +351,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC26",
       "price": 1772.62,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Seat-and-Handle-Dispenser-Velora-Stainless-Steel.jpg",
+      "image": "/products/sanitiser-400/ticra-400ml-seat-and-handle-dispenser-velora-stainless-steel.webp",
       "capacity": "400ml",
       "spec": "Vandal-resistant stainless steel · manual spray · lockable.",
       "tag": "Premium"
@@ -365,7 +365,7 @@
       "finish": "pure-white",
       "code": "TIC1103S",
       "price": 351.45,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Pure-White-Side.jpg-1.jpeg",
+      "image": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-pure-white-side-jpg-1.webp",
       "capacity": "1000ml",
       "spec": "Manual refillable spray · large capacity · lockable lid."
     },
@@ -378,7 +378,7 @@
       "finish": "crescent-silver",
       "code": "TIC1103S-SAT",
       "price": 731.71,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-crescent-silver-2-side-2.webp",
       "capacity": "1000ml",
       "spec": "Manual refillable spray · large capacity · lockable lid."
     },
@@ -391,7 +391,7 @@
       "finish": "graphite-black",
       "code": "TIC1103S-BLK",
       "price": 747.07,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Refillable-Liquid-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "image": "/products/sanitiser-1000-spray/ticra-1000ml-refillable-liquid-dispenser-graphite-black-2-side-1.webp",
       "capacity": "1000ml",
       "spec": "Manual refillable spray · large capacity · lockable lid."
     },
@@ -404,7 +404,7 @@
       "finish": "velora-stainless",
       "code": "TIC1103S-S/S",
       "price": 1530.64,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1000ml-Ticra-Manual-Refillable-Dispenser-SSteel-1.jpg",
+      "image": "/products/sanitiser-1000-spray/1000ml-ticra-manual-refillable-dispenser-ssteel-1.webp",
       "capacity": "1000ml",
       "spec": "Vandal-resistant stainless steel · refillable spray · lockable lid.",
       "tag": "Premium"
@@ -418,7 +418,7 @@
       "finish": "pure-white",
       "code": "1818075",
       "price": 1582.49,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-side.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-side.webp",
       "spec": "Automatic timed release · mounts inside urinal · programmable dosing · battery-powered."
     },
     {
@@ -430,7 +430,7 @@
       "finish": "crescent-silver",
       "code": "SATI01",
       "price": 2005,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-crescent-silver-2-side-2.webp",
       "spec": "Automatic timed release · mounts inside urinal · programmable dosing · battery-powered."
     },
     {
@@ -442,7 +442,7 @@
       "finish": "graphite-black",
       "code": "BLA16",
       "price": 2122.15,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-and-Toilet-Auto-Cleaner-Dispenser-Graphite-Black-2-Side.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-and-toilet-auto-cleaner-dispenser-graphite-black-2-side.webp",
       "spec": "Automatic timed release · mounts inside urinal · programmable dosing · battery-powered."
     },
     {
@@ -454,7 +454,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC03",
       "price": 2744.39,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Velora-stainless-steel-2.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-auto-cleaner-velora-stainless-steel-2.webp",
       "spec": "Vandal-resistant stainless steel · automatic timed release · programmable dosing.",
       "tag": "Premium"
     },
@@ -467,7 +467,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC39",
       "price": 2832.74,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Graphite-Black-Steel-2-Sid-1.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-graphite-black-steel-2-sid-1.webp",
       "spec": "Vandal-resistant steel · automatic timed release · programmable dosing."
     },
     {
@@ -479,7 +479,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC52",
       "price": 2942.21,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urinal-Auto-Cleaner-Dispenser-Ember-Bronze-2-Side-1.jpg",
+      "image": "/products/urinal-auto/ticra-urinal-auto-cleaner-dispenser-ember-bronze-2-side-1.webp",
       "spec": "Vandal-resistant ember-bronze steel · automatic timed release · programmable dosing."
     },
     {
@@ -491,7 +491,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PH44",
       "price": 1497.99,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Auto-Hand-Sanitiser-Stand-White-2.jpg",
+      "image": "/products/sanitiser-stand/ticra-auto-hand-sanitiser-stand-white-2.webp",
       "spec": "Floor-standing auto dispenser · touch-free sensor · suitable for 500ml Flex unit · steel frame."
     },
     {
@@ -503,7 +503,7 @@
       "finish": "graphite-black-steel",
       "code": "PH46",
       "price": 1497.99,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Automatic-Dispenser-Stand-Black.jpg",
+      "image": "/products/sanitiser-stand/automatic-dispenser-stand-black.webp",
       "spec": "Floor-standing auto dispenser · touch-free sensor · suitable for 500ml Flex unit · steel frame."
     },
     {
@@ -515,7 +515,7 @@
       "finish": "pure-white",
       "code": "TIC1104",
       "price": 518.53,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Pure-White-2-Side.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-pure-white-2-side.webp",
       "spec": "Fits Z-fold & C-fold paper · lockable · transparent window · wall-mount."
     },
     {
@@ -527,7 +527,7 @@
       "finish": "crescent-silver",
       "code": "TIC1104-SAT",
       "price": 866.15,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-crescent-silver-2-side-2.webp",
       "spec": "Fits Z-fold & C-fold paper · lockable · transparent window · wall-mount."
     },
     {
@@ -539,7 +539,7 @@
       "finish": "graphite-black",
       "code": "TIC1104-BLK",
       "price": 883.43,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Graphite-Black-2-Side.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-graphite-black-2-side.webp",
       "spec": "Fits Z-fold & C-fold paper · lockable · transparent window · wall-mount."
     },
     {
@@ -551,7 +551,7 @@
       "finish": "graphite-black-steel",
       "code": "BLA03",
       "price": 1267.53,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-graphite-black-steel-2-side.webp",
       "spec": "Vandal-resistant steel · fits Z-fold & C-fold paper · lockable · wall-mount."
     },
     {
@@ -563,7 +563,7 @@
       "finish": "velora-stainless",
       "code": "PH18",
       "price": 1563.29,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-velora-stainless-steel-2-side.webp",
       "spec": "Vandal-resistant stainless steel · fits Z-fold & C-fold paper · lockable.",
       "tag": "Premium"
     },
@@ -576,7 +576,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC59",
       "price": 1449.98,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Folded-Paper-towel-Dispenser-Ember-bronze-2.jpg",
+      "image": "/products/paper-towel-folded/ticra-folded-paper-towel-dispenser-ember-bronze-2.webp",
       "spec": "Vandal-resistant ember-bronze steel · fits Z-fold & C-fold paper · lockable."
     },
     {
@@ -588,7 +588,7 @@
       "finish": "pure-white",
       "code": "NTD020217",
       "price": 1728.45,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Pure-White-side1.jpg",
+      "image": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-pure-white-side1.webp",
       "spec": "Manual autocut · single-sheet dispensing · reduces waste · wall-mount."
     },
     {
@@ -600,7 +600,7 @@
       "finish": "crescent-silver",
       "code": "SATI06",
       "price": 2646.45,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Crescent-Silver-side.jpg",
+      "image": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-crescent-silver-side.webp",
       "spec": "Manual autocut · single-sheet dispensing · reduces waste · wall-mount."
     },
     {
@@ -612,7 +612,7 @@
       "finish": "graphite-black",
       "code": "BLA01",
       "price": 2652.21,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-AutoCut-Paper-Towel-Dispenser-Graphite-Black-side.jpg",
+      "image": "/products/paper-towel-autocut/ticra-mini-autocut-paper-towel-dispenser-graphite-black-side.webp",
       "spec": "Manual autocut · single-sheet dispensing · reduces waste · wall-mount."
     },
     {
@@ -624,7 +624,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC30",
       "price": 3163.06,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Manual-Autocut-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side-1.jpg",
+      "image": "/products/paper-towel-autocut/ticra-manual-autocut-paper-towel-dispenser-graphite-black-steel-2-side-1.webp",
       "spec": "Vandal-resistant steel · manual autocut · single-sheet dispensing."
     },
     {
@@ -636,7 +636,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC04",
       "price": 4357.61,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Manual-Autocut-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "image": "/products/paper-towel-autocut/ticra-manual-autocut-paper-towel-dispenser-velora-stainless-steel-2-side-1.webp",
       "spec": "Vandal-resistant stainless steel · manual autocut · single-sheet dispensing.",
       "tag": "Premium"
     },
@@ -661,7 +661,7 @@
       "finish": "pure-white",
       "code": "NTD023417",
       "price": 2707.91,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Pure-White-2-Side-1.jpg",
+      "image": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-pure-white-2-side-1.webp",
       "spec": "Touch-free sensor · auto-cut · one sheet at a time · reduces waste.",
       "tag": "Touch-free"
     },
@@ -674,7 +674,7 @@
       "finish": "crescent-silver",
       "code": "SATI27",
       "price": 3399.29,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-crescent-silver-2-side-2.webp",
       "spec": "Touch-free sensor · auto-cut · one sheet at a time · reduces waste."
     },
     {
@@ -686,7 +686,7 @@
       "finish": "graphite-black",
       "code": "BLA02",
       "price": 3309.02,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Graphite-Black-Plastic-Mini-Sensor.jpg",
+      "image": "/products/paper-towel-sensor/graphite-black-plastic-mini-sensor.webp",
       "spec": "Touch-free sensor · auto-cut · one sheet at a time · reduces waste."
     },
     {
@@ -698,7 +698,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC31",
       "price": 3610.54,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Graphite-Black-Steel-2-Side-1.jpg",
+      "image": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-graphite-black-steel-2-side-1.webp",
       "spec": "Vandal-resistant steel · touch-free sensor · auto-cut."
     },
     {
@@ -710,7 +710,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC25",
       "price": 5139.26,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Paper-Towel-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "image": "/products/paper-towel-sensor/ticra-mini-sensor-paper-towel-dispenser-velora-stainless-steel-2-side-1.webp",
       "spec": "Vandal-resistant stainless steel · touch-free sensor · auto-cut.",
       "tag": "Premium"
     },
@@ -723,7 +723,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC55",
       "price": 4696.39,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mini-Sensor-Ember-Bronze-2-Side.jpg",
+      "image": "/products/paper-towel-sensor/ticra-mini-sensor-ember-bronze-2-side.webp",
       "spec": "Vandal-resistant ember-bronze steel · touch-free sensor · auto-cut."
     },
     {
@@ -735,7 +735,7 @@
       "finish": "pure-white",
       "code": "TIC1105",
       "price": 545.42,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Pure-White-2-Side.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-pure-white-2-side.webp",
       "spec": "Single or twin roll · plastic body · lockable cover · wall-mount."
     },
     {
@@ -747,7 +747,7 @@
       "finish": "crescent-silver",
       "code": "TIC1105-SAT",
       "price": 783.56,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-crescent-silver-2-side-2.webp",
       "spec": "Single or twin roll · plastic body · lockable cover · wall-mount."
     },
     {
@@ -759,7 +759,7 @@
       "finish": "graphite-black",
       "code": "TIC1105-BLK",
       "price": 802.77,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Graphite-Black-2-Side-1.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-graphite-black-2-side-1.webp",
       "spec": "Single or twin roll · plastic body · lockable cover · wall-mount."
     },
     {
@@ -771,7 +771,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PH10",
       "price": 1597.86,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Pure-White-Steel-2-Side-1.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-pure-white-steel-2-side-1.webp",
       "spec": "Single or twin roll · vandal-resistant mild steel · lockable cover."
     },
     {
@@ -783,7 +783,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC43",
       "price": 1140.8,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Graphite-black-steel-2.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-graphite-black-steel-2.webp",
       "spec": "Single or twin roll · vandal-resistant steel · lockable cover."
     },
     {
@@ -795,7 +795,7 @@
       "finish": "velora-stainless",
       "code": "PH09",
       "price": 2149.04,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Decca-Toilet-Roll-Holder-Velora-Stainless-Steel-1-Side.jpg",
+      "image": "/products/tr-decca/ticra-decca-toilet-roll-holder-velora-stainless-steel-1-side.webp",
       "spec": "Single or twin roll · vandal-resistant stainless steel · lockable cover.",
       "tag": "Premium"
     },
@@ -808,7 +808,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PHTIC12",
       "price": 599.2,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Pure-White-2-Side.jpg",
+      "image": "/products/tr-2/ticra-toilet-roll-holder-2-pure-white-2-side.webp",
       "spec": "Double-roll capacity · mild steel · lockable · vandal-resistant."
     },
     {
@@ -820,7 +820,7 @@
       "finish": "crescent-silver-steel",
       "code": "SATI32",
       "price": 1010.18,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Crescent-Silver-2-Side.jpg",
+      "image": "/products/tr-2/ticra-toilet-roll-holder-2-crescent-silver-2-side.webp",
       "spec": "Double-roll capacity · mild steel · lockable · vandal-resistant."
     },
     {
@@ -832,7 +832,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC07",
       "price": 983.3,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Velora-Stainless-Steel-2-Side.jpg",
+      "image": "/products/tr-2/ticra-toilet-roll-holder-2-velora-stainless-steel-2-side.webp",
       "spec": "Double-roll capacity · stainless steel · lockable · vandal-resistant.",
       "tag": "Premium"
     },
@@ -845,7 +845,7 @@
       "finish": "graphite-black-steel",
       "code": "BLA04",
       "price": 1019.79,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-Graphite-Black-Steel-2-Side.jpg",
+      "image": "/products/tr-2/ticra-toilet-roll-holder-2-graphite-black-steel-2-side.webp",
       "spec": "Double-roll capacity · steel · lockable · vandal-resistant."
     },
     {
@@ -857,7 +857,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC50",
       "price": 1146.54,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-2-ember-bronze.jpg",
+      "image": "/products/tr-2/ticra-toilet-roll-holder-2-ember-bronze.webp",
       "spec": "Double-roll capacity · ember-bronze steel · lockable · vandal-resistant."
     },
     {
@@ -869,7 +869,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PHTIC11",
       "price": 697.14,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Pure-White-2-Side.jpg",
+      "image": "/products/tr-3/ticra-toilet-roll-holder-3-pure-white-2-side.webp",
       "spec": "Triple-roll capacity · mild steel · lockable · vandal-resistant."
     },
     {
@@ -881,7 +881,7 @@
       "finish": "crescent-silver-steel",
       "code": "SATI21",
       "price": 1060.12,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Crescent-Silver-2-Front.jpg",
+      "image": "/products/tr-3/ticra-toilet-roll-holder-3-crescent-silver-2-front.webp",
       "spec": "Triple-roll capacity · mild steel · lockable · vandal-resistant."
     },
     {
@@ -893,7 +893,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC08",
       "price": 1294.42,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Velora-Stainless-Steel-2-Side.jpg",
+      "image": "/products/tr-3/ticra-toilet-roll-holder-3-velora-stainless-steel-2-side.webp",
       "spec": "Triple-roll capacity · stainless steel · lockable · vandal-resistant.",
       "tag": "Premium"
     },
@@ -906,7 +906,7 @@
       "finish": "graphite-black-steel",
       "code": "BLA05",
       "price": 1119.65,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-Graphite-Black-Steel-2-Side.jpg",
+      "image": "/products/tr-3/ticra-toilet-roll-holder-3-graphite-black-steel-2-side.webp",
       "spec": "Triple-roll capacity · steel · lockable · vandal-resistant."
     },
     {
@@ -918,7 +918,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC49",
       "price": 1313.62,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Toilet-Roll-Holder-3-ember-Bronze-2.jpg",
+      "image": "/products/tr-3/ticra-toilet-roll-holder-3-ember-bronze-2.webp",
       "spec": "Triple-roll capacity · ember-bronze steel · lockable · vandal-resistant."
     },
     {
@@ -930,7 +930,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PH31",
       "price": 1023.63,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-University-Padlocked-TR3s-Pure-White-Padlock-Side.jpg.jpeg",
+      "image": "/products/tr-university/ticra-university-padlocked-tr3s-pure-white-padlock-side-jpg.webp",
       "spec": "Triple-roll · padlocked steel · high-traffic environments · wall-mount.",
       "tag": "Vandal-proof"
     },
@@ -943,7 +943,7 @@
       "finish": "velora-stainless",
       "code": "PH30",
       "price": 1561.37,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-University-Padlocked-TR3s-Velora-Stainless-Steel-Padlock-Side.jpg.jpeg",
+      "image": "/products/tr-university/ticra-university-padlocked-tr3s-velora-stainless-steel-padlock-side-jpg.webp",
       "spec": "Triple-roll · padlocked stainless steel · high-traffic environments · wall-mount."
     },
     {
@@ -955,7 +955,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PH06",
       "price": 1232.96,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Vandal-Resistant-Toilet-Roll-Holder-5-Pure-White-Steel-2-Side-1.jpg",
+      "image": "/products/tr-vr5/vandal-resistant-toilet-roll-holder-5-pure-white-steel-2-side-1.webp",
       "spec": "High-security steel · jumbo roll · padlock compatible.",
       "tag": "Vandal-proof"
     },
@@ -968,7 +968,7 @@
       "finish": "velora-stainless",
       "code": "PH05",
       "price": 1501.83,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Vandal-Resistant-Toilet-Roll-Holder-5-Velora-Stainless-Steel-2-side-1.jpg",
+      "image": "/products/tr-vr5/ticra-vandal-resistant-toilet-roll-holder-5-velora-stainless-steel-2-side-1.webp",
       "spec": "High-security stainless steel · jumbo roll · padlock compatible."
     },
     {
@@ -980,7 +980,7 @@
       "finish": "pure-white",
       "code": "1818144",
       "price": 923.76,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-side.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-dispenser-side.webp",
       "spec": "Programmable timed release · adjustable intensity · battery-powered · wall-mount."
     },
     {
@@ -992,7 +992,7 @@
       "finish": "crescent-silver",
       "code": "SATI02",
       "price": 1344.35,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-dispenser-crescent-silver-2-side-2.webp",
       "spec": "Programmable timed release · adjustable intensity · battery-powered."
     },
     {
@@ -1004,7 +1004,7 @@
       "finish": "graphite-black",
       "code": "BLA12",
       "price": 1463.42,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Graphite-Black-2-Side-1.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-dispenser-graphite-black-2-side-1.webp",
       "spec": "Programmable timed release · adjustable intensity · battery-powered."
     },
     {
@@ -1016,7 +1016,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC40",
       "price": 2175.93,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Graphite-Black-Steel-2.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-graphite-black-steel-2.webp",
       "spec": "Vandal-resistant steel · programmable timed release · adjustable intensity."
     },
     {
@@ -1028,7 +1028,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC02",
       "price": 1951.23,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Velora-Stainless-Steel-2-Side-1.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-dispenser-velora-stainless-steel-2-side-1.webp",
       "spec": "Vandal-resistant stainless steel · programmable timed release.",
       "tag": "Premium"
     },
@@ -1041,7 +1041,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC46",
       "price": 2273.87,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-Air-Freshener-Dispenser-Ember-Bronze-2-Side-1.jpg",
+      "image": "/products/air-freshener/ticra-air-freshener-dispenser-ember-bronze-2-side-1.webp",
       "spec": "Vandal-resistant ember-bronze steel · programmable timed release."
     },
     {
@@ -1053,7 +1053,7 @@
       "finish": "pure-white",
       "code": "RMINIPEDWF",
       "price": 1108.13,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Pure-White-Side.jpg",
+      "image": "/products/bin-12l/ticra-12l-sanitary-bin-pure-white-side.webp",
       "spec": "12 litre · wall-mount or free-standing · lockable lid · touchless open."
     },
     {
@@ -1065,7 +1065,7 @@
       "finish": "crescent-silver",
       "code": "SATI03",
       "price": 1885.93,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Crescent-Silver-2-Side.jpg",
+      "image": "/products/bin-12l/ticra-12l-sanitary-bin-crescent-silver-2-side.webp",
       "spec": "12 litre · wall-mount or free-standing · lockable lid · touchless open."
     },
     {
@@ -1077,7 +1077,7 @@
       "finish": "graphite-black",
       "code": "BLA07",
       "price": 2012.68,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Graphite-Black-2-Side.jpg",
+      "image": "/products/bin-12l/ticra-12l-sanitary-bin-graphite-black-2-side.webp",
       "spec": "12 litre · wall-mount or free-standing · lockable lid · touchless open."
     },
     {
@@ -1089,7 +1089,7 @@
       "finish": "ember-bronze-plastic",
       "code": "PHTIC58",
       "price": 2890.35,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-12L-Sanitary-Bin-Ember-Bronze-2-Side.jpg",
+      "image": "/products/bin-12l/ticra-12l-sanitary-bin-ember-bronze-2-side.webp",
       "spec": "12 litre · wall-mount or free-standing · lockable lid · touchless open."
     },
     {
@@ -1101,7 +1101,7 @@
       "finish": "pure-white",
       "code": "CORSAN1",
       "price": 789.33,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Pure-White-1-side-1.jpg",
+      "image": "/products/bin-large/ticra-large-sanitary-bin-pure-white-1-side-1.webp",
       "spec": "Large capacity · wall-mount · hygienic foot-pedal open · lockable lid."
     },
     {
@@ -1113,7 +1113,7 @@
       "finish": "crescent-silver",
       "code": "SATI44",
       "price": 1663.15,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Crescent-Silver-2-side-1.jpg",
+      "image": "/products/bin-large/ticra-large-sanitary-bin-crescent-silver-2-side-1.webp",
       "spec": "Large capacity · wall-mount · hygienic foot-pedal open · lockable lid."
     },
     {
@@ -1125,7 +1125,7 @@
       "finish": "graphite-black",
       "code": "BLA26",
       "price": 1743.81,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Large-Sanitary-Bin-Graphite-Black-2-Side-1.jpg",
+      "image": "/products/bin-large/ticra-large-sanitary-bin-graphite-black-2-side-1.webp",
       "spec": "Large capacity · wall-mount · hygienic foot-pedal open · lockable lid."
     },
     {
@@ -1137,7 +1137,7 @@
       "finish": "ember-bronze-plastic",
       "code": "PHTIC82",
       "price": 1755.6,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/Ticra-Large-Sanitary-Bin-Ember-Bronze-Range-2-side.jpg",
+      "image": "/products/bin-large/ticra-large-sanitary-bin-ember-bronze-range-2-side.webp",
       "spec": "Large capacity · wall-mount · hygienic foot-pedal open · lockable lid."
     },
     {
@@ -1149,7 +1149,7 @@
       "finish": "velora-stainless",
       "code": "EV07",
       "price": 2051.09,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Velora-Stainless-Steel-2-Side-1.jpg",
+      "image": "/products/bin-slimline/ticra-slimline-sanitary-bin-velora-stainless-steel-2-side-1.webp",
       "spec": "Slimline steel body · wall-mount · automatic sensor lid · vandal-resistant.",
       "tag": "Premium"
     },
@@ -1162,7 +1162,7 @@
       "finish": "graphite-black-steel",
       "code": "PHTIC41",
       "price": 2350.69,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Graphite-Black-Steel-2-Side-1.jpg",
+      "image": "/products/bin-slimline/ticra-slimline-sanitary-bin-graphite-black-steel-2-side-1.webp",
       "spec": "Slimline steel body · wall-mount · automatic sensor lid · vandal-resistant."
     },
     {
@@ -1174,7 +1174,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC57",
       "price": 2313.24,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Sanitary-Bin-Ember-Bronze-1-Side.jpg",
+      "image": "/products/bin-slimline/ticra-slimline-sanitary-bin-ember-bronze-1-side.webp",
       "spec": "Slimline steel body · wall-mount · automatic sensor lid · vandal-resistant."
     },
     {
@@ -1186,7 +1186,7 @@
       "finish": "pure-white",
       "code": "CORE1",
       "price": 652.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Pure-White-2-Side.jpg",
+      "image": "/products/bin-27l/ticra-27l-wall-bin-pure-white-2-side.webp",
       "spec": "27 litre · wall-mount · swing-lid or open-top · general waste."
     },
     {
@@ -1198,7 +1198,7 @@
       "finish": "crescent-silver",
       "code": "SATI43",
       "price": 1173.43,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Crescent-Silver-2-Side-1.jpg",
+      "image": "/products/bin-27l/ticra-27l-wall-bin-crescent-silver-2-side-1.webp",
       "spec": "27 litre · wall-mount · swing-lid or open-top · general waste."
     },
     {
@@ -1210,7 +1210,7 @@
       "finish": "graphite-black",
       "code": "BLA23",
       "price": 1371.24,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-27L-Wall-Bin-Graphite-Black-2-Side.jpg",
+      "image": "/products/bin-27l/ticra-27l-wall-bin-graphite-black-2-side.webp",
       "spec": "27 litre · wall-mount · swing-lid or open-top · general waste."
     },
     {
@@ -1222,7 +1222,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PHTIC10",
       "price": 1369.32,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Pure-White-Steel-3-side-1.jpg",
+      "image": "/products/bin-slimwall/ticra-slimline-wall-bin-pure-white-steel-3-side-1.webp",
       "spec": "Slimline steel · wall-mount · swing-lid · general waste."
     },
     {
@@ -1234,7 +1234,7 @@
       "finish": "crescent-silver-steel",
       "code": "SATI37",
       "price": 2077.98,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Crescent-Silver-2-Side-1.jpg",
+      "image": "/products/bin-slimwall/ticra-slimline-wall-bin-crescent-silver-2-side-1.webp",
       "spec": "Slimline steel · wall-mount · swing-lid · general waste."
     },
     {
@@ -1246,7 +1246,7 @@
       "finish": "graphite-black-steel",
       "code": "BLA09",
       "price": 2089.5,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Graphite-Black-Steel-2-Side-1.jpg",
+      "image": "/products/bin-slimwall/ticra-slimline-wall-bin-graphite-black-steel-2-side-1.webp",
       "spec": "Slimline steel · wall-mount · swing-lid · general waste."
     },
     {
@@ -1258,7 +1258,7 @@
       "finish": "velora-stainless",
       "code": "PHTIC09",
       "price": 1885.93,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Velora-Stainless-Steel-2.jpg",
+      "image": "/products/bin-slimwall/ticra-slimline-wall-bin-velora-stainless-steel-2.webp",
       "spec": "Slimline stainless steel · wall-mount · swing-lid.",
       "tag": "Premium"
     },
@@ -1271,7 +1271,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC54",
       "price": 2523.54,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Slimline-Wall-Bin-Ember-Bronze-2-Side-1.jpg",
+      "image": "/products/bin-slimwall/ticra-slimline-wall-bin-ember-bronze-2-side-1.webp",
       "spec": "Slimline ember-bronze steel · wall-mount · swing-lid."
     },
     {
@@ -1283,7 +1283,7 @@
       "finish": "velora-stainless",
       "code": "TICZA",
       "price": 3839.08,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Velora-Stainless-Steel-2-Side.jpg",
+      "image": "/products/hand-dryer/ticra-energy-saving-hand-dryer-velora-stainless-steel-2-side.webp",
       "spec": "Energy-efficient · 10–15 sec dry time · low noise · wall-mount.",
       "tag": "Premium"
     },
@@ -1296,7 +1296,7 @@
       "finish": "pure-white-mild-steel",
       "code": "TICZAW",
       "price": 4459.4,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Pure-White-2-Side-1.jpg",
+      "image": "/products/hand-dryer/ticra-energy-saving-hand-dryer-pure-white-2-side-1.webp",
       "spec": "Energy-efficient · 10–15 sec dry time · low noise · wall-mount."
     },
     {
@@ -1308,7 +1308,7 @@
       "finish": "crescent-silver-steel",
       "code": "SATI40",
       "price": 4459.4,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Energy-Saving-Hand-Dryer-Crescent-Silver-2-Side-2.jpg",
+      "image": "/products/hand-dryer/ticra-energy-saving-hand-dryer-crescent-silver-2-side-2.webp",
       "spec": "Energy-efficient · 10–15 sec dry time · low noise · wall-mount."
     },
     {
@@ -1320,7 +1320,7 @@
       "finish": "graphite-black-steel",
       "code": "BLA10",
       "price": 4459.4,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-energy-saving-hand-dryer-graphite-black-steel-2.jpg",
+      "image": "/products/hand-dryer/ticra-energy-saving-hand-dryer-graphite-black-steel-2.webp",
       "spec": "Energy-efficient · 10–15 sec dry time · low noise · wall-mount."
     },
     {
@@ -1332,7 +1332,7 @@
       "finish": "ember-bronze",
       "code": "PHTIC45",
       "price": 5166.15,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-energy-Saving-Hand-Dryer-Ember-Bronze-2.jpg",
+      "image": "/products/hand-dryer/ticra-energy-saving-hand-dryer-ember-bronze-2.webp",
       "spec": "Energy-efficient · 10–15 sec dry time · low noise · wall-mount."
     },
     {
@@ -1344,7 +1344,7 @@
       "finish": "standard",
       "code": "FGR1BK",
       "price": 4282.72,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Smokers-Pole-1000-Black.jpg",
+      "image": "/products/smokers-pole/smokers-pole-1000-black.webp",
       "spec": "Free-standing · 1 000mm tall · black powder-coat steel · self-extinguishing."
     },
     {
@@ -1356,7 +1356,7 @@
       "finish": "standard",
       "code": "FGR1012EBK",
       "price": 1538.32,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Smokers-Station-Stainless-Steel-2-side-1.jpg",
+      "image": "/products/smokers-wall/ticra-smokers-station-stainless-steel-2-side-1.webp",
       "spec": "Wall-mount · stainless steel · sand-filled butt holder · compact."
     },
     {
@@ -1368,7 +1368,7 @@
       "finish": "standard",
       "code": "FG781888LPLAT",
       "price": 13040.3,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Baby-Changing-Station-Horizontal-600x600.jpg",
+      "image": "/products/baby-changing/baby-changing-station-horizontal-600x600.webp",
       "spec": "Horizontal fold-down · 136 kg rated · HDPE surface · wall-mount · meets ASTM F2285."
     },
     {
@@ -1380,7 +1380,7 @@
       "finish": "standard",
       "code": "PH36",
       "price": 697.14,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Impi-Wall-Stand-2-1-e1773658200107.jpg",
+      "image": "/products/impi-wall-stand/ticra-impi-wall-stand-2-1-e1773658200107.webp",
       "spec": "Aluminium frame · holds mini paper rolls · wall-mount · garage or workshop use."
     },
     {
@@ -1392,7 +1392,7 @@
       "finish": "standard",
       "code": "PH32",
       "price": 937.2,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Garage-Wipe-Floor-Stand-1.jpg",
+      "image": "/products/garage-floor-stand/ticra-garage-wipe-floor-stand-1.webp",
       "spec": "Silver galvanised tubing · floor-standing · holds jumbo garage rolls."
     },
     {
@@ -1404,7 +1404,7 @@
       "finish": "standard",
       "code": "RUB01",
       "price": 3007.5,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Rubbermaid-Pulse-Microfibre-Mop-System.jpg",
+      "image": "/products/rubbermaid-pulse/rubbermaid-pulse-microfibre-mop-system.webp",
       "spec": "Microfibre mop system · bucket + wringer + handle + sleeve · professional-grade."
     },
     {
@@ -1416,7 +1416,7 @@
       "finish": "standard",
       "code": "RUB02",
       "price": 545.42,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velcro-Aluminium-Frame-with-Squeegee-40cm-150x150-1.jpg",
+      "image": "/products/velcro-frame/velcro-aluminium-frame-with-squeegee-40cm-150x150-1.webp",
       "spec": "40cm aluminium frame with squeegee · velcro attachment · use with microfibre sleeves."
     },
     {
@@ -1428,7 +1428,7 @@
       "finish": "standard",
       "code": "RUB03",
       "price": 259.27,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Velcro-Microfibre-Wet-Mop-Sleeve-40cm-300x300-1.jpg",
+      "image": "/products/velcro-sleeve/velcro-microfibre-wet-mop-sleeve-40cm-300x300-1.webp",
       "spec": "40cm microfibre wet mop sleeve · velcro attachment · machine washable."
     },
     {
@@ -1440,7 +1440,7 @@
       "finish": "standard",
       "code": "RUB04",
       "price": 585.75,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/FlexibleDuster.webp",
+      "image": "/products/hygen-duster/flexibleduster.webp",
       "spec": "Flexible microfibre wand · reaches corners and vents · machine washable head."
     },
     {
@@ -1452,7 +1452,7 @@
       "finish": "velora-stainless",
       "code": "J13",
       "price": 1092.76,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Condom-Dispenser-Velora-Stainless-Steel-2-Side.jpg",
+      "image": "/products/condom-disp/ticra-condom-dispenser-velora-stainless-steel-2-side.webp",
       "spec": "Wall-mount · vandal-resistant stainless steel · holds standard-size condoms · lockable.",
       "tag": "Premium"
     },
@@ -1465,7 +1465,7 @@
       "finish": "pure-white-mild-steel",
       "code": "PH49",
       "price": 658.73,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Condom-Dispenser-Pure-White-Steel-2-Side.jpg",
+      "image": "/products/condom-disp/ticra-condom-dispenser-pure-white-steel-2-side.webp",
       "spec": "Wall-mount · mild steel · holds standard-size condoms · lockable."
     }
   ]

@@ -11,7 +11,7 @@
       "finish": "standard",
       "code": "PHTIC-1100AB",
       "price": 236.22,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1100ml-Foaming-Antibacterial-Soap-Refill-2-1.jpg",
+      "image": "/products/ref-soap-1100-ab/ticra-1100ml-foaming-antibacterial-soap-refill-2-1.webp",
       "spec": "Fits 1100ml Auto-Foam Dispenser · antibacterial formula · 2 750 shots."
     },
     {
@@ -25,7 +25,7 @@
       "finish": "standard",
       "code": "PHTIC-1100LT",
       "price": 217.02,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1100ml-Lotion-Foam-with-Moisturiser-Refillable-1-1.jpg",
+      "image": "/products/ref-soap-1100-lot/ticra-1100ml-lotion-foam-with-moisturiser-refillable-1-1.webp",
       "spec": "Fits 1100ml Auto-Foam Dispenser · moisturising formula · 2 750 shots."
     },
     {
@@ -39,7 +39,7 @@
       "finish": "standard",
       "code": "PHTIC-800AB",
       "price": 174.77,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Anti-Bacterial-Foam-Soap-Refill-1.jpg",
+      "image": "/products/ref-soap-800-ab/ticra-800ml-anti-bacterial-foam-soap-refill-1.webp",
       "spec": "Fits 800ml Foam Soap Dispenser · antibacterial formula · 2 000 shots."
     },
     {
@@ -53,7 +53,7 @@
       "finish": "standard",
       "code": "PHTIC-800LT",
       "price": 127.74,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-800ml-Lotion-Foam-Soap-Refill-1.jpg",
+      "image": "/products/ref-soap-800-lot/ticra-800ml-lotion-foam-soap-refill-1.webp",
       "spec": "Fits 800ml Foam Soap Dispenser · lotion formula · 2 000 shots."
     },
     {
@@ -67,7 +67,7 @@
       "finish": "standard",
       "code": "PHTIC-500AB",
       "price": 147.88,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Foam-Antibacterial-Soap-Refill-1-1.jpg",
+      "image": "/products/ref-soap-500-ab/ticra-500ml-foam-antibacterial-soap-refill-1-1.webp",
       "spec": "Fits 500ml Flex Dispenser · antibacterial hand wash."
     },
     {
@@ -81,7 +81,7 @@
       "finish": "standard",
       "code": "PHTIC-500FW",
       "price": 125.76,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Foam-Hand-Soap-Refil-2-2.jpg",
+      "image": "/products/ref-soap-500-foam/ticra-500ml-foam-hand-soap-refil-2-2.webp",
       "spec": "Fits 500ml Flex Dispenser · gentle foam hand wash."
     },
     {
@@ -95,7 +95,7 @@
       "finish": "standard",
       "code": "PHTIC-500HB",
       "price": 136.36,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Lotion-hair-body-and-shampoo-refill-1-1.jpg",
+      "image": "/products/ref-soap-500-hbs/ticra-500ml-lotion-hair-body-and-shampoo-refill-1-1.webp",
       "spec": "Fits 500ml Flex Dispenser · hair & body shampoo."
     },
     {
@@ -109,7 +109,7 @@
       "finish": "standard",
       "code": "PHTIC-5LPS",
       "price": 228.54,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-5L-Pink-Hand-Soap-2-1.jpg",
+      "image": "/products/ref-soap-pink/ticra-5l-pink-hand-soap-2-1.webp",
       "spec": "Bulk 5L refill · suitable for 1000ml refillable dispensers · classic pink soap."
     },
     {
@@ -123,7 +123,7 @@
       "finish": "standard",
       "code": "PHTIC-S400",
       "price": 165.16,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Foam-Alcohol-Hand-Sanitiser-Refill-1.jpg",
+      "image": "/products/ref-san-400ml/ticra-400ml-foam-alcohol-hand-sanitiser-refill-1.webp",
       "spec": "Fits 400ml Manual Spray Dispenser · 70% alcohol foam."
     },
     {
@@ -137,7 +137,7 @@
       "finish": "standard",
       "code": "PHTIC-S500",
       "price": 263.11,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-500ml-Alcohol-Hand-Sanitiser-Refill-1-1.jpg",
+      "image": "/products/ref-san-500ml/ticra-500ml-alcohol-hand-sanitiser-refill-1-1.webp",
       "spec": "Fits 500ml Flex Dispenser · 70% alcohol+ formula."
     },
     {
@@ -151,7 +151,7 @@
       "finish": "standard",
       "code": "PHTIC-S1000",
       "price": 462.84,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-1000ml-Alcohol-plus-Hand-Sanitiser-2.jpg",
+      "image": "/products/ref-san-1000ml/ticra-1000ml-alcohol-plus-hand-sanitiser-2.webp",
       "spec": "Fits 850ml Auto Refillable Dispenser · alcohol-based foam."
     },
     {
@@ -165,7 +165,7 @@
       "finish": "standard",
       "code": "PHTIC-S5000",
       "price": 511.75,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-5L-Hand-Sanitiser-2-1.jpg",
+      "image": "/products/ref-san-5l/ticra-5l-hand-sanitiser-2-1.webp",
       "spec": "Bulk 5L · refill for 1000ml refillable dispensers · 70% alcohol."
     },
     {
@@ -179,7 +179,7 @@
       "finish": "standard",
       "code": "PT-MFOLD",
       "price": 460.92,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Folded-Towel-M-Fold-2-Ply-20-x-100-600x600-1.jpg",
+      "image": "/products/ref-paper-folded/folded-towel-m-fold-2-ply-20-x-100-600x600-1.webp",
       "spec": "20 packs × 100 sheets · M-fold 2-ply · fits Folded Paper Towel Dispenser."
     },
     {
@@ -193,7 +193,7 @@
       "finish": "standard",
       "code": "PT-AC2PLY",
       "price": 614.56,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/AutoCut-Hand-Paper-Towel-Refill-new.png",
+      "image": "/products/ref-paper-ac2ply/autocut-hand-paper-towel-refill-new.webp",
       "spec": "Fits Mini Autocut & Sensor Dispensers · 2-ply · single-sheet dispensing."
     },
     {
@@ -207,7 +207,7 @@
       "finish": "standard",
       "code": "PT-AC1PLY",
       "price": 574.23,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/AutoCut-Hand-Paper-Towel-Refill-new.png",
+      "image": "/products/ref-paper-ac2ply/autocut-hand-paper-towel-refill-new.webp",
       "spec": "Fits Mini Autocut & Sensor Dispensers · 1-ply · single-sheet dispensing."
     },
     {
@@ -221,7 +221,7 @@
       "finish": "standard",
       "code": "SC120155",
       "price": 593.43,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/SC120155_B_tork_basic_paper_centrefeed_roll_white_1_ply_300m_6_pack.jpg",
+      "image": "/products/ref-paper-barrel/sc120155-b-tork-basic-paper-centrefeed-roll-white-1-ply-300m-6-pack.webp",
       "spec": "6 × 300m rolls · 1-ply · centre-feed for barrel dispensers."
     },
     {
@@ -235,7 +235,7 @@
       "finish": "standard",
       "code": "IMPI01",
       "price": 316.88,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Mini-Wipe-Roll-Impi-Roll-600x600-1.jpg",
+      "image": "/products/ref-paper-impi/mini-wipe-roll-impi-roll-600x600-1.webp",
       "spec": "Mini wipe roll · fits Impi Wall Stand · garage or workshop use."
     },
     {
@@ -249,7 +249,7 @@
       "finish": "standard",
       "code": "GAR-VIRGIN",
       "price": 238.05,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Garage-Rolls-600x600-1.jpg",
+      "image": "/products/ref-paper-garage-r/garage-rolls-600x600-1.webp",
       "spec": "Virgin fibre · single-ply · heavy-duty workshop wipe."
     },
     {
@@ -263,7 +263,7 @@
       "finish": "standard",
       "code": "GAR-RECY",
       "price": 408.25,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Garage-Rolls-600x600-1.jpg",
+      "image": "/products/ref-paper-garage-r/garage-rolls-600x600-1.webp",
       "spec": "Recycled fibre · jumbo single-ply roll · heavy-duty workshop wipe."
     },
     {
@@ -277,7 +277,7 @@
       "finish": "standard",
       "code": "TP-2PLY",
       "price": 478.2,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Toilet-Rolls.jpg",
+      "image": "/products/ref-tp-2ply/toilet-rolls.webp",
       "spec": "2-ply · case pack · fits standard toilet roll holders."
     },
     {
@@ -291,7 +291,7 @@
       "finish": "standard",
       "code": "TP-1PLY",
       "price": 382.18,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Toilet-Rolls.jpg",
+      "image": "/products/ref-tp-2ply/toilet-rolls.webp",
       "spec": "1-ply · case pack · fits standard toilet roll holders."
     },
     {
@@ -305,7 +305,7 @@
       "finish": "standard",
       "code": "TP-RECY",
       "price": 290,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Toilet-Rolls.jpg",
+      "image": "/products/ref-tp-2ply/toilet-rolls.webp",
       "spec": "Recycled 1-ply · eco-friendly option · fits standard roll holders."
     },
     {
@@ -319,7 +319,7 @@
       "finish": "standard",
       "code": "TP-DECCA",
       "price": 624.16,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Paper-Towels.jpg",
+      "image": "/products/ref-tp-decca/paper-towels.webp",
       "spec": "Premium 2-ply · fits Decca Toilet Roll Holder."
     },
     {
@@ -333,7 +333,7 @@
       "finish": "standard",
       "code": "PHTIC-AIR",
       "price": 63.76,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/Ticra-75ml-Devotions-2.jpg",
+      "image": "/products/ref-air-75ml/ticra-75ml-devotions-2.webp",
       "spec": "Fits TICRA™ Air Freshener Dispenser · multiple scent options."
     },
     {
@@ -361,7 +361,7 @@
       "finish": "standard",
       "code": "PHTIC-SBL",
       "price": 159.4,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Liners-Blue-100s-2-fold-2.jpg",
+      "image": "/products/ref-bin-san-liners/ticra-sanitary-bin-liners-blue-100s-2-fold-2.webp",
       "spec": "100 blue liners · 2-fold · for 12L and Large Sanitary Bins."
     },
     {
@@ -375,7 +375,7 @@
       "finish": "standard",
       "code": "PHTIC-SBSV",
       "price": 1184.95,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Service-Bag-2-bag-1.jpg",
+      "image": "/products/ref-bin-svc-bags/ticra-sanitary-bin-service-bag-2-bag-1.webp",
       "spec": "Heavy-duty service collection bags · for sanitary bin servicing."
     },
     {
@@ -389,7 +389,7 @@
       "finish": "standard",
       "code": "PHTIC-HBR",
       "price": 22.09,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Hygiene-Sanitary-Bag-Refill-1.jpg",
+      "image": "/products/ref-bin-hygiene-30s/ticra-hygiene-sanitary-bag-refill-1.webp",
       "spec": "30 hygienic disposal bags per pack · for in-cubicle dispensers."
     },
     {
@@ -403,7 +403,7 @@
       "finish": "standard",
       "code": "PHTIC-SBP",
       "price": 453.24,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Sanitary-Bin-Deodorizer-1.jpg",
+      "image": "/products/ref-bin-powder/ticra-sanitary-bin-deodorizer-1.webp",
       "spec": "Odour control powder for sanitary bins · fresh fragrance."
     },
     {
@@ -417,7 +417,7 @@
       "finish": "standard",
       "code": "PHTIC-BL100",
       "price": 153.64,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Smokey-Clear-Small-Bin-Liners-100s-2.jpg",
+      "image": "/products/ref-bin-liners-100s/ticra-smokey-clear-small-bin-liners-100s-2.webp",
       "spec": "100 small smokey-clear bin liners · fits most compact waste bins."
     },
     {
@@ -431,7 +431,7 @@
       "finish": "standard",
       "code": "PHTIC-BL20",
       "price": 63.38,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Smokey-Clear-Small-Bin-Liners-100s-2.jpg",
+      "image": "/products/ref-bin-liners-100s/ticra-smokey-clear-small-bin-liners-100s-2.webp",
       "spec": "20 large smokey-clear bin liners · fits 27L Wall Bin and Slimline Bins."
     },
     {
@@ -445,7 +445,7 @@
       "finish": "standard",
       "code": "PHTIC-RB20",
       "price": 61.46,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Black-Refuse-Bags-20-1.jpg",
+      "image": "/products/ref-bin-refuse-20s/ticra-black-refuse-bags-20-1.webp",
       "spec": "20 heavy-duty black refuse bags · 30 micron · for general waste bins."
     },
     {
@@ -459,7 +459,7 @@
       "finish": "standard",
       "code": "URICA-MR",
       "price": 44.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Marine-1.jpg",
+      "image": "/products/ref-uri-screen-marine/ticra-urica-urinal-screen-marine-1.webp",
       "spec": "Fits all urinals · marine fragrance · up to 30-day freshness."
     },
     {
@@ -473,7 +473,7 @@
       "finish": "standard",
       "code": "URICA-AP",
       "price": 44.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Apple-1.jpg",
+      "image": "/products/ref-uri-screen-apple/ticra-urica-urinal-screen-apple-1.webp",
       "spec": "Fits all urinals · apple fragrance · up to 30-day freshness."
     },
     {
@@ -487,7 +487,7 @@
       "finish": "standard",
       "code": "URICA-SB",
       "price": 44.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Strawberry-1.jpg",
+      "image": "/products/ref-uri-screen-strawberry/ticra-urica-urinal-screen-strawberry-1.webp",
       "spec": "Fits all urinals · strawberry fragrance · up to 30-day freshness."
     },
     {
@@ -501,7 +501,7 @@
       "finish": "standard",
       "code": "URICA-LM",
       "price": 44.97,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Urica-Urinal-Screen-Lemon-1.jpg",
+      "image": "/products/ref-uri-screen-lemon/ticra-urica-urinal-screen-lemon-1.webp",
       "spec": "Fits all urinals · lemon fragrance · up to 30-day freshness."
     },
     {
@@ -515,7 +515,7 @@
       "finish": "standard",
       "code": "PURIN-MND",
       "price": 87.77,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Mandarin-Purinel-Refill-1.jpg",
+      "image": "/products/ref-uri-purinel-mand/ticra-mandarin-purinel-refill-1.webp",
       "spec": "Urinal cleaner cartridge · mandarin fragrance · for Urinal Auto Cleaner Dispenser."
     },
     {
@@ -529,7 +529,7 @@
       "finish": "standard",
       "code": "PURIN-BIO",
       "price": 100.25,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-Bio-Purinel-Refill-1.jpg",
+      "image": "/products/ref-uri-bio-purinel/ticra-bio-purinel-refill-1.webp",
       "spec": "Bio-enzyme urinal cleaner cartridge · for Urinal Auto Cleaner Dispenser."
     },
     {
@@ -543,7 +543,7 @@
       "finish": "standard",
       "code": "URI-INLINE",
       "price": 117.15,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Urinal-Inline-Kit.jpg",
+      "image": "/products/ref-uri-inline-kit/urinal-inline-kit.webp",
       "spec": "Installation inline kit for Urinal Auto Cleaner · includes fittings."
     },
     {
@@ -557,7 +557,7 @@
       "finish": "standard",
       "code": "URI-SADDLE",
       "price": 165.16,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Urinal-Installation-Saddle-Kit.jpg",
+      "image": "/products/ref-uri-saddle-kit/urinal-installation-saddle-kit.webp",
       "spec": "Plastic saddle installation kit for Urinal Auto Cleaner · includes fittings."
     },
     {
@@ -571,7 +571,7 @@
       "finish": "standard",
       "code": "DUR-AA",
       "price": 28.81,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/1011100_alkaline_plus_AA_2_primary.png",
+      "image": "/products/ref-acc-aa-batt/1011100-alkaline-plus-aa-2-primary.webp",
       "spec": "For TICRA™ touch-free soap & paper towel dispensers."
     },
     {
@@ -585,7 +585,7 @@
       "finish": "standard",
       "code": "DUR-C",
       "price": 69.14,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/01/duracell-c.png",
+      "image": "/products/ref-acc-c-batt/duracell-c.webp",
       "spec": "For TICRA™ air freshener dispensers."
     },
     {
@@ -599,7 +599,7 @@
       "finish": "standard",
       "code": "DUR-D",
       "price": 80.66,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/1010973_alkaline_plus_D_2_primary.png",
+      "image": "/products/ref-acc-d-batt/1010973-alkaline-plus-d-2-primary.webp",
       "spec": "For TICRA™ urinal auto cleaner dispensers."
     },
     {
@@ -613,7 +613,7 @@
       "finish": "standard",
       "code": "TICRA-SSC",
       "price": 169,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/03/Ticra-Stainless-Steel-Cleaner-1.jpg",
+      "image": "/products/ref-acc-ss-cleaner/ticra-stainless-steel-cleaner-1.webp",
       "spec": "Cleans and polishes stainless steel dispenser surfaces."
     },
     {
@@ -627,7 +627,7 @@
       "finish": "standard",
       "code": "TICRA-HEPA",
       "price": 96.03,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-HEPA-Filter-1.jpg",
+      "image": "/products/ref-acc-hepa/ticra-hepa-filter-1.webp",
       "spec": "Replacement HEPA filter for TICRA™ hand dryers."
     },
     {
@@ -641,7 +641,7 @@
       "finish": "standard",
       "code": "PHTIC-SHC",
       "price": 106.16,
-      "image": "https://www.nuwkem.co.za/wp-content/uploads/2026/02/Ticra-400ml-Spray-Toilet-Seat-and-Handle-Sanitiser-1-1.jpg",
+      "image": "/products/ref-acc-seat-clean/ticra-400ml-spray-toilet-seat-and-handle-sanitiser-1-1.webp",
       "spec": "Toilet seat & handle sanitiser spray · 400ml · fits 400ml Seat & Handle Dispenser."
     }
   ]

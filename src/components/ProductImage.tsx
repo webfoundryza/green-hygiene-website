@@ -18,7 +18,10 @@ export function ProductImage({
   category,
   className,
   compact = false,
+  priority = false,
 }: {
+  /** the page's main image: load immediately at high priority (helps LCP) */
+  priority?: boolean
   src?: string
   alt: string
   category: CategoryId
@@ -32,7 +35,8 @@ export function ProductImage({
       <img
         src={asset(local)}
         alt={alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         decoding="async"
         width={600}
         height={600}
