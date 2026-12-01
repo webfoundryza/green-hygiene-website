@@ -31,6 +31,9 @@ function stripRemoteImages(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // "/" for Netlify (domain root). The GitHub Pages workflow builds with
+  // BASE_PATH=/green-hygiene-website/ because Pages serves from a sub-folder.
+  base: process.env.BASE_PATH || "/",
   plugins: [stripRemoteImages(), react(), tailwindcss()],
   resolve: {
     alias: {

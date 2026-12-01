@@ -6,6 +6,7 @@ import { fruitColour } from "@/data/fruit"
 import { MiniFruit } from "@/components/nature"
 import { useServiceSelection } from "@/lib/serviceSelection"
 import { cn } from "@/lib/utils"
+import { asset } from "@/lib/asset"
 
 const card =
   "relative overflow-hidden rounded-3xl bg-white/90 text-left shadow-xl shadow-black/[0.06] ring-1 ring-border backdrop-blur"
@@ -45,7 +46,7 @@ export function ShopCard({ className }: { className?: string }) {
         <div className="flex items-start gap-4">
           <div className="size-20 shrink-0 overflow-hidden rounded-2xl bg-white ring-1 ring-border">
             <img
-              src="/products/soap-1100/pure-white.jpg"
+              src={asset("/products/soap-1100/pure-white.jpg")}
               alt=""
               width={600}
               height={600}

@@ -27,6 +27,11 @@ Most catalogue rows still record a supplier image URL on nuwkem.co.za. **Those p
 - `vite.config.ts` also blanks remote `image` values at build time, so no supplier URL ships in the bundle.
 - After written sign-off, run `scripts/fetch-nuwkem-images.mjs` (see the header comment in that file). `--dry-run` previews without making any network requests.
 
+## Hosting
+
+- **GitHub Pages** (`.github/workflows/deploy-pages.yml`): every push to `main` builds and publishes to `https://webfoundryza.github.io/green-hygiene-website/`. One-time setup: Settings → Pages → Source: **GitHub Actions**. The build sets `BASE_PATH=/green-hygiene-website/` because Pages serves the site from a sub-folder, and copies `index.html` to `404.html` so deep links work. Pages is static hosting only, so the request form (a Netlify Function) and the CMS (Netlify Identity) don't work there: the form shows its error state with the email and phone fallback.
+- **Netlify** (the intended production host): builds at the domain root (`BASE_PATH` unset). This enables the form function, Netlify Forms and the CMS.
+
 ## Forms (Netlify)
 
 The "Request a service" form posts JSON to `/api/service-request`. That is the Netlify Function in `netlify/functions/service-request.mts`, which:

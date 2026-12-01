@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { company, nav, whatsappHref } from "@/data/site"
 import { activeCategories } from "@/data/products"
+import { asset } from "@/lib/asset"
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -29,7 +30,7 @@ export function Footer() {
           <div>
             <Link to="/" aria-label="Green Hygiene — home" className="inline-block">
               <span className="inline-flex rounded-2xl bg-white px-3 py-2">
-                <img src="/brand/logo.png" alt="Green Hygiene" width={446} height={80} loading="lazy" className="h-8 w-auto" />
+                <img src={asset("/brand/logo.png")} alt="Green Hygiene" width={446} height={80} loading="lazy" className="h-8 w-auto" />
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-forest-muted">

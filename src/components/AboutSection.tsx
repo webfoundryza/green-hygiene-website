@@ -4,6 +4,7 @@ import { LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
 import { FRUIT_COLOURS } from "@/data/fruit"
 import { company, team, values } from "@/data/site"
 import { Reveal } from "@/components/Reveal"
+import { asset } from "@/lib/asset"
 
 const swatches = ["bg-brand-green-ink", "bg-[#1a6f93]", "bg-brand-raspberry", "bg-[#4d6b1f]"]
 
@@ -75,7 +76,7 @@ export function AboutSection() {
           </ul>
           <figure className="mt-5 overflow-hidden rounded-2xl border border-border">
             <img
-              src="/brand/cover.jpg"
+              src={asset("/brand/cover.jpg")}
               alt="A clean commercial washroom with a row of basins, wall-mounted soap dispensers and a hand dryer"
               width={1920}
               height={620}

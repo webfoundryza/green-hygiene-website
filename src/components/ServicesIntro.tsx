@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { company, hero, stats } from "@/data/site"
 import { CountUp } from "@/components/CountUp"
 import { RotatingWord } from "@/components/RotatingWord"
+import { asset } from "@/lib/asset"
 
 /** Top of the Services page: the company pitch, stats and photo (moved off the landing page). */
 export function ServicesIntro() {
@@ -57,7 +58,7 @@ export function ServicesIntro() {
           <div className="overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-xl">
             <div className="h-2.5 w-full brand-swoosh" aria-hidden />
             <img
-              src="/brand/cover.jpg"
+              src={asset("/brand/cover.jpg")}
               alt="A clean commercial washroom with a row of basins, wall-mounted soap dispensers and a hand dryer"
               width={1920}
               height={620}

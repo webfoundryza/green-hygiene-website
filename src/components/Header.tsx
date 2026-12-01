@@ -5,6 +5,7 @@ import { nav, type NavItem } from "@/data/site"
 import { categories } from "@/data/products"
 import { useCart } from "@/lib/cart"
 import { useWishlist } from "@/lib/wishlist"
+import { asset } from "@/lib/asset"
 
 function toTarget(item: NavItem) {
   return item.hash ? { pathname: item.to, hash: item.hash } : item.to
@@ -84,7 +85,7 @@ export function Header() {
       <div className="flex h-20 w-full items-center justify-between gap-3 px-4 py-3 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-10">
         <Link to="/" className="flex shrink-0 items-center justify-self-start" aria-label="Green Hygiene — home">
           <img
-            src="/brand/logo.png"
+            src={asset("/brand/logo.png")}
             alt="Green Hygiene"
             width={446}
             height={80}

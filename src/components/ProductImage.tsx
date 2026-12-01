@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { ImageOff } from "lucide-react"
 import { categories, localImage, refillCategories, type CategoryId } from "@/data/products"
 import { cn } from "@/lib/utils"
+import { asset } from "@/lib/asset"
 
 const categoryIcon = new Map(
   [...categories, ...refillCategories].map((c) => [c.id, c.icon])
@@ -29,7 +30,7 @@ export function ProductImage({
   if (local) {
     return (
       <img
-        src={local}
+        src={asset(local)}
         alt={alt}
         loading="lazy"
         decoding="async"
@@ -51,7 +52,7 @@ export function ProductImage({
     >
       <div className="absolute inset-x-0 top-0 h-1 brand-swoosh opacity-70" aria-hidden />
       <img
-        src="/brand/emblem.png"
+        src={asset("/brand/emblem.png")}
         alt=""
         aria-hidden
         width={68}

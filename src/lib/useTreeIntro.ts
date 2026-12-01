@@ -11,7 +11,9 @@ export type IntroPhase = "intro" | "settle" | "done"
 function shouldPlay() {
   if (typeof window === "undefined") return false
   if (prefersReducedMotion()) return false
-  if (window.location.pathname !== "/" || window.location.hash) return false
+  const home = import.meta.env.BASE_URL // "/" or e.g. "/green-hygiene-website/"
+  const path = window.location.pathname
+  if ((path !== home && path + "/" !== home) || window.location.hash) return false
   if (window.scrollY > 10) return false
   try {
     if (sessionStorage.getItem(SEEN_KEY)) return false

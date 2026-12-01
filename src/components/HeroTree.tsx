@@ -6,6 +6,7 @@ import { EMBLEM_PATHS } from "@/data/emblem"
 import { FRUIT_COLOURS } from "@/data/fruit"
 import { useReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
+import { asset } from "@/lib/asset"
 
 // ── Geometry helpers (viewBox 560 × 600) ────────────────────────────────────
 
@@ -203,7 +204,7 @@ function FruitPreview({
         <span className="size-2 rounded-full bg-[#4faf3e]/80" />
         <span className="ml-2 truncate rounded bg-white px-2 py-0.5 text-[10px] text-muted-foreground">greenhygiene.co.za{link.to === "/" ? "" : link.to}</span>
       </div>
-      <img src={link.image} alt="" width={560} height={350} className="aspect-[16/10] w-full bg-muted object-cover object-top" />
+      <img src={asset(link.image)} alt="" width={560} height={350} className="aspect-[16/10] w-full bg-muted object-cover object-top" />
       <div className="flex items-start gap-3 p-3">
         <span className="mt-1 size-3 shrink-0 rounded-full" style={{ background: colour }} />
         <div className="min-w-0 flex-1">
@@ -305,7 +306,7 @@ export function HeroTree({ className }: { className?: string }) {
     const warm = () => {
       treeLinks.forEach((l) => {
         const img = new Image()
-        img.src = l.image
+        img.src = asset(l.image)
       })
       wrap.removeEventListener("pointerenter", warm)
       wrap.removeEventListener("focusin", warm)
