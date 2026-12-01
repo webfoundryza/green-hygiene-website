@@ -46,6 +46,18 @@
     <meta name="twitter:image" content="https://greenhygiene.co.za/og-image.png" />
   </head>
   <body>
+    <!-- Netlify Forms detection only (never shown). The real form is the React
+         "Request a service" form, which posts to /api/service-request; that
+         function validates server-side, then submits to this form name. -->
+    <form name="service-request" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="company" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="services" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

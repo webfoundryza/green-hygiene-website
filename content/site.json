@@ -11,39 +11,214 @@
     "hours": "Monday – Friday, 08:00 – 17:00",
     "facebook": "https://www.facebook.com/",
     "whatsapp": "27215554063",
-    "whatsappMessage": "Hi Green Hygiene, I'd like to ask about your hygiene products and services."
+    "whatsappMessage": "Hi Green Hygiene, I'd like to ask about your hygiene products and services.",
+    "mapQuery": "Unit 11 Protea Place, Prime Park, Printers Way, Montague Gardens, Cape Town 7441"
+  },
+  "hero": {
+    "eyebrow": "Washroom hygiene specialists · Cape Town",
+    "headlineStart": "Washrooms that are",
+    "rotatingWords": [
+      "stocked",
+      "fresh",
+      "safe",
+      "more than clean"
+    ],
+    "intro": "Colour coding, chemical deep cleans, pest control, washroom servicing and product deliveries — handled by a family-run Cape Town team that delivers on every promise.",
+    "primaryCta": "Request a service",
+    "secondaryCta": "Shop dispensers",
+    "trustLine": "We Mean Business — trusted by Old Mutual, Pick n Pay & more."
+  },
+  "landing": {
+    "headlineStart": "Hygiene that",
+    "headlineAccent": "grows on you.",
+    "subline": "Dispensers, refills and washroom services, freshly picked for Cape Town businesses.",
+    "shopTitle": "Shop the harvest",
+    "shopBody": "Dispensers, soap, paper and refills, shipped from our Cape Town warehouse.",
+    "shopCta": "Pick from the shop",
+    "basketTitle": "Get a free quote",
+    "basketEmpty": "Choose the services you need and we'll tailor a quote for your premises.",
+    "enquireCta": "Request a free quote"
+  },
+  "treeLinks": [
+    {
+      "label": "Shop",
+      "description": "Dispensers in every finish, from Pure White to stainless steel.",
+      "to": "/shop",
+      "image": "/previews/shop.jpg"
+    },
+    {
+      "label": "Refills",
+      "description": "Soap, sanitiser, paper and liners for every dispenser.",
+      "to": "/refills",
+      "image": "/previews/refills.jpg"
+    },
+    {
+      "label": "Services",
+      "description": "Colour coding, deep cleans, pest control and washroom servicing.",
+      "to": "/services",
+      "image": "/previews/services.jpg"
+    },
+    {
+      "label": "About us",
+      "description": "Meet the family-run Cape Town team behind the promise.",
+      "to": "/about",
+      "image": "/previews/about.jpg"
+    },
+    {
+      "label": "Refill planner",
+      "description": "Estimate your monthly refill spend in under a minute.",
+      "to": "/refills#planner",
+      "image": "/previews/planner.jpg"
+    },
+    {
+      "label": "Get a quote",
+      "description": "Tell us about your premises for a free, tailored quote.",
+      "to": "/#contact",
+      "image": "/previews/quote.jpg"
+    }
+  ],
+  "servicesSection": {
+    "eyebrow": "What we do",
+    "title": "Complete washroom hygiene, handled",
+    "intro": "One reliable partner for every part of your hygiene programme. Add the services you need and we'll build a tailored, cost-conscious quote.",
+    "addTitle": "Add a service",
+    "addIntro": "Pick one or more services. They'll be added to your request in the form below."
   },
   "services": [
-    { "icon": "recycle", "title": "Colour Coding", "blurb": "Colour-coded cleaning systems that stop cross-contamination between washrooms, kitchens and general areas — the simplest way to keep clean spaces clean.", "accent": "green" },
-    { "icon": "spray", "title": "Chemical Deep Cleans", "blurb": "Scheduled deep sanitising of washrooms and high-touch surfaces using professional-grade chemicals that lift grime and kill germs at the source.", "accent": "blue" },
-    { "icon": "bug", "title": "Pest Control", "blurb": "Discreet, compliant pest management that keeps your premises hygienic, protected and pest-free — without disrupting your day.", "accent": "raspberry" },
-    { "icon": "bath", "title": "Washroom Servicing", "blurb": "Regular servicing and restocking of dispensers, sanitary units and air care, so every washroom stays fresh, stocked and presentable.", "accent": "lime" },
-    { "icon": "truck", "title": "Product Deliveries", "blurb": "Reliable delivery of the consumables you depend on — soaps, paper, sanitisers and dispensers — right when you need them.", "accent": "green" },
-    { "icon": "shield", "title": "Tailored Programmes", "blurb": "Every site is different. We build a cost-conscious hygiene programme around your premises, your foot traffic and your budget.", "accent": "blue" }
+    {
+      "icon": "recycle",
+      "title": "Colour Coding",
+      "blurb": "Colour-coded cleaning systems that stop cross-contamination between washrooms, kitchens and general areas — the simplest way to keep clean spaces clean.",
+      "accent": "green"
+    },
+    {
+      "icon": "spray",
+      "title": "Chemical Deep Cleans",
+      "blurb": "Scheduled deep sanitising of washrooms and high-touch surfaces using professional-grade chemicals that lift grime and kill germs at the source.",
+      "accent": "blue"
+    },
+    {
+      "icon": "bug",
+      "title": "Pest Control",
+      "blurb": "Discreet, compliant pest management that keeps your premises hygienic, protected and pest-free — without disrupting your day.",
+      "accent": "raspberry"
+    },
+    {
+      "icon": "bath",
+      "title": "Washroom Servicing",
+      "blurb": "Regular servicing and restocking of dispensers, sanitary units and air care, so every washroom stays fresh, stocked and presentable.",
+      "accent": "lime"
+    },
+    {
+      "icon": "truck",
+      "title": "Product Deliveries",
+      "blurb": "Reliable delivery of the consumables you depend on — soaps, paper, sanitisers and dispensers — right when you need them.",
+      "accent": "green"
+    },
+    {
+      "icon": "shield",
+      "title": "Tailored Programmes",
+      "blurb": "Every site is different. We build a cost-conscious hygiene programme around your premises, your foot traffic and your budget.",
+      "accent": "blue"
+    }
   ],
+  "liveRefill": {
+    "badge": "Illustration",
+    "title": "Refill run",
+    "subtitle": "1100ml Auto-Foam Dispenser · Reception washroom",
+    "caption": "Illustrative example only. Green Hygiene does not offer live dispenser monitoring — our team checks levels in person on each service visit."
+  },
+  "refillPlanner": {
+    "eyebrow": "Refill planner",
+    "title": "Estimate your monthly refill spend",
+    "intro": "Pick the refills you get through and roughly how many a month. We'll give you a ballpark figure to plan around.",
+    "disclaimer": "Estimate only — excludes VAT and delivery. This is not a quote or an order.",
+    "scheduleLabel": "How often would you like deliveries?",
+    "scheduleNote": "Illustrative only — online refill subscriptions and automatic deliveries are not available yet. Ask us about a standing order.",
+    "cta": "Ask about a refill schedule"
+  },
   "values": [
-    { "title": "Family-run & reliable", "body": "Our growth and good name have come from one thing: delivering on what we promise, every single time." },
-    { "title": "Trust & integrity", "body": "Built on honesty and accountability — the foundations every long-term client relationship is made of." },
-    { "title": "Cherry-picked team", "body": "Our staff are hand-selected to make sure our promises to you are met with enthusiasm and follow-through." },
-    { "title": "Cost-conscious", "body": "Tailored solutions that respect your budget without ever compromising on hygiene standards." }
+    {
+      "title": "Family-run & reliable",
+      "body": "Our growth and good name have come from one thing: delivering on what we promise, every single time."
+    },
+    {
+      "title": "Trust & integrity",
+      "body": "Built on honesty and accountability — the foundations every long-term client relationship is made of."
+    },
+    {
+      "title": "Cherry-picked team",
+      "body": "Our staff are hand-selected to make sure our promises to you are met with enthusiasm and follow-through."
+    },
+    {
+      "title": "Cost-conscious",
+      "body": "Tailored solutions that respect your budget without ever compromising on hygiene standards."
+    }
   ],
   "stats": [
-    { "value": "100%", "label": "Family-owned & run" },
-    { "value": "5+", "label": "Core hygiene services" },
-    { "value": "9+", "label": "Trusted national clients" },
-    { "value": "Cape Town", "label": "Proudly local" }
+    {
+      "value": "100%",
+      "label": "Family-owned & run"
+    },
+    {
+      "value": "5+",
+      "label": "Core hygiene services"
+    },
+    {
+      "value": "9+",
+      "label": "Trusted national clients"
+    },
+    {
+      "value": "Cape Town",
+      "label": "Proudly local"
+    }
   ],
   "team": [
-    { "name": "Tammy Green", "role": "Sales Director" },
-    { "name": "Ruark Stark", "role": "Sales Executive" },
-    { "name": "Lauren Hall", "role": "Operations Manager" },
-    { "name": "Cheslyn Hall", "role": "Customer Care" }
+    {
+      "name": "Tammy Green",
+      "role": "Sales Director"
+    },
+    {
+      "name": "Ruark Stark",
+      "role": "Sales Executive"
+    },
+    {
+      "name": "Lauren Hall",
+      "role": "Operations Manager"
+    },
+    {
+      "name": "Cheslyn Hall",
+      "role": "Customer Care"
+    }
   ],
-  "clients": ["Old Mutual", "Pick n Pay", "Media 24", "Pragma", "Rialto", "Alto"],
+  "clients": [
+    "Old Mutual",
+    "Pick n Pay",
+    "Media 24",
+    "Pragma",
+    "Rialto",
+    "Alto"
+  ],
   "trustPoints": [
-    { "icon": "truck", "title": "Fast local delivery", "body": "Next-day in Cape Town, 2–3 days nationwide by courier." },
-    { "icon": "receipt", "title": "Order on account", "body": "Trade accounts with monthly invoicing for businesses." },
-    { "icon": "shield", "title": "Secure checkout", "body": "Pay by card or Instant EFT — no card details stored." },
-    { "icon": "leaf", "title": "Family-run & local", "body": "Proudly Cape Town, delivering on every promise." }
+    {
+      "icon": "truck",
+      "title": "Fast local delivery",
+      "body": "Next-day in Cape Town, 2–3 days nationwide by courier."
+    },
+    {
+      "icon": "receipt",
+      "title": "Order on account",
+      "body": "Trade accounts with monthly invoicing for businesses."
+    },
+    {
+      "icon": "shield",
+      "title": "Online checkout coming soon",
+      "body": "Card and Instant EFT payments are on the way. For now, request a quote or order on account."
+    },
+    {
+      "icon": "leaf",
+      "title": "Family-run & local",
+      "body": "Proudly Cape Town, delivering on every promise."
+    }
   ]
 }

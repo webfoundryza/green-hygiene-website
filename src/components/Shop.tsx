@@ -1,96 +1,96 @@
-import { Link, useSearchParams } from "react-router-dom"
-import { Building2, ArrowRight } from "lucide-react"
+import { Link } from "react-router-dom"
+import { ArrowRight, Building2, SearchX } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { activeCategories, productGroups, type CategoryId } from "@/data/products"
+import { activeCategories, groupMatches, productGroups, type CategoryId } from "@/data/products"
+import { CatalogueFilters } from "@/components/CatalogueFilters"
 import { DispenserCard } from "@/components/DispenserCard"
 import { TrustBar } from "@/components/TrustBar"
 import { Reveal } from "@/components/Reveal"
+import { useCatalogueParams } from "@/lib/useCatalogueParams"
 
 export function Shop() {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const param = searchParams.get("category") as CategoryId | null
-  const active: CategoryId | "all" =
-    param && activeCategories.some((c) => c.id === param) ? param : "all"
+  const { active, query, select, setQuery } = useCatalogueParams(activeCategories)
 
-  function select(id: CategoryId | "all") {
-    setSearchParams(id === "all" ? {} : { category: id }, { replace: true })
-  }
-
-  const list =
-    active === "all"
-      ? productGroups
-      : productGroups.filter((g) => g.category === active)
+  // counts reflect the search, so chips show how many hits each category has
+  const searched = productGroups.filter((g) => groupMatches(g, query))
+  const counts: Partial<Record<CategoryId, number>> = {}
+  for (const g of searched) counts[g.category] = (counts[g.category] ?? 0) + 1
+  const list = active === "all" ? searched : searched.filter((g) => g.category === active)
 
   return (
-    <section id="shop" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+    <section id="shop" aria-labelledby="shop-heading" className="scroll-mt-24 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
-            Shop · TICRA™ Dispensers
-          </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">Shop · TICRA™ dispensers</p>
+          <h1 id="shop-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             Washroom dispensers, in every finish
-          </h2>
+          </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            The full TICRA™ dispenser range — choose your finish, from Pure White
-            to Velora Stainless Steel. Shipped from our Cape Town warehouse.
+            Choose your finish, from Pure White to Velora Stainless Steel. Prices in rand, including VAT. Shipped from our
+            Cape Town warehouse.
           </p>
         </div>
 
-        <TrustBar className="mt-10" />
+        <div className="mt-10">
+          <CatalogueFilters
+            categories={activeCategories}
+            counts={counts}
+            active={active}
+            onSelect={select}
+            allLabel="All products"
+            query={query}
+            onQuery={setQuery}
+            placeholder="Search by product, finish or code"
+            resultCount={list.length}
+            noun={["product", "products"]}
+          />
+        </div>
 
-        {/* category filter */}
-        <div className="mt-10 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => select("all")}
-            className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-              active === "all"
-                ? "border-brand-green bg-brand-green/10 text-brand-green-deep"
-                : "border-border text-muted-foreground hover:border-brand-green/40"
-            }`}
-          >
-            All dispensers
-          </button>
-          {activeCategories.map((c) => (
-            <button
-              key={c.id}
-              onClick={() => select(c.id)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-                active === c.id
-                  ? "border-brand-green bg-brand-green/10 text-brand-green-deep"
-                  : "border-border text-muted-foreground hover:border-brand-green/40"
-              }`}
+        {list.length === 0 ? (
+          <div className="mx-auto mt-12 flex max-w-md flex-col items-center rounded-2xl border border-border bg-card p-10 text-center">
+            <SearchX className="size-8 text-muted-foreground" aria-hidden />
+            <p className="mt-3 font-semibold text-foreground">No products found</p>
+            <p className="mt-1 text-sm text-muted-foreground">Try a different search, or browse all categories.</p>
+            <Button
+              variant="outline"
+              className="mt-5 rounded-full"
+              onClick={() => {
+                setQuery("")
+                select("all")
+              }}
             >
-              <c.icon className="size-4" />
-              {c.label}
-            </button>
-          ))}
-        </div>
+              Clear filters
+            </Button>
+          </div>
+        ) : (
+          <>
+          <h2 className="sr-only">Products</h2>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {list.map((g, i) => (
+              <li key={g.group} className="h-full">
+                <Reveal delay={(i % 8) * 40} className="h-full">
+                  <DispenserCard group={g} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          </>
+        )}
 
-        {/* product grid */}
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {list.map((g, i) => (
-            <Reveal key={g.group} delay={i * 40} className="h-full">
-              <DispenserCard group={g} />
-            </Reveal>
-          ))}
-        </div>
+        <TrustBar className="mt-14" />
 
         {/* corporate / trade-account track */}
-        <div className="mt-14 overflow-hidden rounded-[1.75rem] border border-border bg-card">
-          <div className="grid items-center gap-6 p-8 sm:grid-cols-[1fr_auto] sm:p-10">
+        <div className="mt-8 overflow-hidden rounded-[1.75rem] border border-border bg-card">
+          <div className="grid items-center gap-6 p-6 sm:grid-cols-[1fr_auto] sm:p-10">
             <div className="flex items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-deep">
-                <Building2 className="size-6" />
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-brand-green/10 text-brand-green-ink">
+                <Building2 className="size-6" aria-hidden />
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-foreground">
-                  Buying for a business?
-                </h3>
+                <h2 className="text-xl font-semibold text-foreground">Buying for a business?</h2>
                 <p className="mt-1.5 max-w-xl text-muted-foreground">
-                  Skip card checkout. Open a trade account for purchase-order
-                  ordering, monthly invoicing on terms and volume pricing —
-                  the way our corporate clients prefer to buy.
+                  Open a trade account for purchase-order ordering, monthly invoicing on terms and volume pricing — the way
+                  our corporate clients prefer to buy.
                 </p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function Shop() {
               className="h-11 rounded-full px-6 text-base"
             >
               Request a trade account
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-4" aria-hidden />
             </Button>
           </div>
         </div>

@@ -75,6 +75,22 @@ export const finishMeta: Record<
   "standard":              { label: "Standard",               short: "",             swatch: "#9ca3af", body: "plastic" },
 }
 
+// ── Images ──────────────────────────────────────────────────────────────────
+//
+// The catalogue JSON still records the supplier (nuwkem.co.za) image URL for
+// most products. Those photos belong to Nuwkem and must not be hotlinked or
+// mirrored until the client confirms in writing that they hold the rights.
+// Until then only site-local paths (e.g. /products/soap-1100/pure-white.jpg
+// or CMS uploads under /uploads/) are rendered; everything else falls back to
+// the branded placeholder tile. scripts/fetch-nuwkem-images.mjs swaps the
+// URLs for local files once rights are confirmed.
+
+/** Returns a renderable, site-local image path, or null for the placeholder. */
+export function localImage(src: string | undefined | null): string | null {
+  if (!src) return null
+  return src.startsWith("/") && !src.startsWith("//") ? src : null
+}
+
 // ── Product type ────────────────────────────────────────────────────────────
 
 export type Product = {
@@ -159,6 +175,43 @@ export function productById(id: string) {
   return products.find((p) => p.id === id)
 }
 
+const categoryLabel = new Map(
+  [...categories, ...refillCategories].map((c) => [c.id, c.label])
+)
+
+function norm(s: string) {
+  return s.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+}
+
+/** Every search term must appear somewhere in the given haystack strings. */
+export function matchesQuery(query: string, haystack: string[]) {
+  const terms = norm(query).split(" ").filter(Boolean)
+  if (terms.length === 0) return true
+  const text = norm(haystack.join(" "))
+  return terms.every((t) => text.includes(t))
+}
+
+export function groupMatches(g: ProductGroup, query: string) {
+  return matchesQuery(query, [
+    g.groupName,
+    g.brand,
+    g.spec,
+    g.capacity ?? "",
+    categoryLabel.get(g.category) ?? "",
+    ...g.variants.flatMap((v) => [v.code, finishMeta[v.finish].label]),
+  ])
+}
+
+export function productMatches(p: Product, query: string) {
+  return matchesQuery(query, [
+    p.name,
+    p.brand,
+    p.spec,
+    p.code,
+    categoryLabel.get(p.category) ?? "",
+  ])
+}
+
 // ── Refill products ─────────────────────────────────────────────────────────
 
 export const refillProducts = refillsJson.refills as unknown as Product[]
@@ -167,8 +220,8 @@ export const activeRefillCategories = refillCategories.filter((c) =>
   refillProducts.some((p) => p.category === c.id)
 )
 
-export const SUBSCRIBE_DISCOUNT = 0.1
-
+// Delivery frequencies for the refill planner. These are ILLUSTRATIVE only —
+// there is no live subscription / auto-delivery offer behind them.
 export type Frequency = {
   id: string
   label: string

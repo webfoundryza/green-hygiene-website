@@ -46,8 +46,8 @@ collections:
                 widget: select
                 options: ["pure-white", "crescent-silver", "graphite-black", "ember-bronze-plastic", "graphite-black-steel", "velora-stainless", "ember-bronze", "pure-white-mild-steel", "crescent-silver-steel", "standard"]
               - { name: code, label: "Supplier code", widget: string }
-              - { name: price, label: "Price (R, excl. VAT)", widget: number, value_type: float, min: 0, step: 0.01 }
-              - { name: image, label: "Image", widget: image, choose_url: true, required: false, hint: "Upload a photo or paste an image URL" }
+              - { name: price, label: "Price (R, incl. VAT)", widget: number, value_type: float, min: 0, step: 0.01, hint: "Rand, including 15% VAT — shown on the site as entered" }
+              - { name: image, label: "Image", widget: image, choose_url: false, required: false, hint: "Upload a photo you have the rights to use. Supplier website URLs are NOT shown on the site — products without an uploaded photo show the branded placeholder." }
               - { name: capacity, label: "Capacity", widget: string, required: false }
               - { name: spec, label: "Short description", widget: text }
               - { name: tag, label: "Badge (optional)", widget: string, required: false, hint: "e.g. Bestseller, Premium — leave blank for none" }
@@ -75,9 +75,9 @@ collections:
               - { name: brand, label: "Brand", widget: string, default: "TICRA™" }
               - { name: finish, label: "Finish", widget: hidden, default: "standard" }
               - { name: code, label: "Supplier code", widget: string }
-              - { name: price, label: "Price (R, excl. VAT)", widget: number, value_type: float, min: 0, step: 0.01 }
+              - { name: price, label: "Price (R, incl. VAT)", widget: number, value_type: float, min: 0, step: 0.01, hint: "Rand, including 15% VAT — shown on the site as entered" }
               - { name: unit, label: "Unit", widget: string, default: "each", hint: "e.g. each, per 5L, per case" }
-              - { name: image, label: "Image", widget: image, choose_url: true, required: false }
+              - { name: image, label: "Image", widget: image, choose_url: false, required: false, hint: "Upload a photo you have the rights to use. Without one, the branded placeholder is shown." }
               - { name: spec, label: "Short description", widget: text }
 
   # ── Site content ─────────────────────────────────────────────────────────
@@ -105,10 +105,70 @@ collections:
               - { name: facebook, label: "Facebook URL", widget: string, required: false }
               - { name: whatsapp, label: "WhatsApp number (intl, digits only)", widget: string }
               - { name: whatsappMessage, label: "WhatsApp pre-filled message", widget: text }
+              - { name: mapQuery, label: "Map address", widget: string, hint: "Address used for the embedded Google map on the contact section" }
+
+          # ── Home page: hero ──────────────────────────────────────────────
+          - name: hero
+            label: "Home · Hero"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: "Small label above the headline", widget: string }
+              - { name: headlineStart, label: "Headline (before the rotating word)", widget: string, hint: "e.g. Washrooms that are" }
+              - name: rotatingWords
+                label: "Rotating words"
+                widget: list
+                hint: "Shown one after another, then settles on the LAST word. Keep to 3–5 short words."
+              - { name: intro, label: "Intro paragraph", widget: text }
+              - { name: primaryCta, label: "Main button text", widget: string }
+              - { name: secondaryCta, label: "Second button text", widget: string }
+              - { name: trustLine, label: "Line under the buttons", widget: string }
+
+          # ── Home page: landing (around the tree) ─────────────────────────
+          - name: landing
+            label: "Home · Landing (tree, shop card, basket card)"
+            widget: object
+            collapsed: true
+            hint: "Copy around the tree on the home page. The headline also pops up during the intro."
+            fields:
+              - { name: headlineStart, label: "Headline (start)", widget: string, hint: "e.g. Hygiene that" }
+              - { name: headlineAccent, label: "Headline (coloured end)", widget: string, hint: "e.g. grows on you." }
+              - { name: subline, label: "Line under the headline", widget: text }
+              - { name: shopTitle, label: "Shop card title", widget: string }
+              - { name: shopBody, label: "Shop card text", widget: text }
+              - { name: shopCta, label: "Shop card button", widget: string }
+              - { name: basketTitle, label: "Quote card title", widget: string }
+              - { name: basketEmpty, label: "Quote card text", widget: text }
+              - { name: enquireCta, label: "Quote card button", widget: string }
+          - name: treeLinks
+            label: "Home · Tree fruit (links)"
+            label_singular: "Fruit link"
+            widget: list
+            summary: "{{fields.label}} → {{fields.to}}"
+            hint: "One per fruit on the tree (6 fruit). Hovering a fruit shows the preview image, title and text; clicking goes to the link."
+            fields:
+              - { name: label, label: "Page name", widget: string }
+              - { name: description, label: "Preview text", widget: string }
+              - { name: to, label: "Link", widget: string, hint: "A site path, e.g. /shop, /refills#planner or /#contact" }
+              - { name: image, label: "Preview image", widget: image, choose_url: false, hint: "560 × 350 screenshot. Regenerate with scripts/capture-previews.mjs" }
+
+          # ── Home page: services section ("Add a service") ────────────────
+          - name: servicesSection
+            label: "Home · Services section"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: title, label: "Heading", widget: string }
+              - { name: intro, label: "Intro", widget: text }
+              - { name: addTitle, label: "\"Add a service\" heading", widget: string }
+              - { name: addIntro, label: "\"Add a service\" intro", widget: text }
           - name: services
-            label: "Services"
+            label: "Services (also the list in the Request a service form)"
+            label_singular: "Service"
             widget: list
             summary: "{{fields.title}}"
+            hint: "Each service appears as a card with an Add to request button, and as an option in the Request a service form. Keep exactly one service with the truck icon — the refill planner pre-selects it."
             fields:
               - name: icon
                 label: "Icon"
@@ -120,15 +180,41 @@ collections:
                 label: "Accent colour"
                 widget: select
                 options: ["green", "blue", "raspberry", "lime"]
+          # ── Refills: illustrative card + planner ─────────────────────────
+          - name: liveRefill
+            label: "Refills · Illustrative refill card"
+            widget: object
+            collapsed: true
+            hint: "The animated foam card. It is an ILLUSTRATION, not live dispenser data — keep the badge and caption saying so."
+            fields:
+              - { name: badge, label: "Badge", widget: string, default: "Illustration" }
+              - { name: title, label: "Title", widget: string }
+              - { name: subtitle, label: "Subtitle", widget: string }
+              - { name: caption, label: "Caption (disclaimer)", widget: text }
+          - name: refillPlanner
+            label: "Refills · Refill planner"
+            widget: object
+            collapsed: true
+            fields:
+              - { name: eyebrow, label: "Small label", widget: string }
+              - { name: title, label: "Heading", widget: string }
+              - { name: intro, label: "Intro", widget: text }
+              - { name: disclaimer, label: "Estimate disclaimer", widget: text, hint: "Must say the figure is an estimate excluding VAT and delivery." }
+              - { name: scheduleLabel, label: "Delivery-frequency question", widget: string }
+              - { name: scheduleNote, label: "Delivery-frequency note", widget: text, hint: "The frequency buttons are illustrative only — say so unless a real subscription offer exists." }
+              - { name: cta, label: "Button text", widget: string }
+
           - name: values
             label: "Why-us values"
+            label_singular: "Value"
             widget: list
             summary: "{{fields.title}}"
             fields:
               - { name: title, label: "Title", widget: string }
               - { name: body, label: "Body", widget: text }
           - name: stats
-            label: "Hero stats"
+            label: "Hero stats (count up when scrolled into view)"
+            label_singular: "Stat"
             widget: list
             summary: "{{fields.value}} — {{fields.label}}"
             fields:
@@ -136,14 +222,16 @@ collections:
               - { name: label, label: "Label", widget: string }
           - name: team
             label: "Team"
+            label_singular: "Team member"
             widget: list
             summary: "{{fields.name}} — {{fields.role}}"
             fields:
               - { name: name, label: "Name", widget: string }
               - { name: role, label: "Role", widget: string }
-          - { name: clients, label: "Client names", widget: list }
+          - { name: clients, label: "Client names (scrolling marquee)", label_singular: "Client", widget: list, hint: "Text names only for now — logos need each client's permission." }
           - name: trustPoints
             label: "Trust / delivery points"
+            label_singular: "Trust point"
             widget: list
             summary: "{{fields.title}}"
             fields:

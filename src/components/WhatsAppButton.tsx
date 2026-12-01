@@ -1,4 +1,4 @@
-import { company } from "@/data/site"
+import { whatsappHref } from "@/data/site"
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -9,16 +9,13 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function WhatsAppButton() {
-  const href = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(
-    company.whatsappMessage
-  )}`
   return (
     <a
-      href={href}
+      href={whatsappHref}
       target="_blank"
       rel="noreferrer"
-      aria-label="Chat with us on WhatsApp"
-      className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-white shadow-lg shadow-black/15 transition-transform hover:scale-105 sm:bottom-6 sm:right-6"
+      aria-label="Chat with us on WhatsApp (opens in a new tab)"
+      className="group fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-[#0b2e17] shadow-lg shadow-black/15 transition-transform motion-safe:hover:scale-105 sm:bottom-6 sm:right-6"
     >
       <WhatsAppIcon className="size-6" />
       <span className="hidden text-sm font-semibold sm:inline">

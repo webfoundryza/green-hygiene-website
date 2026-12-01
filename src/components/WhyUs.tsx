@@ -10,12 +10,12 @@ export function WhyUs() {
     >
       <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:items-center">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-deep">
+          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">
             Why Green Hygiene
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
             A family-run team that means business
-          </h2>
+          </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
             Green Hygiene is a family-run business, and our growth and good name
             have come from delivering on what we promise. Every member of our
@@ -38,10 +38,10 @@ export function WhyUs() {
           {values.map((v, i) => (
             <Reveal key={v.title} delay={i * 70} className="h-full">
               <div className="h-full rounded-2xl border border-border bg-card p-6">
-                <div className="inline-flex size-9 items-center justify-center rounded-full bg-brand-green/12 text-brand-green-deep">
+                <div className="inline-flex size-9 items-center justify-center rounded-full bg-brand-green/15 text-brand-green-ink">
                   <Check className="size-5" />
                 </div>
-                <h3 className="mt-4 font-semibold text-foreground">{v.title}</h3>
+                <h2 className="mt-4 font-semibold text-foreground">{v.title}</h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                   {v.body}
                 </p>
