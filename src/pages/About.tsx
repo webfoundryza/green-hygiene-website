@@ -1,10 +1,11 @@
-import { WhyUs } from "@/components/WhyUs"
+import { AboutIntro, AboutValues } from "@/components/AboutIntro"
 import { FamilyTree } from "@/components/FamilyTree"
 
 export function About() {
   return (
     <>
-      <WhyUs />
+      <AboutIntro />
+      <AboutValues />
       <FamilyTree />
     </>
   )

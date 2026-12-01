@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react"
 import { SearchX } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { activeRefillCategories, productMatches, refillProducts, type CategoryId } from "@/data/products"
@@ -5,10 +6,25 @@ import { CatalogueFilters } from "@/components/CatalogueFilters"
 import { ProductCard } from "@/components/ProductCard"
 import { TrustBar } from "@/components/TrustBar"
 import { Reveal } from "@/components/Reveal"
+import { SectionEyebrow } from "@/components/nature"
 import { useCatalogueParams } from "@/lib/useCatalogueParams"
 
 export function Refills() {
   const { active, query, select, setQuery } = useCatalogueParams(activeRefillCategories)
+
+  // The catalogue sits below the showcase, so render a first handful straight
+  // away and the rest once the browser is idle (keeps the main thread free
+  // while the page loads).
+  const [showAll, setShowAll] = useState(false)
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setShowAll(true), { timeout: 1500 })
+      return () => (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id)
+    }
+    const t = window.setTimeout(() => setShowAll(true), 300)
+    return () => window.clearTimeout(t)
+  }, [])
 
   const searched = refillProducts.filter((p) => productMatches(p, query))
   const counts: Partial<Record<CategoryId, number>> = {}
@@ -16,13 +32,13 @@ export function Refills() {
   const list = active === "all" ? searched : searched.filter((p) => p.category === active)
 
   return (
-    <section aria-labelledby="refills-page-heading" className="py-16 sm:py-24">
+    <section id="catalogue" aria-labelledby="refills-page-heading" className="scroll-mt-24 pb-36 pt-12 sm:pb-44 sm:pt-16">
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-green-ink">Refills &amp; consumables</p>
-          <h1 id="refills-page-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Keep every dispenser stocked
-          </h1>
+          <SectionEyebrow className="justify-center">The full range</SectionEyebrow>
+          <h2 id="refills-page-heading" className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+            All refills &amp; consumables
+          </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Soap, sanitiser, paper, bin liners and more — matched to your TICRA™ dispensers. Prices in rand, including VAT.
           </p>
@@ -61,9 +77,9 @@ export function Refills() {
           </div>
         ) : (
           <>
-          <h2 className="sr-only">Refills</h2>
+          <h3 className="sr-only">Refills</h3>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {list.map((p, i) => (
+            {(showAll || query || active !== "all" ? list : list.slice(0, 8)).map((p, i) => (
               <li key={p.id} className="h-full">
                 <Reveal delay={(i % 8) * 40} className="h-full">
                   <ProductCard product={p} />

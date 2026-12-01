@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ArrowRight } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 import { HillDivider, LeafScatter, MiniFruit, SectionEyebrow } from "@/components/nature"
 import { LiveRefillCard } from "@/components/LiveRefillCard"
 import { RefillPlanner } from "@/components/RefillPlanner"
@@ -16,12 +16,16 @@ export function RefillsShowcase({
   showIntro = true,
   heading = "Keep every dispenser stocked",
   nextFill = "#ffffff",
+  headingLevel = "h2",
 }: {
+  /** h1 when the showcase opens the Refills page */
+  headingLevel?: "h1" | "h2"
   showIntro?: boolean
   heading?: string
   /** background colour of whatever follows, for the hill edge at the bottom */
   nextFill?: string
 }) {
+  const Heading = headingLevel
   return (
     <section
       id="refills"
@@ -41,9 +45,9 @@ export function RefillsShowcase({
       <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 [&>*]:min-w-0">
         <div>
           <SectionEyebrow tone="dark">Refills &amp; consumables</SectionEyebrow>
-          <h2 id="refills-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+          <Heading id="refills-heading" className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             {heading}
-          </h2>
+          </Heading>
           {showIntro && (
             <>
               <p className="mt-4 max-w-xl text-lg leading-relaxed text-forest-muted">
@@ -59,18 +63,20 @@ export function RefillsShowcase({
                 ))}
               </ul>
               <Link
-                to="/refills"
+                to={{ pathname: "/refills", hash: "#catalogue" }}
                 className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-brand-lime px-5 text-sm font-semibold text-forest transition-colors hover:bg-[#a3d65a]"
               >
-                Shop refills
-                <ArrowRight className="size-4" aria-hidden />
+                Browse all refills
+                <ArrowDown className="size-4" aria-hidden />
               </Link>
             </>
           )}
           <LiveRefillCard className="mt-10 max-w-md" />
         </div>
 
-        <RefillPlanner />
+        <div id="planner" className="scroll-mt-24">
+          <RefillPlanner headingLevel={headingLevel === "h1" ? "h2" : "h3"} />
+        </div>
       </div>
       <HillDivider fill={nextFill} shape="soft" />
     </section>

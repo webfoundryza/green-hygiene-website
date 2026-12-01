@@ -1,4 +1,6 @@
-import { team } from "@/data/site"
+import { Link } from "react-router-dom"
+import { ArrowRight, Phone } from "lucide-react"
+import { company, team } from "@/data/site"
 import { FRUIT_COLOURS } from "@/data/fruit"
 import { MiniFruit, SectionEyebrow } from "@/components/nature"
 import { Reveal } from "@/components/Reveal"
@@ -41,7 +43,7 @@ function Person({
   return (
     <div
       className={cn(
-        "relative flex items-center gap-4 overflow-hidden rounded-2xl bg-white text-left shadow-lg shadow-black/[0.05] ring-1 ring-border",
+        "relative flex items-center gap-4 overflow-hidden rounded-2xl bg-white text-left shadow-lg shadow-black/[0.05] ring-1 ring-border transition-[transform,box-shadow] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1",
         lead ? "p-5 sm:p-6" : "p-4"
       )}
     >
@@ -77,7 +79,7 @@ export function FamilyTree() {
   const tones = ["#2f7a23", "#1a6f93", "#b81c59", "#4d6b1f"]
 
   return (
-    <section aria-labelledby="family-heading" className="relative overflow-hidden pb-36 pt-16 sm:pb-44 sm:pt-20">
+    <section aria-labelledby="family-heading" className="relative overflow-hidden bg-gradient-to-b from-white via-[#f6faf3] to-[#f6faf3] pb-36 pt-12 sm:pb-44 sm:pt-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <SectionEyebrow className="justify-center">Our family tree</SectionEyebrow>
@@ -90,10 +92,30 @@ export function FamilyTree() {
           </p>
         </div>
 
-        {/* ── the director, at the top of the tree ── */}
-        <Reveal className="mx-auto mt-12 w-full max-w-sm">
-          <Person name={lead.name} role={lead.role} colour={tones[0]} lead />
-        </Reveal>
+        {/* ── the director, at the top of the tree, in a soft leafy canopy ── */}
+        <div className="relative mx-auto mt-24 w-full max-w-sm">
+          <svg
+            viewBox="0 0 520 260"
+            className="pointer-events-none absolute left-1/2 top-1/2 w-[150%] max-w-[560px] -translate-x-1/2 -translate-y-[50%]"
+            aria-hidden
+          >
+            {[
+              [120, 150, 70, "#8dc63f", 0.22], [200, 100, 84, "#4faf3e", 0.16], [300, 92, 90, "#8dc63f", 0.2],
+              [395, 140, 74, "#4faf3e", 0.16], [260, 160, 110, "#4faf3e", 0.1], [80, 190, 46, "#4faf3e", 0.14],
+              [445, 196, 48, "#8dc63f", 0.2],
+            ].map(([cx, cy, r, c, o], i) => (
+              <circle key={i} cx={cx as number} cy={cy as number} r={r as number} fill={c as string} fillOpacity={o as number} />
+            ))}
+            {[
+              [70, 120, -50], [130, 60, -25], [250, 30, 0], [370, 52, 25], [455, 110, 50], [40, 200, -80], [490, 205, 80],
+            ].map(([x, y, r], i) => (
+              <path key={`l${i}`} d="M0 0 C 9 -6, 12 -19, 0 -30 C -12 -19, -9 -6, 0 0 Z" fill={i % 2 ? "#4faf3e" : "#8dc63f"} opacity="0.55" transform={`translate(${x} ${y}) rotate(${r})`} />
+            ))}
+          </svg>
+          <Reveal className="relative">
+            <Person name={lead.name} role={lead.role} colour={tones[0]} lead />
+          </Reveal>
+        </div>
 
         {/* ── wide screens: trunk, a branch across, a twig down to each person ── */}
         <div className="relative mx-auto hidden md:block" aria-hidden>
@@ -143,14 +165,37 @@ export function FamilyTree() {
           ))}
         </ul>
 
-        {family.length > 0 && (
-          <p className="mt-10 flex items-center justify-center gap-2 text-sm text-muted-foreground">
-            {FRUIT_COLOURS.map((c) => (
-              <MiniFruit key={c} colour={c} className="h-4 w-3.5" />
-            ))}
-            <span>Family-run in Cape Town</span>
-          </p>
-        )}
+        {/* ── closing call to action ── */}
+        <div className="relative mt-16 overflow-hidden rounded-[2rem] bg-forest px-6 py-10 text-center text-white sm:px-12">
+          <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-brand-green/25 blur-3xl" aria-hidden />
+          <div className="relative mx-auto flex max-w-xl flex-col items-center">
+            <span className="flex gap-1.5" aria-hidden>
+              {FRUIT_COLOURS.map((c) => (
+                <MiniFruit key={c} colour={c === "#4cb042" ? "#8dc63f" : c === "#3fa9d6" ? "#5bc2e7" : "#e04a86"} className="h-7 w-6" />
+              ))}
+            </span>
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight sm:text-3xl">Work with a family that means business</h2>
+            <p className="mt-2 text-forest-muted">
+              Tell us about your premises and we&apos;ll put together a tailored, cost-conscious quote.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                to="/contact"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-brand-lime px-6 font-semibold text-forest transition-colors hover:bg-[#a3d65a]"
+              >
+                Request a free quote
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <a
+                href={company.phoneHref}
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-5 font-semibold text-white transition-colors hover:border-brand-lime hover:text-brand-lime"
+              >
+                <Phone className="size-4" aria-hidden />
+                {company.phone}
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -20,7 +20,8 @@ const DEFAULT_ROWS: Row[] = [
  * The delivery-frequency buttons are ILLUSTRATIVE ONLY: there is no live
  * subscription / automatic delivery behind them.
  */
-export function RefillPlanner({ className }: { className?: string }) {
+export function RefillPlanner({ className, headingLevel = "h3" }: { className?: string; headingLevel?: "h2" | "h3" }) {
+  const Heading = headingLevel
   const uid = useId()
   const { add: addService } = useServiceSelection()
   const [rows, setRows] = useState<Row[]>(DEFAULT_ROWS)
@@ -46,7 +47,7 @@ export function RefillPlanner({ className }: { className?: string }) {
   return (
     <div className={cn("rounded-3xl border border-white/10 bg-white/[0.04] p-5 text-white sm:p-7", className)}>
       <p className="text-sm font-semibold uppercase tracking-wider text-brand-lime">{refillPlanner.eyebrow}</p>
-      <h3 className="mt-2 text-2xl font-semibold tracking-tight">{refillPlanner.title}</h3>
+      <Heading className="mt-2 text-2xl font-semibold tracking-tight">{refillPlanner.title}</Heading>
       <p className="mt-2 text-sm leading-relaxed text-forest-muted">{refillPlanner.intro}</p>
 
       {/* add a refill */}
