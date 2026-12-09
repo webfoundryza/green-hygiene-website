@@ -13,30 +13,32 @@ import { useWishlist } from "@/lib/wishlist"
 import { formatZar } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
-function RelatedGrid({
+function RelatedGroup({
   id,
-  eyebrow,
-  title,
-  intro,
+  label,
+  icon: Icon,
+  tone,
   items,
 }: {
   id: string
-  eyebrow: string
-  title: string
-  intro?: string
+  label: string
+  icon: typeof RefreshCw
+  tone: string
   items: Product[]
 }) {
   if (items.length === 0) return null
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24 py-10">
-      <SectionEyebrow>{eyebrow}</SectionEyebrow>
-      <h2 id={`${id}-heading`} className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
-        {title}
-      </h2>
-      {intro && <p className="mt-2 max-w-2xl text-muted-foreground">{intro}</p>}
-      <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <section id={id} aria-labelledby={`${id}-heading`} className="min-w-0 scroll-mt-24">
+      <h3 id={`${id}-heading`} className="flex items-center gap-2 text-sm font-semibold text-foreground">
+        <span className={cn("flex size-7 items-center justify-center rounded-lg", tone)}>
+          <Icon className="size-4" aria-hidden />
+        </span>
+        {label}
+        <span className="font-normal text-muted-foreground">({items.length})</span>
+      </h3>
+      <ul className="mt-4 grid gap-5 sm:flex sm:flex-wrap">
         {items.map((p, i) => (
-          <li key={p.id} className="h-full">
+          <li key={p.id} className="sm:w-[16.5rem]">
             <Reveal delay={(i % 4) * 60} className="h-full">
               <ProductCard product={p} />
             </Reveal>
@@ -126,7 +128,7 @@ export function ProductPage() {
                 )}
               </div>
               {group.variants.length > 1 && (
-                <ul className="mt-4 flex flex-wrap gap-3" aria-label="Finishes">
+                <ul className="mt-4 grid grid-cols-6 gap-2 sm:flex sm:flex-wrap sm:gap-3" aria-label="Finishes">
                   {group.variants.map((v, i) => (
                     <li key={v.id}>
                       <button
@@ -135,7 +137,7 @@ export function ProductPage() {
                         aria-pressed={i === index}
                         aria-label={`Show ${v.name}`}
                         className={cn(
-                          "size-20 overflow-hidden rounded-2xl bg-white ring-2 transition-all",
+                          "aspect-square w-full overflow-hidden rounded-xl bg-white ring-2 transition-all sm:size-20 sm:rounded-2xl",
                           i === index ? "ring-brand-green-ink" : "ring-border hover:ring-brand-green/50"
                         )}
                       >
@@ -171,7 +173,7 @@ export function ProductPage() {
                 <button
                   type="button"
                   onClick={() => add(variant)}
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground transition-colors hover:bg-[#276a1d]"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 text-base sm:flex-none font-semibold text-primary-foreground transition-colors hover:bg-[#276a1d]"
                 >
                   <Plus className="size-4" aria-hidden />
                   Add to cart
@@ -180,10 +182,14 @@ export function ProductPage() {
                   type="button"
                   onClick={() => toggle(variant.id)}
                   aria-pressed={saved}
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-border bg-white px-5 font-semibold text-foreground transition-colors hover:border-brand-raspberry hover:text-brand-raspberry"
+                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-border bg-white px-5 sm:flex-none font-semibold text-foreground transition-colors hover:border-brand-raspberry hover:text-brand-raspberry"
                 >
                   <Heart className={cn("size-4", saved && "fill-brand-raspberry text-brand-raspberry")} aria-hidden />
-                  {saved ? "Saved" : "Save for reorder"}
+                  {saved ? "Saved" : (
+                    <>
+                      Save<span className="hidden sm:inline">&nbsp;for reorder</span>
+                    </>
+                  )}
                 </button>
               </div>
 
@@ -227,26 +233,49 @@ export function ProductPage() {
       </section>
 
       <div className="mx-auto max-w-[1300px] px-4 pb-36 sm:px-8 sm:pb-44">
-        <RelatedGrid
-          id="refills"
-          eyebrow="Refills that fit"
-          title={`Keep your ${group.groupName.toLowerCase()} stocked`}
-          intro="These are made for this dispenser. Add them to your order now, or save them to your wishlist for quick reorders."
-          items={compat.refills}
-        />
-        <RelatedGrid
-          id="batteries"
-          eyebrow="Batteries"
-          title="Battery options"
-          intro={`This dispenser is battery-powered and takes ${batteryNames.join(" / ")}. Keep spares on hand so it never stops working.`}
-          items={compat.batteries}
-        />
-        <RelatedGrid
-          id="care"
-          eyebrow="Keep it looking new"
-          title="Care for steel finishes"
-          items={compat.care}
-        />
+        {(compat.refills.length > 0 || compat.batteries.length > 0 || compat.care.length > 0) && (
+          <section aria-labelledby="needs-heading" className="py-10">
+            <SectionEyebrow>Everything it needs</SectionEyebrow>
+            <h2 id="needs-heading" className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+              Keep your {group.groupName.toLowerCase()} running
+            </h2>
+            <p className="mt-2 max-w-2xl text-muted-foreground">
+              {[
+                compat.refills.length > 0 && "the refills made for it",
+                compat.batteries.length > 0 && `the ${batteryNames.join(" / ").replace(/Batteries/g, "batteries")} it runs on`,
+                compat.care.length > 0 && "a cleaner for steel finishes",
+              ]
+                .filter(Boolean)
+                .join(", ")
+                .replace(/^./, (c) => c.toUpperCase())
+                .replace(/, ([^,]*)$/, " and $1")}
+              . Add them to your order now, or save them for quick reorders.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-x-10 gap-y-10 [&>*]:max-sm:w-full">
+              <RelatedGroup
+                id="refills"
+                label="Refills that fit"
+                icon={RefreshCw}
+                tone="bg-brand-green/10 text-brand-green-ink"
+                items={compat.refills}
+              />
+              <RelatedGroup
+                id="batteries"
+                label="Batteries"
+                icon={BatteryMedium}
+                tone="bg-[#5bc2e7]/15 text-[#1a6f93]"
+                items={compat.batteries}
+              />
+              <RelatedGroup
+                id="care"
+                label="Steel care"
+                icon={Sparkles}
+                tone="bg-brand-raspberry/10 text-brand-raspberry"
+                items={compat.care}
+              />
+            </div>
+          </section>
+        )}
         {compat.refills.length === 0 && compat.batteries.length === 0 && (
           <p className="flex items-center gap-2 py-10 text-muted-foreground">
             <Sparkles className="size-4 text-brand-green-ink" aria-hidden />

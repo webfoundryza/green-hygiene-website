@@ -258,6 +258,7 @@ export function Contact() {
                       name="message"
                       required
                       rows={5}
+                      className="min-h-40"
                       placeholder="Your premises, number of washrooms, how often you'd like servicing…"
                       aria-invalid={!!errors.message}
                       aria-describedby={describedBy("message")}

@@ -16,7 +16,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <Card className="group flex h-full flex-col overflow-hidden border-border transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white sm:aspect-square">
         <ProductImage
           src={product.image}
           alt={`${product.brand} ${product.name}`}

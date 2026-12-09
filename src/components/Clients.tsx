@@ -4,14 +4,14 @@ import { clients } from "@/data/site"
 import { useReducedMotion } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
-function Item({ name, hidden }: { name: string; hidden?: boolean }) {
+function Item({ name, hidden, leaf = true }: { name: string; hidden?: boolean; leaf?: boolean }) {
   return (
     <li
       aria-hidden={hidden || undefined}
       className="inline-flex shrink-0 items-center gap-10 px-5 text-lg font-semibold tracking-tight text-[#24481c] sm:text-xl"
     >
       {name}
-      <svg viewBox="-8 -32 16 34" className="h-4 w-2.5 shrink-0" aria-hidden><path d="M0 0 C 6 -4, 8 -13, 0 -20 C -8 -13, -6 -4, 0 0 Z" fill="#3a8c2c" transform="rotate(35)" /></svg>
+      {leaf && <svg viewBox="-8 -32 16 34" className="h-4 w-2.5 shrink-0" aria-hidden><path d="M0 0 C 6 -4, 8 -13, 0 -20 C -8 -13, -6 -4, 0 0 Z" fill="#3a8c2c" transform="rotate(35)" /></svg>}
     </li>
   )
 }
@@ -26,7 +26,7 @@ export function Clients() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <section aria-labelledby="clients-heading" className="relative bg-[#c2e2ab] pb-32 pt-6 sm:pb-40">
+    <section aria-labelledby="clients-heading" className="relative bg-[#c2e2ab] pb-20 pt-6 sm:pb-24">
       <div className="mx-auto flex max-w-[1440px] items-center justify-center gap-3 px-4 sm:px-8">
         <h2 id="clients-heading" className="text-center text-sm font-semibold text-[#24481c]">
           Trusted by leading South African brands
@@ -47,7 +47,7 @@ export function Clients() {
       {reduced ? (
         <ul className="mx-auto mt-6 flex max-w-4xl flex-wrap justify-center gap-y-3 px-4">
           {clients.map((c) => (
-            <Item key={c} name={c} />
+            <Item key={c} name={c} leaf={false} />
           ))}
         </ul>
       ) : (

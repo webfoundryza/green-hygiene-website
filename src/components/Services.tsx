@@ -30,10 +30,10 @@ function ServiceBranch({ s, index }: { s: Service; index: number }) {
     <li
       ref={ref}
       className={cn(
-        // rows overlap on desktop (-mt-24), so the row itself must not catch
+        // rows overlap on desktop (-mt-20), so the row itself must not catch
         // clicks meant for the card above; only the card is interactive
         "pointer-events-none relative pl-16 lg:grid lg:grid-cols-2 lg:pl-0",
-        index > 0 && "lg:-mt-24",
+        index > 0 && "lg:-mt-20",
         (inView || reduced) && "is-in"
       )}
     >

@@ -25,7 +25,7 @@ export function DispenserCard({ group }: { group: ProductGroup }) {
   return (
     <Card className="group/card flex h-full flex-col overflow-hidden border-border transition-[transform,box-shadow] duration-300 hover:shadow-lg motion-safe:hover:-translate-y-1">
       {/* image area */}
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white sm:aspect-square">
         <Link to={productHref} tabIndex={-1} aria-hidden className="block size-full">
           <ProductImage
             src={variant.image}

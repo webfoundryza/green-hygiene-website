@@ -26,8 +26,8 @@ export function Footer() {
         ))}
       </svg>
       <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
+          <div className="col-span-2 lg:col-span-1">
             <Link to="/" aria-label="Green Hygiene — home" className="inline-block">
               <span className="inline-flex rounded-2xl bg-white px-3 py-2">
                 <img src={asset("/brand/logo.png")} alt="Green Hygiene" width={446} height={80} loading="lazy" className="h-8 w-auto" />
@@ -97,7 +97,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="text-sm font-semibold text-white">Get in touch</h2>
             <ul className="mt-4 space-y-3 text-sm text-forest-muted">
               <li className="flex items-start gap-2.5">
