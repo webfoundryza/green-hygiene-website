@@ -32,6 +32,25 @@ Product photos come from Nuwkem (the TICRA™ supplier), used with their permiss
 - `content/compatibility.json` (CMS: Catalogue → "Refills & batteries per dispenser") lists the refills and batteries for each dispenser model. They are taken from the catalogue's own "Fits …" and battery descriptions.
 - Each dispenser has its own page at `/shop/<model>` with a photo gallery, finishes, price, and the matching refills, batteries and care products. Refill cards link back to the dispensers they fit.
 
+## Search (SEO)
+
+Page titles, descriptions, share previews and structured data (the business's
+address, phone and hours, plus each product's price) all come from
+`src/seo/meta.ts`, built from the same content the CMS edits.
+
+- `npm run build` writes a real HTML file for every page (`dist/shop/<model>/index.html`
+  and so on), a `404.html` and `sitemap.xml`. Search engines and WhatsApp/Facebook
+  link previews read each page's own details without running JavaScript.
+- Canonical links and the sitemap point at `SITE_URL` in `src/seo/meta.ts`
+  (`https://greenhygiene.co.za`). Change it there if the live domain differs.
+- The GitHub Pages preview builds with `VITE_SEO_NOINDEX=1`, so every preview page
+  is marked "noindex" and never competes with the live site in Google.
+- Adding a new page? Add its route in `src/App.tsx` **and** an entry in
+  `staticPages` in `src/seo/meta.ts`, or it will be served as "page not found".
+- After launch: add the site to Google Search Console, submit
+  `https://greenhygiene.co.za/sitemap.xml`, and set up a Google Business Profile
+  with the same name, address and phone number.
+
 ## Hosting
 
 - **GitHub Pages** (`.github/workflows/deploy-pages.yml`): every push to `main` builds and publishes to `https://webfoundryza.github.io/green-hygiene-website/`. One-time setup: Settings → Pages → Source: **GitHub Actions**. The build sets `BASE_PATH=/green-hygiene-website/` because Pages serves the site from a sub-folder, and copies `index.html` to `404.html` so deep links work. Pages is static hosting only, so the request form (a Netlify Function) and the CMS (Netlify Identity) don't work there: the form shows its error state with the email and phone fallback.

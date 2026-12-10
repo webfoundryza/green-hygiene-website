@@ -35,9 +35,12 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-      # Pages has no rewrites: serving index.html as 404.html lets deep links
-      # like /shop load the app, which then routes client-side.
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+          # This is a private preview: keep every page out of search results.
+          # The live site (Netlify, greenhygiene.co.za) builds without it.
+          VITE_SEO_NOINDEX: "1"
+      # The build writes an HTML file per page plus 404.html (see seoPages in
+      # vite.config.ts), so real pages return 200 and unknown URLs a 404.
+      - run: touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

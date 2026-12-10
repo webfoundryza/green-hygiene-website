@@ -1,5 +1,6 @@
 # Decap CMS admin — serve the static admin page directly
 /admin/*   /admin/index.html   200
 
-# SPA fallback — everything else renders the React app
-/*         /index.html         200
+# Every real page is built as its own HTML file (see seoPages in
+# vite.config.ts), so anything else is a genuine "page not found".
+/*         /404.html           404

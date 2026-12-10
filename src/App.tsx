@@ -10,6 +10,7 @@ import { CartProvider } from "@/lib/cart"
 import { WishlistProvider } from "@/lib/wishlist"
 import { ServiceSelectionProvider } from "@/lib/serviceSelection"
 import { Home } from "@/pages/Home"
+import { RouteMeta } from "@/seo/RouteMeta"
 
 // Each page loads its own code on demand (the home page ships with the app),
 // so no page pays for every other page's JavaScript up front.
@@ -20,6 +21,7 @@ const ServicesPage = lazy(() => import("@/pages/ServicesPage").then((m) => ({ de
 const About = lazy(() => import("@/pages/About").then((m) => ({ default: m.About })))
 const ContactPage = lazy(() => import("@/pages/ContactPage").then((m) => ({ default: m.ContactPage })))
 const WishlistPage = lazy(() => import("@/pages/WishlistPage").then((m) => ({ default: m.WishlistPage })))
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage").then((m) => ({ default: m.NotFoundPage })))
 
 function PageRoutes() {
   const location = useLocation()
@@ -46,6 +48,7 @@ function PageRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </Suspense>
     </main>
@@ -64,6 +67,7 @@ function App() {
             >
               Skip to content
             </a>
+            <RouteMeta />
             <ScrollToHash />
             <Header />
             <PageRoutes />
